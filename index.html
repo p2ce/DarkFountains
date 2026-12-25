@@ -4499,7 +4499,12 @@ body.noscroll { overflow: hidden; }
       c.append(t);
       if (window.SUPA) {
         const acts = el("div", "acct-acts");
-        acts.append(btn("btn small ghost", "로그아웃", async () => { await window.SUPA.signOut(); location.reload(); }),
+        if (state.me.isGuest) acts.append(btn("btn small ghost", "익명 이용 끝내기", () => openModal("익명 이용 끝내기", (box) => {
+          box.append(el("p", null, "익명 이용을 끝내면 지금까지 쓴 글과 댓글을 다시 고치거나 지울 수 없습니다."));
+          const go2 = btn("btn danger", "끝내기", async () => { go2.disabled = true; await window.SUPA.signOut(); location.reload(); });
+          box.append(go2);
+        })));
+        else acts.append(btn("btn small ghost", "로그아웃", async () => { await window.SUPA.signOut(); location.reload(); }),
           btn("btn small ghost danger", "회원 탈퇴", () => openModal("회원 탈퇴", (box) => {
             box.append(el("p", null, "탈퇴 시 계정과 작성한 가설, 댓글, 사진, 신고, 편지, 설정이 모두 즉시 삭제되며 복구할 수 없습니다."),
               el("p", "hint", "계속하시려면 아래 칸에 '탈퇴'를 입력해 주십시오."));
