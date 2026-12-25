@@ -4709,7 +4709,14 @@ body.noscroll { overflow: hidden; }
         if (!captchaToken) { toast("보안 확인을 먼저 완료해 주십시오."); return; }
         gb.disabled = true;
         try { await window.SUPA.signInGuest({ captchaToken }); location.reload(); }
-        catch (er) { gb.disabled = false; cap.reset(); toast(/captcha/i.test(er.message) ? "보안 확인에 실패했습니다. 다시 시도해 주십시오." : "잠시 후 다시 시도해 주십시오."); }
+        catch (er) {
+          gb.disabled = false; cap.reset(); const m = er.message || ""; console.warn("익명 이용 실패:", m);
+          toast(/captcha/i.test(m) ? "보안 확인에 실패했습니다. 다시 시도해 주십시오."
+            : /anonymous.*disabled|disabled.*anonymous/i.test(m) ? "로그인 없이 이용하기가 아직 켜져 있지 않습니다."
+            : /rate limit|too many/i.test(m) ? "요청이 너무 많습니다. 잠시 후 다시 시도해 주십시오."
+            : /database error/i.test(m) ? "계정을 만드는 중 서버 오류가 발생했습니다."
+            : `잠시 후 다시 시도해 주십시오. (${m.slice(0, 120) || "알 수 없는 오류"})`);
+        }
       });
       guest.append(el("span", "auth-or", "또는"), gb);
       box.append(guest);
