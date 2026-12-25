@@ -106,7 +106,8 @@
     const { data: { session } } = await sb.auth.getSession();
     if (!session) return null;
     const { data: p } = await sb.from("profiles").select("nickname,is_admin").eq("id", session.user.id).maybeSingle();
-    meCache = { id: session.user.id, name: (p && p.nickname) || "연구원", avatarUrl: null, isOwner: !!(p && p.is_admin), email: session.user.email };
+    const guest = !!session.user.is_anonymous;
+    meCache = { id: session.user.id, name: guest ? "익명 연구원" : (p && p.nickname) || "연구원", avatarUrl: null, isOwner: !guest && !!(p && p.is_admin), email: session.user.email, isGuest: guest };
     // 관리자가 로그인하면 접속 기록을 남깁니다 (탭마다 한 번)
     if (meCache.isOwner && sessionStorage.getItem("adminLogged") !== session.user.id) {
       sb.rpc("admin_log_login").then(({ error }) => { if (!error) sessionStorage.setItem("adminLogged", session.user.id); });
@@ -145,10 +146,38 @@
     async delete(id) { const { error } = await sb.storage.from(BUCKET).remove([id]); if (error) throw err(error); },
   };
 
+  // ---------- 보안 확인 (Cloudflare Turnstile) ----------
+  // 사이트 키는 공개해도 되는 값입니다. 비밀 키는 Supabase 대시보드에만 넣습니다.
+  const TURNSTILE_SITEKEY = "0x4AAAAAAHBTq6TwVnHhjJy_";
+  let tsLoad = null;
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (!tsLoad) tsLoad = new Promise((ok, no) => {
+      const sc = document.createElement("script");
+      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true;
+      sc.onload = () => ok(window.turnstile); sc.onerror = () => { tsLoad = null; no(new Error("보안 확인을 불러오지 못했습니다.")); };
+      document.head.append(sc);
+    });
+    return tsLoad;
+  }
+
   // ---------- 가입, 로그인, 로그아웃, 탈퇴 (사이트의 로그인 창이 부릅니다) ----------
   const back = () => location.origin + location.pathname;
   window.SUPA = {
     storagePrefix,
+    // host 칸에 보안 확인을 띄웁니다. token()은 통과하면 값을, 아니면 ""를 돌려줍니다. 토큰은 한 번만 쓸 수 있어서 쓰고 나면 reset()합니다.
+    async captcha(host) {
+      if (!TURNSTILE_SITEKEY) throw new Error("보안 확인이 아직 설정되지 않았습니다.");
+      const ts = await loadTurnstile();
+      let tok = "";
+      const wid = ts.render(host, { sitekey: TURNSTILE_SITEKEY, language: "ko", theme: "auto", appearance: "always",
+        callback: (t) => { tok = t; }, "expired-callback": () => { tok = ""; }, "error-callback": () => { tok = ""; } });
+      return { token: () => tok, reset: () => { tok = ""; ts.reset(wid); } };
+    },
+    async signInGuest({ captchaToken }) {
+      const { error } = await sb.auth.signInAnonymously({ options: { captchaToken } });
+      if (error) throw err(error);
+    },
     async signUp({ email, password, nickname, captchaToken }) {
       const { error } = await sb.auth.signUp({ email, password, options: { data: { nickname, agree: "yes" }, emailRedirectTo: back(), captchaToken } });
       if (error) throw err(error);
@@ -158,7 +187,7 @@
       if (error) throw err(error);
     },
     async signOut() { await sb.auth.signOut(); },
-    async resetPassword(email) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: back() }); if (error) throw err(error); },
+    async resetPassword(email, captchaToken) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: back(), captchaToken }); if (error) throw err(error); },
     async setNickname(nickname) {
       const m = meCache || await loadMe(); if (!m) return;
       const { error } = await sb.from("profiles").update({ nickname }).eq("id", m.id); if (error) throw err(error);

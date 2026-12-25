@@ -1140,6 +1140,9 @@ button.star:hover { color: #fff; }
 .auth-f { display: grid; gap: 6px; }
 .auth-f input { width: 100%; background: var(--bg); border: 1px solid #ffffff66; color: var(--fg); padding: 8px 10px; }
 .auth-go { width: 100%; justify-content: center; margin-top: 4px; }
+.auth-cap { display: flex; justify-content: center; min-height: 65px; }
+.auth-guest { display: grid; gap: 8px; margin-top: 10px; }
+.auth-or { text-align: center; font-size: 12px; opacity: .6; }
 .adv-box { display: grid; gap: 8px; justify-items: start; }
 .adv-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .adv-row input { width: 64px; background: var(--bg); border: 1px solid #ffffff66; color: var(--fg); padding: 6px 8px; }
@@ -4494,7 +4497,7 @@ body.noscroll { overflow: hidden; }
     const c = $("acctCard"); c.replaceChildren();
     if (state.myId && state.me) {
       if (state.me.avatarUrl) { const i = el("img"); i.src = state.me.avatarUrl; i.alt = ""; c.append(i); }
-      const t = el("div"); t.append(el("strong", null, state.me.name || "연구원"), el("span", "note", window.SUPA ? (state.me.email || "이메일로 로그인됨") : "Claude 계정으로 로그인됨"));
+      const t = el("div"); t.append(el("strong", null, state.me.name || "연구원"), el("span", "note", window.SUPA ? (state.me.isGuest ? "로그인 없이 이용 중" : state.me.email || "이메일로 로그인됨") : "Claude 계정으로 로그인됨"));
       c.append(t);
       if (window.SUPA) {
         const acts = el("div", "acct-acts");
@@ -4640,16 +4643,20 @@ body.noscroll { overflow: hidden; }
     const tabs = el("div", "auth-tabs"); tabs.setAttribute("role", "tablist");
     const form = el("form", "auth-form"); form.noValidate = true;
     const field = (lab, type, ac) => { const l = el("label", "auth-f"); const i = el("input"); i.type = type; i.autocomplete = ac; l.append(el("span", null, lab), i); return l; };
-    let cur = "in";
+    let cur = "in", cap = null;
+    const capBox = window.SUPA ? el("div", "auth-cap") : null;
     const show = (mode) => {
       cur = mode;
       const h0 = form.isConnected ? form.getBoundingClientRect().height : 0;
       $("modalTitle").textContent = mode === "in" ? "로그인" : "회원가입";
       [...tabs.children].forEach(b => b.setAttribute("aria-selected", String(b.dataset.m === mode)));
-      form.replaceChildren();
-      if (mode === "up") form.append(field("닉네임", "text", "nickname"));
-      form.append(field("이메일", "email", "email"), field("비밀번호", "password", mode === "in" ? "current-password" : "new-password"));
-      if (mode === "up") form.append(field("비밀번호 확인", "password", "new-password"));
+      // 보안 확인 칸은 옮기면 다시 풀어야 하므로 그대로 두고 나머지만 바꿉니다
+      [...form.children].forEach(c => { if (c !== capBox) c.remove(); });
+      if (capBox && !capBox.isConnected) form.append(capBox);
+      const put = (...n) => capBox ? capBox.before(...n) : form.append(...n);
+      if (mode === "up") put(field("닉네임", "text", "nickname"));
+      put(field("이메일", "email", "email"), field("비밀번호", "password", mode === "in" ? "current-password" : "new-password"));
+      if (mode === "up") put(field("비밀번호 확인", "password", "new-password"));
       const s = el("button", "btn primary auth-go", mode === "in" ? "로그인" : "가입하기"); s.type = "submit";
       if (mode === "up") {
         const agree = el("div", "auth-agree"); const boxes = [];
@@ -4661,7 +4668,7 @@ body.noscroll { overflow: hidden; }
         [["수집 항목", "이메일, 닉네임, 비밀번호(암호화해서 저장)"], ["수집 목적", "회원 확인, 가설과 커뮤니티 글쓰기, 신고와 건의 처리"], ["보관 기간", "탈퇴 시까지. 탈퇴 즉시 파기합니다."], ["동의하지 않을 권리", "동의를 거부할 수 있으나, 이 경우 가입이 제한됩니다."]].forEach(([k, v]) => { const d = el("p"); d.append(el("b", null, k + ": "), document.createTextNode(v)); info.append(d); });
         const more = btn("aa-more", "보기", () => { info.hidden = !info.hidden; more.textContent = info.hidden ? "보기" : "접기"; });
         row("개인정보 수집과 이용에 동의합니다", more).after(info);
-        s.disabled = true; form.append(agree);
+        s.disabled = true; put(agree);
       }
       form.append(s);
       // 로그인과 회원가입을 바꿀 때 창 높이가 부드럽게 늘어나고 줄어듭니다
@@ -4679,22 +4686,39 @@ body.noscroll { overflow: hidden; }
       const v = (ac) => { const i = form.querySelectorAll(`input[autocomplete="${ac}"]`); return [...i].map(x => x.value.trim()); };
       const email = v("email")[0] || "", pw = form.querySelector('input[type="password"]').value, go3 = form.querySelector(".auth-go");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast("이메일을 확인해 주십시오."); return; }
+      const captchaToken = cap ? cap.token() : "";
+      if (!captchaToken) { toast("보안 확인을 먼저 완료해 주십시오."); return; }
       if (cur === "up") {
         const nick = v("nickname")[0] || "", pws = [...form.querySelectorAll('input[type="password"]')].map(x => x.value);
         if (!nick || nick.length > 20) { toast("닉네임은 1~20자로 입력해 주십시오."); return; }
         if (pw.length < 8) { toast("비밀번호는 8자 이상으로 설정해 주십시오."); return; }
         if (pws[0] !== pws[1]) { toast("비밀번호가 일치하지 않습니다."); return; }
         go3.disabled = true;
-        try { await window.SUPA.signUp({ email, password: pw, nickname: nick }); closeModal(); openModal("메일을 확인해 주십시오", (b) => b.append(el("p", null, `${email}(으)로 인증 메일을 발송했습니다. 메일의 링크를 누르면 가입이 완료됩니다.`))); }
-        catch (er) { go3.disabled = false; toast(/registered|already/i.test(er.message) ? "이미 가입된 이메일입니다." : "가입에 실패했습니다. 잠시 후 다시 시도해 주십시오."); }
+        try { await window.SUPA.signUp({ email, password: pw, nickname: nick, captchaToken }); closeModal(); openModal("메일을 확인해 주십시오", (b) => b.append(el("p", null, `${email}(으)로 인증 메일을 발송했습니다. 메일의 링크를 누르면 가입이 완료됩니다.`))); }
+        catch (er) { go3.disabled = false; cap.reset(); toast(/captcha/i.test(er.message) ? "보안 확인에 실패했습니다. 다시 시도해 주십시오." : /registered|already/i.test(er.message) ? "이미 가입된 이메일입니다." : "가입에 실패했습니다. 잠시 후 다시 시도해 주십시오."); }
       } else {
         if (!pw) { toast("비밀번호를 입력해 주십시오."); return; }
         go3.disabled = true;
-        try { await window.SUPA.signIn({ email, password: pw }); location.reload(); }
-        catch (er) { go3.disabled = false; toast(/confirm/i.test(er.message) ? "메일의 인증 링크를 먼저 눌러 주십시오." : "이메일 또는 비밀번호가 일치하지 않습니다."); }
+        try { await window.SUPA.signIn({ email, password: pw, captchaToken }); location.reload(); }
+        catch (er) { go3.disabled = false; cap.reset(); toast(/captcha/i.test(er.message) ? "보안 확인에 실패했습니다. 다시 시도해 주십시오." : /confirm/i.test(er.message) ? "메일의 인증 링크를 먼저 눌러 주십시오." : "이메일 또는 비밀번호가 일치하지 않습니다."); }
       }
     };
-    box.append(tabs, form); show("in");
+    box.append(tabs, form);
+    // 보안 확인과 로그인 없이 이용하기 (Supabase로 돌아갈 때만)
+    if (window.SUPA) {
+      const guest = el("div", "auth-guest");
+      const gb = btn("btn ghost auth-go", "로그인 없이 이용하기", async () => {
+        const captchaToken = cap ? cap.token() : "";
+        if (!captchaToken) { toast("보안 확인을 먼저 완료해 주십시오."); return; }
+        gb.disabled = true;
+        try { await window.SUPA.signInGuest({ captchaToken }); location.reload(); }
+        catch (er) { gb.disabled = false; cap.reset(); toast(/captcha/i.test(er.message) ? "보안 확인에 실패했습니다. 다시 시도해 주십시오." : "잠시 후 다시 시도해 주십시오."); }
+      });
+      guest.append(el("span", "auth-or", "또는"), gb);
+      box.append(guest);
+      show("in");
+      window.SUPA.captcha(capBox).then(c => { cap = c; }).catch(e => { capBox.append(el("p", "hint", e.message)); });
+    } else show("in");
   });
   $("acctGoBtn").onclick = () => go("account");
   function updateLoginBtn() {
