@@ -1883,10 +1883,10 @@ body.noscroll { overflow: hidden; }
         cv.getContext("2d").drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 128, 128);
         const blob = await new Promise(r => cv.toBlob(r, "image/png"));
         toast("사진을 올리는 중…");
-        const up = await state.assets.upload(blob);
+        const up = await checkedUpload(blob);
         await (touchMe(), state.db.doc(UP(state.myId, "entimgs", e.id))).set({ url: assetUrl(up), assetId: up.id, by: state.myId, at: Date.now() });
         toast(`${e.name} 사진을 등록했습니다`);
-      } catch (err) { toast(err && err.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 등록에 실패했습니다."); }
+      } catch (err) { toast(err && err.code === "inappropriate" ? BAD_PHOTO_MSG : err && err.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 등록에 실패했습니다."); }
     };
     inp.click();
   }
@@ -2346,6 +2346,33 @@ body.noscroll { overflow: hidden; }
   }
 
   let toastT;
+  // 업로드 사진 자동 검사: 공개 모델(NSFWJS, MobileNetV2)을 처음 쓸 때만 불러와 브라우저 안에서 판정합니다. 사진은 밖으로 나가지 않습니다
+  const BAD_PHOTO_MSG = "부적절한 사진으로 판단되어 업로드할 수 없습니다.";
+  let nsfwModel = null;
+  const loadScript = (src) => new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = () => no(new Error(src)); document.head.append(sc); });
+  function getNsfwModel() {
+    if (!nsfwModel) nsfwModel = (async () => {
+      await loadScript("nsfw/model.min.js"); await loadScript("nsfw/group1-shard1of1.min.js");
+      if (!window.nsfwjs) await loadScript("nsfw/nsfwjs.min.js");
+      return window.nsfwjs.load("MobileNetV2");
+    })().catch(e => { nsfwModel = null; throw e; });
+    return nsfwModel;
+  }
+  async function photoIsBad(file) {
+    if (!file || !/^image\//.test(file.type || "") || /svg/.test(file.type)) return false;
+    try {
+      const m = await getNsfwModel();
+      const bmp = await createImageBitmap(file);
+      const cv = document.createElement("canvas"); cv.width = cv.height = 224;
+      cv.getContext("2d").drawImage(bmp, 0, 0, 224, 224);
+      const r = await m.classify(cv); const p = Object.fromEntries(r.map(x => [x.className, x.probability]));
+      return (p.Porn || 0) >= 0.5 || (p.Hentai || 0) >= 0.5 || (p.Sexy || 0) >= 0.7;
+    } catch (e) { console.warn("사진 검사를 건너뜁니다", e); return false; }
+  }
+  async function checkedUpload(file) {
+    if (await photoIsBad(file)) throw { code: "inappropriate" };
+    return state.assets.upload(file);
+  }
   const toast = (msg) => { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2800); };
   const fmtDateTime = (ms) => { const d = new Date(ms); return isNaN(d) ? "" : `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
   const fmtDate = (ms) => { const d = new Date(ms); return isNaN(d) ? "" : `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`; };
@@ -3069,12 +3096,12 @@ body.noscroll { overflow: hidden; }
   // 사진 파일 하나를 올리고 사이트 사진 목록에도 남깁니다
   async function uploadBoardPhoto(f) {
     if (f.size > 8 * 1024 * 1024) throw { code: "too_big" };
-    const r = await state.assets.upload(f);
+    const r = await checkedUpload(f);
     const url = assetUrl(r);
     await myCol("photos").add({ assetId: r.id, url, authorId: state.myId, createdAt: Date.now() });
     return url;
   }
-  const photoErr = (e) => e && e.code === "too_big" ? "8MB 이하의 사진만 업로드할 수 있습니다." : e && e.code === "unsupported_type" ? "해당 형식의 파일은 업로드할 수 없습니다." : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다.";
+  const photoErr = (e) => e && e.code === "inappropriate" ? BAD_PHOTO_MSG : e && e.code === "too_big" ? "8MB 이하의 사진만 업로드할 수 있습니다." : e && e.code === "unsupported_type" ? "해당 형식의 파일은 업로드할 수 없습니다." : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다.";
   // 인물 메모 추가: 이름을 검색해 사이트에 있는 인물이면 기본 사진 또는 업로드, 없으면 이름과 사진을 직접 넣습니다
   const normName = (t) => (t || "").replace(/[\s.·&_-]/g, "").toLowerCase();
   function personAddModal() {
@@ -3748,10 +3775,10 @@ body.noscroll { overflow: hidden; }
         if (fl.size > 8 * 1024 * 1024) { toast("8MB 이하의 이미지만 업로드할 수 있습니다."); return; }
         lab.firstChild.textContent = "올리는 중…";
         try {
-          const r = await state.assets.upload(fl); const url = assetUrl(r);
+          const r = await checkedUpload(fl); const url = assetUrl(r);
           await myCol("photos").add({ assetId: r.id, url, authorId: state.myId, createdAt: Date.now() });
           setBoardBg({ kind: "image", url, dim: bg.dim ?? 40 }); toast("배경 이미지가 등록되었습니다");
-        } catch (e) { toast(e && e.code === "quota_exceeded" ? "이미지 저장 공간이 부족합니다." : "이미지 업로드에 실패했습니다."); }
+        } catch (e) { toast(e && e.code === "inappropriate" ? BAD_PHOTO_MSG : e && e.code === "quota_exceeded" ? "이미지 저장 공간이 부족합니다." : "이미지 업로드에 실패했습니다."); }
       };
       lab.append(inp); f3.append(lab);
     }
@@ -3984,7 +4011,7 @@ body.noscroll { overflow: hidden; }
         try {
           const url = await uploadBoardPhoto(f);
           set(url); toast("사진이 업로드되었습니다");
-        } catch (e) { if (e && e.code === "too_big") { toast(photoErr(e)); lab.textContent = "사진 업로드"; return; } toast(e && e.code === "unsupported_type" ? "해당 형식의 파일은 업로드할 수 없습니다." : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다."); }
+        } catch (e) { if (e && (e.code === "too_big" || e.code === "inappropriate")) { toast(photoErr(e)); lab.textContent = "사진 업로드"; return; } toast(e && e.code === "unsupported_type" ? "해당 형식의 파일은 업로드할 수 없습니다." : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다."); }
         lab.textContent = "사진 업로드";
       };
       lab.append(inp); pan.append(lab);
@@ -4440,9 +4467,9 @@ body.noscroll { overflow: hidden; }
         const f = inp.files && inp.files[0]; if (!f) return;
         if (f.size > 8 * 1024 * 1024) { toast("8MB 이하의 이미지만 업로드할 수 있습니다."); return; }
         try {
-          const r = await state.assets.upload(f); const url = assetUrl(r);
+          const r = await checkedUpload(f); const url = assetUrl(r);
           setPref({ siteBg: "custom", siteBgUrl: url, myBgs: [url, ...(state.prefs.myBgs || [])].slice(0, 8) }); toast("사이트 배경이 변경되었습니다");
-        } catch (e) { toast(e && e.code === "quota_exceeded" ? "이미지 저장 공간이 부족합니다." : "이미지 업로드에 실패했습니다."); }
+        } catch (e) { toast(e && e.code === "inappropriate" ? BAD_PHOTO_MSG : e && e.code === "quota_exceeded" ? "이미지 저장 공간이 부족합니다." : "이미지 업로드에 실패했습니다."); }
       };
       lab.append(inp); g.append(lab);
     }
@@ -5249,8 +5276,8 @@ body.noscroll { overflow: hidden; }
         for (const fl of files) {
           if (fl.size > 8 * 1024 * 1024) { toast("8MB 이하의 사진만 업로드할 수 있습니다."); continue; }
           lab.firstChild.textContent = "올리는 중…";
-          try { const r = await state.assets.upload(fl); insertAt(`\n![사진](${assetUrl(r)})\n`); }
-          catch (e) { toast(e && e.code === "unsupported_type" && e.message ? e.message : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다."); }
+          try { const r = await checkedUpload(fl); insertAt(`\n![사진](${assetUrl(r)})\n`); }
+          catch (e) { toast(e && e.code === "inappropriate" ? BAD_PHOTO_MSG : e && e.code === "unsupported_type" && e.message ? e.message : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다."); }
         }
         lab.firstChild.textContent = "사진 추가";
       };
