@@ -1405,6 +1405,10 @@ h4.md-h { font-size: 23px; } h5.md-h { font-size: 19px; } h6.md-h { font-size: 1
 .guide-nav button[disabled] { opacity: .3; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .guide-book.turn { animation: none; } .guide-closed img { transition: none; } }
 body.noscroll { overflow: hidden; }
+/* 바닥글: 테두리 없는 작은 글씨로 페이지 맨 아래에 둡니다 */
+#siteFoot.site-foot { position: static !important; justify-content: center; gap: 14px; padding: 40px 0 calc(env(safe-area-inset-bottom, 0px) + 16px) !important; }
+#siteFoot .official-btn { position: static !important; border: 0 !important; background: none !important; box-shadow: none !important; padding: 2px 4px !important; font-size: 12px !important; color: var(--muted); }
+#siteFoot .official-btn:hover { color: var(--gold); text-decoration: underline; }
 </style>
 
 <header class="site-hdr" id="siteHdr">
