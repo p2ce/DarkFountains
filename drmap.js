@@ -7,7 +7,7 @@
   function bunzip2(src) {
     let pos = 0, bitBuf = 0, bitCnt = 0;
     const bits = (n) => {
-      while (bitCnt < n) { if (pos >= src.length) throw new Error("bz2: 데이터가 끝났습니다"); bitBuf = ((bitBuf << 8) | src[pos++]) >>> 0; bitCnt += 8; }
+      while (bitCnt < n) { if (pos >= src.length) throw new Error("bz2: 데이터가 예기치 않게 종료되었습니다"); bitBuf = ((bitBuf << 8) | src[pos++]) >>> 0; bitCnt += 8; }
       bitCnt -= n; const v = (bitBuf >>> bitCnt) & ((1 << n) - 1); bitBuf &= (1 << bitCnt) - 1; return v;
     };
     if (src[0] !== 0x42 || src[1] !== 0x5a || src[2] !== 0x68) throw new Error("bz2 형식이 아닙니다");
@@ -18,7 +18,7 @@
     for (;;) {
       const m1 = bits(24), m2 = bits(24);
       if (m1 === 0x177245 && m2 === 0x385090) break;           // 끝
-      if (m1 !== 0x314159 || m2 !== 0x265359) throw new Error("bz2 블록이 깨졌습니다");
+      if (m1 !== 0x314159 || m2 !== 0x265359) throw new Error("bz2 블록이 손상되었습니다");
       bits(32); // CRC
       if (bits(1)) throw new Error("bz2 무작위 블록은 지원하지 않습니다");
       const origPtr = bits(24);
@@ -52,7 +52,7 @@
       const EOB = alphaSize - 1;
       const flushRun = () => {
         if (!run) return; const b = seqToUnseq[mtf[0]]; byteCount[b] += run;
-        if (n + run > maxBlock) throw new Error("bz2 블록이 너무 큽니다");
+        if (n + run > maxBlock) throw new Error("bz2 블록의 크기가 허용 범위를 초과합니다");
         for (let k = 0; k < run; k++) tt[n++] = b; run = 0; runBit = 1;
       };
       for (;;) {
@@ -126,7 +126,7 @@
   class Wad {
     constructor(buf) {
       this.b = new Uint8Array(buf); this.v = new DataView(buf);
-      if (this.str4(0) !== "FORM") throw new Error("게임메이커 데이터 파일(data.win)이 아닙니다");
+      if (this.str4(0) !== "FORM") throw new Error("게임메이커 데이터 파일(data.win) 형식이 아닙니다");
       this.off = {}; let p = 8;
       while (p + 8 <= this.b.length) { const n = this.str4(p), l = this.u(p + 4); this.off[n] = [p + 8, l]; p += 8 + l; }
       this.tex = new Map(); this.tpagCache = new Map(); this.dec = new TextDecoder();
@@ -146,7 +146,7 @@
       } else {
         const magic = this.str4(dofs);
         const q = magic === "2zoq" ? qoiDecode(bunzip2(raw.subarray(12))) : magic === "fioq" ? qoiDecode(raw) : null;
-        if (!q) throw new Error("모르는 그림 형식입니다");
+        if (!q) throw new Error("지원하지 않는 이미지 형식입니다");
         c = mkCanvas(q.w, q.h); c.getContext("2d").putImageData(new ImageData(q.data, q.w, q.h), 0, 0);
       }
       this.tex.set(i, c); return c;

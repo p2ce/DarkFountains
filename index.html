@@ -1454,14 +1454,14 @@ body.noscroll { overflow: hidden; }
 
 <section class="wrap page" id="view-account" hidden>
   <header class="top"><div class="eyebrow">계정 정보</div><h2 class="page-h">내 계정</h2>
-    <p class="lede">플레이한 범위를 계정 정보에 저장해 두면, 어느 기기에서 열어도 스포일러 가림이 알아서 맞춰집니다.</p>
+    <p class="lede">플레이 범위를 계정 정보에 저장하면, 어느 기기에서 접속하더라도 스포일러 가림이 자동으로 적용됩니다.</p>
   </header>
   <div class="acct-card" id="acctCard"></div>
   <h3 class="section-h">내가 플레이한 범위</h3>
-  <p class="note">고르는 즉시 계정 정보에 저장됩니다. 눈무덤 루트 항목은 스포일러라 눌러야 보입니다.</p>
+  <p class="note">선택 즉시 계정 정보에 저장됩니다. 눈무덤 루트 항목은 스포일러이므로 눌러야 표시됩니다.</p>
   <div class="acct-seen" id="acctSeen"></div>
   <h3 class="section-h pref-head">개인 설정</h3>
-  <p class="note">나에게만 적용되고, 다른 사람에게는 보이지 않습니다.</p>
+  <p class="note">본인에게만 적용되며, 다른 이용자에게는 표시되지 않습니다.</p>
   <h4 class="pref-sub">사이트 배경</h4>
   <div class="pref-grid" id="prefBg"></div>
   <h4 class="pref-sub">배경 움직임</h4>
@@ -1472,7 +1472,7 @@ body.noscroll { overflow: hidden; }
 
 <section class="wrap page" id="view-make" hidden>
   <header class="top"><div class="eyebrow">만들기</div><h2 class="page-h">가설 만들기</h2>
-    <p class="lede">가설 세우기를 누르면 가설 정보를 적은 뒤 만드는 화면으로 넘어갑니다. 내가 만든 가설의 주소도 여기서 복사할 수 있습니다.</p>
+    <p class="lede">가설 세우기를 누르면 가설 정보를 입력한 뒤 작성 화면으로 이동합니다. 작성한 가설의 주소도 이곳에서 복사할 수 있습니다.</p>
     <div class="top-row"><button class="btn primary" type="button" id="makeNewBtn">✦ 가설 세우기</button></div>
   </header>
   <h3 class="section-h">내가 만든 가설</h3>
@@ -1495,7 +1495,7 @@ body.noscroll { overflow: hidden; }
 
 <section class="wrap page" id="view-youtube" hidden>
   <header class="top"><div class="eyebrow">유튜브 채널</div><h2 class="page-h">언더테일 · 델타룬 유튜브 채널</h2>
-    <p class="lede">언더테일·델타룬 관련 채널을 국내·해외로 나눠 모았습니다. 누르면 유튜브가 새 탭에서 열립니다.</p>
+    <p class="lede">언더테일·델타룬 관련 채널을 국내·해외로 분류했습니다. 선택하면 유튜브가 새 탭에서 열립니다.</p>
     <button type="button" class="btn" id="ytApply">채널 등록 신청</button>
   </header>
   <div class="yt-list" id="ytList"></div>
@@ -1503,7 +1503,7 @@ body.noscroll { overflow: hidden; }
 
 <section class="wrap page" id="view-music" hidden>
   <header class="top"><div class="eyebrow">음악</div><h2 class="page-h">OST</h2>
-    <p class="lede">언더테일·델타룬 음악 재생목록을 모았습니다. 누르면 유튜브가 새 탭에서 열립니다.</p>
+    <p class="lede">언더테일·델타룬 음악 재생목록을 모았습니다. 선택하면 유튜브가 새 탭에서 열립니다.</p>
   </header>
   <div class="yt-list" id="musicList"></div>
 </section>
@@ -1515,10 +1515,10 @@ body.noscroll { overflow: hidden; }
   <header class="top comm-top">
     <div class="eyebrow">공유하기</div>
     <h2 class="page-h">가설 게시판</h2>
-    <p class="lede">다른 사람의 가설을 읽고, 지지나 반박 의견을 남기고, 설득된 가설에 표를 주세요.</p>
+    <p class="lede">다른 이용자의 가설을 열람하고 지지 또는 반박 의견을 남기며, 설득력 있는 가설에 투표해 주십시오.</p>
     <div class="top-row">
       <span class="note" id="who">접속 확인 중…</span>
-      <button class="btn primary" id="newBtn" type="button">✦ 가설 올리기</button>
+      <button class="btn primary" id="newBtn" type="button">✦ 가설 등록</button>
     </div>
   </header>
 
@@ -1546,7 +1546,7 @@ body.noscroll { overflow: hidden; }
         <button class="rel-trigger seen-trigger" type="button" id="seenBtn" aria-haspopup="true" aria-expanded="false"><span id="seenSummary"></span><span class="chev">⌄</span></button>
         <div class="rel-drop seen-drop" id="seenDrop" hidden></div>
       </div>
-      <span class="note">이 범위를 넘는 스포일러는 가려집니다.</span>
+      <span class="note">해당 범위를 넘는 스포일러는 가려집니다.</span>
     </div>
   </div>
 
@@ -1565,31 +1565,31 @@ body.noscroll { overflow: hidden; }
       <li><b>계정에 저장되는 설정:</b> 챕터 1 지도, 개인 설정</li>
     </ul>
     <h3>2. 처리 목적</h3>
-    <ul><li>로그인한 이용자 확인, 글쓰기와 수정, 지우기</li><li>신고 처리와 커뮤니티 이용약관 위반 대응</li><li>건의 편지 확인과 답변</li></ul>
+    <ul><li>로그인한 이용자 확인, 글 작성과 수정, 삭제</li><li>신고 처리와 커뮤니티 이용약관 위반 대응</li><li>건의 편지 확인과 답변</li></ul>
     <h3>3. 보관 기간과 파기</h3>
     <ul>
-      <li>이용자가 올린 글과 파일은 이용자가 지울 때까지 보관하고, 지우면 바로 삭제합니다.</li>
-      <li>약관 위반으로 관리자가 지운 글도 바로 삭제합니다.</li>
-      <li>사이트 운영을 끝내면 모든 정보를 지체 없이 삭제합니다.</li>
-      <li>삭제한 정보는 되살릴 수 없는 방법으로 지웁니다.</li>
+      <li>이용자가 등록한 글과 파일은 이용자가 삭제할 때까지 보관하며, 삭제 시 즉시 파기합니다.</li>
+      <li>약관 위반으로 관리자가 삭제한 글도 즉시 파기합니다.</li>
+      <li>사이트 운영을 종료하는 경우 모든 정보를 지체 없이 파기합니다.</li>
+      <li>삭제한 정보는 복구할 수 없는 방법으로 파기합니다.</li>
     </ul>
     <h3>4. 제3자 제공</h3>
     <p>사이트는 이용자의 개인정보를 다른 곳에 제공하지 않습니다. 다만 법령에 따라 수사기관 등이 정당한 절차로 요청하는 경우는 예외입니다.</p>
     <h3>5. 처리 위탁과 국외 이전</h3>
     <ul><li><b>받는 곳:</b> Anthropic, PBC (미국)</li><li><b>옮겨지는 정보:</b> 1번의 모든 정보</li><li><b>목적:</b> 사이트를 운영할 서버와 로그인 기능 제공</li><li><b>시기와 방법:</b> 이용자가 사이트를 쓸 때 인터넷으로 저장</li><li><b>보관 기간:</b> 3번과 같습니다</li></ul>
-    <p>국외 이전을 원하지 않으면 로그인하지 않고 둘러볼 수 있습니다. 다만 이때는 글을 쓸 수 없습니다.</p>
+    <p>국외 이전을 원하지 않으시면 로그인 없이 열람하실 수 있습니다. 단, 이 경우 글 작성은 제한됩니다.</p>
     <h3>6. 이용자의 권리</h3>
-    <ul><li>내가 올린 정보는 언제든지 직접 보고, 고치고, 지울 수 있습니다.</li><li>직접 하기 어려운 것은 랄세이의 가이드 마지막 장의 건의 편지로 요청하면 지체 없이 처리합니다.</li></ul>
+    <ul><li>본인이 등록한 정보는 언제든지 직접 열람, 수정, 삭제할 수 있습니다.</li><li>직접 처리하기 어려운 사항은 랄세이의 가이드 마지막 장의 건의 편지로 요청하시면 지체 없이 처리합니다.</li></ul>
     <h3>7. 안전하게 지키기 위한 조치</h3>
-    <ul><li>글과 파일을 고치거나 지우는 일은 쓴 사람과 관리자만 할 수 있습니다.</li><li>신고와 건의 편지는 관리자만 볼 수 있습니다.</li><li>사이트와의 통신은 모두 암호화(HTTPS)됩니다.</li></ul>
+    <ul><li>글과 파일의 수정 및 삭제는 작성자와 관리자만 가능합니다.</li><li>신고와 건의 편지는 관리자만 볼 수 있습니다.</li><li>사이트와의 통신은 모두 암호화(HTTPS)됩니다.</li></ul>
     <h3>8. 바뀔 때</h3>
-    <p>이 방침이 바뀌면 시행 7일 전에 사이트에 알립니다.</p>
+    <p>본 방침이 변경되는 경우 시행 7일 전에 사이트에 공지합니다.</p>
     <details class="pv-more"><summary>더 궁금한 것</summary>
       <p>이 브라우저에만 저장되는 것</p>
       <ul>
-      <li>챕터 2부터 5까지의 지도와 화면 설정은 이용자의 브라우저 안에만 저장되고, 사이트로 보내지지 않습니다.</li>
-      <li>게임 파일(data.win)은 브라우저 안에서만 읽고 어디에도 올리지 않습니다.</li>
-      <li>브라우저의 사이트 데이터를 지우면 함께 지워집니다.</li>
+      <li>챕터 2부터 5까지의 지도와 화면 설정은 이용자의 브라우저 내에만 저장되며, 사이트로 전송되지 않습니다.</li>
+      <li>게임 파일(data.win)은 브라우저 내에서만 처리되며 외부로 전송되지 않습니다.</li>
+      <li>브라우저의 사이트 데이터를 삭제하면 함께 삭제됩니다.</li>
     </ul>
     </details>
     <p class="pv-date">시행일: 2026년 12월 24일</p>
@@ -1623,9 +1623,9 @@ body.noscroll { overflow: hidden; }
     <div class="beta-note" id="betaNote" role="status" hidden><span>현재 맵 불러오기 기능은 정상 작동하지 않을 수 있습니다. 방이 끊겨 보이거나, 알맞은 위치에 방이 놓여 있지 않을 가능성이 있다는 점 양해 부탁드립니다</span><button type="button" id="betaNoteX" aria-label="안내 닫기">×</button></div>
     <div class="map-load" id="mapLoad">
       <h3 class="panel-h">맵</h3>
-      <p>델타룬 게임 파일을 불러오면, 이 브라우저 안에서 바로 지도를 만듭니다.</p>
+      <p>델타룬 게임 파일을 불러오면 현재 브라우저 내에서 즉시 지도를 생성합니다.</p>
       <label class="btn primary map-pick">게임 파일 불러오기<input type="file" id="mapFile" accept=".win,application/octet-stream" hidden></label>
-      <p class="note">델타룬 폴더 → <b>chapter1_windows ~ chapter5_windows</b> → <b>data.win</b><br>게임 파일은 어디에도 올라가지 않습니다. 만든 지도는 내 계정에만 저장돼서 다음부터는 바로 열립니다. 챕터 1부터 5까지 만들 수 있습니다.</p>
+      <p class="note">델타룬 폴더 → <b>chapter1_windows ~ chapter5_windows</b> → <b>data.win</b><br>게임 파일은 외부로 전송되지 않습니다. 생성한 지도는 본인 계정에만 저장되어 이후 즉시 열람할 수 있습니다. 챕터 1부터 5까지 생성할 수 있습니다.</p>
       <p class="map-status" id="mapStatus" role="status" aria-live="polite"></p>
     </div>
     <div class="map-view" id="mapView" hidden>
@@ -1637,7 +1637,7 @@ body.noscroll { overflow: hidden; }
           <button type="button" id="mapOut" aria-label="축소">−</button><button type="button" id="mapZ">100%</button><button type="button" id="mapIn" aria-label="확대">+</button><button type="button" id="mapFit">전체</button>
         </div>
         <span class="map-saved" id="mapSaved"></span>
-        <button type="button" class="btn small ghost" id="mapDel" hidden>저장 지우기</button>
+        <button type="button" class="btn small ghost" id="mapDel" hidden>저장 삭제</button>
         <label class="btn small ghost map-pick">다른 파일<input type="file" id="mapFile2" accept=".win,application/octet-stream" hidden></label>
       </div>
     </div>
@@ -1669,7 +1669,7 @@ body.noscroll { overflow: hidden; }
     <div class="field"><label for="fTitle">가설 제목</label><input id="fTitle" maxlength="120" placeholder="예: 크리스의 영혼은 처음부터 크리스의 것이 아니었다"></div>
     <div class="field"><span>분류</span><div class="cat-box" id="fCatBox" role="group" aria-label="분류"></div></div>
     <div class="field"><label for="fSummary">한 줄 요약</label><input id="fSummary" maxlength="200" placeholder="가설의 핵심을 한 문장으로"></div>
-    <div class="field"><label for="fBody">근거와 내용</label><textarea id="fBody" rows="8" maxlength="12000" placeholder="장면, 대사, 숨겨진 요소, 음악 모티프 등 근거를 적어 주세요. 자세한 관계도는 올린 뒤 수사 보드에서 그릴 수 있습니다."></textarea></div>
+    <div class="field"><label for="fBody">근거와 내용</label><textarea id="fBody" rows="8" maxlength="12000" placeholder="장면, 대사, 숨겨진 요소, 음악 모티프 등 근거를 작성해 주십시오. 상세한 관계도는 등록 후 수사 보드에서 작성할 수 있습니다."></textarea></div>
     <div class="field"><span>자기평가</span><div id="fRateBox" class="rate-box"></div></div>
     <div class="field"><span>참조</span><div id="fRefBox" class="ref-box"></div></div>
     <div class="field"><span>관련 인물 · 아이템 · 장소</span><div id="fRelBox" class="rel-grid"></div></div>
@@ -1677,14 +1677,14 @@ body.noscroll { overflow: hidden; }
     <p class="err" id="fErr" hidden></p>
     <div class="box-actions">
       <button class="btn ghost" type="button" id="cancelBtn">취소</button>
-      <button class="btn primary" type="submit" id="saveBtn">올리기</button>
+      <button class="btn primary" type="submit" id="saveBtn">등록</button>
     </div>
   </form>
 </div>
 
 <div class="popover" id="popover" hidden></div>
 <div class="pickbar" id="pickbar" hidden>
-  <span>📌 이 메모가 의미하는 곳으로 이동한 뒤 아무 키나 누르세요. 그 위치가 바로가기로 저장됩니다.</span>
+  <span>📌 해당 메모가 가리키는 위치로 이동한 뒤 아무 키나 누르십시오. 그 위치가 바로가기로 저장됩니다.</span>
   <button type="button" id="pickSave">여기로 지정</button>
   <button type="button" id="pickCancel">취소</button>
 </div>
@@ -1849,11 +1849,11 @@ body.noscroll { overflow: hidden; }
   }
   // pick a picture, crop the middle square to 128×128 and store it as this entry's icon
   function pickEntImage(e) {
-    if (!state.assets || !state.db) { toast("사진을 올릴 권한이 없습니다."); return; }
+    if (!state.assets || !state.db) { toast("사진 업로드 권한이 없습니다."); return; }
     const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
     inp.onchange = async () => {
       const f = inp.files && inp.files[0]; if (!f) return;
-      if (f.size > 8 * 1024 * 1024) { toast("8MB 이하 사진만 올릴 수 있습니다."); return; }
+      if (f.size > 8 * 1024 * 1024) { toast("8MB 이하의 사진만 업로드할 수 있습니다."); return; }
       try {
         const bmp = await createImageBitmap(f);
         const side = Math.min(bmp.width, bmp.height), cv = document.createElement("canvas"); cv.width = cv.height = 128;
@@ -1862,8 +1862,8 @@ body.noscroll { overflow: hidden; }
         toast("사진을 올리는 중…");
         const up = await state.assets.upload(blob);
         await (touchMe(), state.db.doc(UP(state.myId, "entimgs", e.id))).set({ url: assetUrl(up), assetId: up.id, by: state.myId, at: Date.now() });
-        toast(`${e.name} 사진을 넣었습니다`);
-      } catch (err) { toast(err && err.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진을 넣지 못했습니다."); }
+        toast(`${e.name} 사진을 등록했습니다`);
+      } catch (err) { toast(err && err.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 등록에 실패했습니다."); }
     };
     inp.click();
   }
@@ -1902,7 +1902,7 @@ body.noscroll { overflow: hidden; }
           if (state.assets && state.myId && state.canWrite !== false) row.append(btn("rel-img", state.entImgs[e.id] ? "사진 바꾸기" : "사진 넣기", () => pickEntImage(e), `${e.name} 네모 사진 넣기`));
           list.append(row);
         });
-        if (!list.children.length) list.append(el("p", "hint", "목록에 없습니다. 아래에서 직접 추가하세요."));
+        if (!list.children.length) list.append(el("p", "hint", "목록에 없는 항목입니다. 아래에서 직접 추가하십시오."));
       };
       q.oninput = () => { state.relQuery = q.value; fill(); };
       fill();
@@ -2049,7 +2049,7 @@ body.noscroll { overflow: hidden; }
     state.formTags.forEach(t => {
       const L = tagLabel(t); if (!L) return;
       const e = el("span", "cat-tag " + (L.g.cls || "")); e.append(el("span", null, L.text));
-      e.append(btn("cat-tag-x", "×", () => { state.formTags = state.formTags.filter(x => x !== t); renderCatBox(); }, L.text + " 빼기"));
+      e.append(btn("cat-tag-x", "×", () => { state.formTags = state.formTags.filter(x => x !== t); renderCatBox(); }, L.text + " 제외"));
       tags.append(e);
     });
     box.append(tags);
@@ -2109,7 +2109,7 @@ body.noscroll { overflow: hidden; }
   function renderSpoilBox() {
     const box = $("fSpoilBox"); box.replaceChildren();
     const rs = state.formSpoil;
-    if (!rs.length) box.append(el("p", "hint", "범위가 없으면 '스포일러 없음'으로 올라갑니다."));
+    if (!rs.length) box.append(el("p", "hint", "범위를 지정하지 않으면 '스포일러 없음'으로 등록됩니다."));
     rs.forEach((r, i) => {
       const row = el("div", "spoil-row");
       const mk = (val, id, label, onch) => { const s = el("select"); s.id = id; s.setAttribute("aria-label", label); CHAPS.forEach(c => { const o = el("option", null, c.label); o.value = c.v; s.append(o); }); s.value = val; s.onchange = () => onch(Number(s.value)); return s; };
@@ -2256,12 +2256,12 @@ body.noscroll { overflow: hidden; }
     clearTimeout(seenTimer);
     seenTimer = setTimeout(async () => {
       try { await state.db.doc(`data/users/${state.myId}/profile`).set({ seen: [...state.seenSet], prefs: state.prefs, at: Date.now() }); state.seenFromAccount = true; }
-      catch { toast("계정 정보에 저장하지 못했습니다. 이 브라우저에만 기억해 두겠습니다."); }
+      catch { toast("계정 정보 저장에 실패했습니다. 현재 브라우저에만 임시로 저장합니다."); }
     }, 500);
   }
   function seenSummary() {
     const n = state.seenSet.size;
-    if (!n) return "아직 안 해봤습니다";
+    if (!n) return "기록 없음";
     if (RELEASED_KEYS().every(k => state.seenSet.has(k)) && n === RELEASED_KEYS().length) return "공개된 내용 모두";
     return `${n}개 선택됨`;
   }
@@ -2270,7 +2270,7 @@ body.noscroll { overflow: hidden; }
   function buildSeenEditor(container, prefix) {
     container.replaceChildren();
     const quick = el("div", "seen-quick");
-    quick.append(btn("btn small ghost", "공개된 것 모두", () => { RELEASED_KEYS().forEach(k => state.seenSet.add(k)); seenChanged(); buildSeenEditor(container, prefix); }, "눈무덤 루트는 빼고 고릅니다"),
+    quick.append(btn("btn small ghost", "공개된 것 모두", () => { RELEASED_KEYS().forEach(k => state.seenSet.add(k)); seenChanged(); buildSeenEditor(container, prefix); }, "눈무덤 루트는 제외하고 선택합니다"),
       btn("btn small ghost", "모두 해제", () => { state.seenSet = new Set(); seenChanged(); buildSeenEditor(container, prefix); }));
     container.append(quick);
     SEEN_GROUPS.forEach(g => {
@@ -2298,9 +2298,9 @@ body.noscroll { overflow: hidden; }
     d.replaceChildren();
     const note = el("div", "seen-note");
     if (state.myId) {
-      note.append(el("span", null, state.seenFromAccount ? "계정 정보에 저장된 플레이 범위를 바탕으로 골랐습니다. 여기서 바꿔도 계정 정보에 저장됩니다." : "여기서 고르면 계정 정보에 저장됩니다."),
+      note.append(el("span", null, state.seenFromAccount ? "계정 정보에 저장된 플레이 범위를 기준으로 선택했습니다. 이곳에서 변경한 내용도 계정 정보에 저장됩니다." : "이곳에서 선택한 내용은 계정 정보에 저장됩니다."),
         btn("link-btn", "계정 정보 바꾸기 →", () => { state.seenOpen = false; renderSeen(); go("account"); }));
-    } else note.append(el("span", null, "로그인하면 플레이 범위가 계정 정보에 저장됩니다. 지금은 이 브라우저에만 기억합니다."));
+    } else note.append(el("span", null, "로그인 시 플레이 범위가 계정 정보에 저장됩니다. 현재는 이 브라우저에만 저장됩니다."));
     d.append(note);
     const body = el("div", "seen-body"); d.append(body);
     buildSeenEditor(body, "seen");
@@ -2327,12 +2327,12 @@ body.noscroll { overflow: hidden; }
   const fmtDateTime = (ms) => { const d = new Date(ms); return isNaN(d) ? "" : `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
   const fmtDate = (ms) => { const d = new Date(ms); return isNaN(d) ? "" : `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`; };
   const writeErr = (e) => {
-    if (e && e.code === "invalid_argument") { state.canWrite = false; updateWho(); render(); return "이 페이지에 글을 쓸 권한이 없습니다. 공유한 사람에게 참여자(Contributor) 권한을 요청해 주세요."; }
-    if (e && e.code === "quota_exceeded") return "저장 공간이 가득 찼습니다. 오래된 글을 정리해야 새 글을 올릴 수 있습니다.";
+    if (e && e.code === "invalid_argument") { state.canWrite = false; updateWho(); render(); return "해당 페이지에 글을 작성할 권한이 없습니다. 공유자에게 참여자(Contributor) 권한을 요청해 주십시오."; }
+    if (e && e.code === "quota_exceeded") return "저장 공간이 부족합니다. 기존 글을 정리해야 새 글을 등록할 수 있습니다.";
     if (e && e.code === "rate_limited") return e.userMessage;
-    if (e && e.code === "permission_denied") return "이 글을 저장할 권한이 없습니다. 로그인했는지 확인해 주세요.";
-    if (e && e.code === "too_large") return "글이 너무 커서 저장하지 못했습니다.";
-    return "저장하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    if (e && e.code === "permission_denied") return "해당 글을 저장할 권한이 없습니다. 로그인 상태를 확인해 주십시오.";
+    if (e && e.code === "too_large") return "글의 용량이 초과되어 저장할 수 없습니다.";
+    return "저장에 실패했습니다. 잠시 후 다시 시도해 주십시오.";
   };
 
   const voteCount = (tid) => Object.values(state.votes).reduce((n, p) => n + (p && p[tid] ? 1 : 0), 0);
@@ -2364,7 +2364,7 @@ body.noscroll { overflow: hidden; }
         n.oninput = () => { f[key] = n.value; render(); }; return n;
       };
       r.append(s, num("min", "이상"), el("span", "note", "이상"), num("max", "이하"), el("span", "note", "이하"),
-        btn("iconbtn", "×", () => { state.adv.splice(i, 1); renderAdv(); render(); }, "기준 빼기"));
+        btn("iconbtn", "×", () => { state.adv.splice(i, 1); renderAdv(); render(); }, "기준 제외"));
       box.append(r);
     });
     if (state.adv.length < ADV.length) box.append(btn("btn small ghost", "+ 기준 추가", () => {
@@ -2424,12 +2424,12 @@ body.noscroll { overflow: hidden; }
     if (state.loaded) $("status").textContent = bait ? `떡밥 ${state.theories.filter(t => t.kind === "bait").length}개` : `가설 ${state.theories.filter(t => t.kind !== "bait").length}개`;
     if (state.loaded && !state.theories.some(t => (t.kind === "bait") === bait)) {
       const e = el("div", "empty");
-      e.append(el("strong", null, bait ? "아직 올라온 떡밥이 없습니다" : "아직 올라온 가설이 없습니다"));
-      e.append(el("span", null, bait ? "게임에서 발견한 수상한 장면, 대사, 숨은 요소를 떡밥으로 올려 주세요." : "첫 번째 가설을 남겨 주세요. 크리스와 플레이어의 관계, 갤럭시 나이트의 정체, 두 세계의 시간선처럼 떠오르는 떡밥이면 무엇이든 좋습니다."));
+      e.append(el("strong", null, bait ? "등록된 떡밥이 없습니다" : "등록된 가설이 없습니다"));
+      e.append(el("span", null, bait ? "게임에서 발견한 수상한 장면, 대사, 숨은 요소를 떡밥으로 등록해 주십시오." : "첫 번째 가설을 남겨 주십시오. 크리스와 플레이어의 관계, 갤럭시 나이트의 정체, 두 세계의 시간선 등 어떤 떡밥이든 환영합니다."));
       if (state.canWrite !== false && state.db && state.myId) e.append(btn("btn primary", bait ? "✦ 첫 떡밥 올리기" : "✦ 첫 가설 올리기", openNew));
       listEl.append(e);
     } else if (state.loaded && list.length === 0) {
-      listEl.append(el("div", "empty", bait ? "조건에 맞는 떡밥이 없습니다. 검색어나 분류를 바꿔 보세요." : "조건에 맞는 가설이 없습니다. 검색어나 분류를 바꿔 보세요."));
+      listEl.append(el("div", "empty", bait ? "조건에 해당하는 떡밥이 없습니다. 검색어 또는 분류를 변경해 보십시오." : "조건에 해당하는 가설이 없습니다. 검색어 또는 분류를 변경해 보십시오."));
     }
     list.forEach(t => listEl.append(card(t, counts[t.id] || 0)));
     if (keep) { const n = document.getElementById(keep.id); if (n) { n.focus({ preventScroll: true }); try { if (keep.s != null) n.setSelectionRange(keep.s, keep.e); } catch {} } }
@@ -2482,7 +2482,7 @@ body.noscroll { overflow: hidden; }
     c.append(veil);
     const foot = el("div", "foot"); const fl = el("div", "foot-left");
     const mine = myVote(t.id);
-    const pv = btn("persuade", null, () => toggleVote(t.id), "이 가설에 설득됐다면 눌러 주세요");
+    const pv = btn("persuade", null, () => toggleVote(t.id), "이 가설에 설득되셨다면 눌러 주십시오");
     pv.setAttribute("aria-pressed", String(mine));
     pv.append(el("span", null, mine ? "✦ 설득됨" : "✧ 설득됨"), el("span", "n", String(voteCount(t.id))));
     pv.disabled = !state.myId || state.canWrite === false;
@@ -2496,13 +2496,13 @@ body.noscroll { overflow: hidden; }
   function detail(t) {
     const d = el("div", "detail");
     if (t.kind === "bait") { const bd = el("div", "chat-body"); if (t.body) bd.append(mdRender(t.body)); d.append(bd); }
-    else d.append(t.body ? el("p", "body", t.body) : el("p", "note", "본문 없이 요약만 올라온 가설입니다."));
+    else d.append(t.body ? el("p", "body", t.body) : el("p", "note", "본문 없이 요약만 등록된 가설입니다."));
     if (t.kind !== "bait") d.append(btn("btn small primary board-open-btn", "🔍 수사 보드 열기", () => openBoard(t.id)));
     if (canManage(t)) {
       const row = el("div", "cform-row");
       if (state.confirmDel === t.id) {
-        const cf = el("div", "confirm", t.kind === "bait" ? "이 떡밥과 토론을 모두 지우시겠습니까?" : "이 가설과 보드, 토론을 모두 지우시겠습니까?");
-        cf.append(btn("btn small danger", "지우기", () => deleteTheory(t)), btn("btn small ghost", "취소", () => { state.confirmDel = null; render(true); }));
+        const cf = el("div", "confirm", t.kind === "bait" ? "해당 떡밥과 토론을 모두 삭제하시겠습니까?" : "해당 가설과 보드, 토론을 모두 삭제하시겠습니까?");
+        cf.append(btn("btn small danger", "삭제", () => deleteTheory(t)), btn("btn small ghost", "취소", () => { state.confirmDel = null; render(true); }));
         row.append(cf);
       } else row.append(btn("btn small ghost", "수정", () => openEdit(t)), btn("btn small ghost", "삭제", () => { state.confirmDel = t.id; render(true); }));
       d.append(row);
@@ -2526,8 +2526,8 @@ body.noscroll { overflow: hidden; }
     const list = el("div", "comments");
     const cs = tops.filter(c => state.cFilter === "all" || (STANCES[c.stance] ? c.stance : "add") === state.cFilter)
       .sort((CSORTS[state.cSort] || CSORTS.agree).fn);
-    if (!tops.length) list.append(el("p", "note", "아직 의견이 없습니다. 지지, 반박, 보충 근거를 남겨 보세요."));
-    else if (!cs.length) list.append(el("p", "note", "이 종류의 의견은 아직 없습니다."));
+    if (!tops.length) list.append(el("p", "note", "등록된 의견이 없습니다. 지지, 반박, 보충 근거를 남겨 보십시오."));
+    else if (!cs.length) list.append(el("p", "note", "해당 유형의 의견이 없습니다."));
     cs.forEach(cm => {
       const thread = el("div", "thread");
       thread.append(commentEl(cm, null));
@@ -2543,14 +2543,14 @@ body.noscroll { overflow: hidden; }
     d.append(list);
     if (state.db && state.myId && state.canWrite !== false) {
       const f = el("form", "cform");
-      const ta = draftArea("c-" + t.id, "의견을 남겨 주세요", "토론 의견");
+      const ta = draftArea("c-" + t.id, "의견을 입력해 주십시오", "토론 의견");
       const row = el("div", "cform-row");
       const sel = stancePicker("cs-" + t.id, state.drafts["cs-" + t.id] || "support", (v) => { state.drafts["cs-" + t.id] = v; });
       const sb = el("button", "btn small primary", "남기기"); sb.type = "submit";
       row.append(sel, sb); f.append(ta, row);
       f.onsubmit = async (e) => {
         e.preventDefault(); const body = ta.value.trim(); if (!body) return; sb.disabled = true;
-        try { await myCol("comments").add({ theoryId: t.id, body, stance: sel.value, authorId: state.myId, createdAt: Date.now(), rev: 0 }); clearDraft("c-" + t.id); ta.value = ""; toast("의견을 남겼습니다"); }
+        try { await myCol("comments").add({ theoryId: t.id, body, stance: sel.value, authorId: state.myId, createdAt: Date.now(), rev: 0 }); clearDraft("c-" + t.id); ta.value = ""; toast("의견이 등록되었습니다"); }
         catch (err) { toast(writeErr(err)); }
         sb.disabled = false;
       };
@@ -2608,8 +2608,8 @@ body.noscroll { overflow: hidden; }
       acts.append(btn("act", state.editCmt === cm.id ? "수정 취소" : "수정", () => { state.editCmt = state.editCmt === cm.id ? null : cm.id; state.confirmCmt = null; render(true); if (state.editCmt) setTimeout(() => $("ed-" + cm.id)?.focus(), 0); }));
     if (!cm.deleted && (isMine(cm) || state.isOwner) && canWriteNow()) {
       if (state.confirmCmt === cm.id) {
-        const cf = el("span", "confirm", "지우시겠습니까? 내용은 기록에 남습니다.");
-        cf.append(btn("act danger", "지우기", () => softDelete(cm)), btn("act", "취소", () => { state.confirmCmt = null; render(true); }));
+        const cf = el("span", "confirm", "삭제하시겠습니까? 내용은 기록에 보존됩니다.");
+        cf.append(btn("act danger", "삭제", () => softDelete(cm)), btn("act", "취소", () => { state.confirmCmt = null; render(true); }));
         acts.append(cf);
       } else acts.append(btn("act", "삭제", () => { state.confirmCmt = cm.id; state.editCmt = null; render(true); }));
     }
@@ -2629,7 +2629,7 @@ body.noscroll { overflow: hidden; }
 
   function historyEl(cm, isReply) {
     const h = el("div", "hist");
-    h.append(el("div", "hist-h", (cm.history || []).length ? "이전 기록" : "아직 수정되거나 삭제된 적이 없습니다. 고치거나 지우면 이전 내용이 여기에 남습니다."));
+    h.append(el("div", "hist-h", (cm.history || []).length ? "이전 기록" : "수정 또는 삭제 이력이 없습니다. 수정하거나 삭제하면 이전 내용이 이곳에 기록됩니다."));
     const rows = (cm.history || []).map(v => ({ ...v, cur: false }));
     if (!cm.deleted) rows.push({ body: cm.body, stance: cm.stance, at: cm.editedAt || cm.createdAt, rev: cm.rev || 0, cur: true });
     rows.forEach(v => {
@@ -2648,7 +2648,7 @@ body.noscroll { overflow: hidden; }
 
   function editForm(cm, isReply) {
     const f = el("form", "cform edit");
-    const ta = draftArea("ed-" + cm.id, "고칠 내용을 적어 주세요", "의견 수정", cm.body);
+    const ta = draftArea("ed-" + cm.id, "수정할 내용을 입력해 주십시오", "의견 수정", cm.body);
     const row = el("div", "cform-row");
     let sel = null;
     let toT = null, toP = null;
@@ -2676,7 +2676,7 @@ body.noscroll { overflow: hidden; }
       if (isReply) { upd.toTheory = nt; upd.toParent = np; }
       try {
         await docOf("comments", cm).update(upd);
-        state.editCmt = null; clearDraft("ed-" + cm.id); toast("의견을 고쳤습니다");
+        state.editCmt = null; clearDraft("ed-" + cm.id); toast("의견이 수정되었습니다");
       } catch (err) { toast(writeErr(err)); sb.disabled = false; }
     };
     return f;
@@ -2686,29 +2686,29 @@ body.noscroll { overflow: hidden; }
     const history = (cm.history || []).concat([{ body: cm.body || "", stance: cm.stance || "", toTheory: cm.toTheory || "none", toParent: cm.toParent || "none", at: cm.editedAt || cm.createdAt, rev: cm.rev || 0 }]);
     try {
       await docOf("comments", cm).update({ deleted: true, deletedAt: Date.now(), deletedBy: state.myId, body: "", history });
-      state.confirmCmt = null; if (state.replyTo === cm.id) state.replyTo = null; toast("지웠습니다. 기록에서 이전 내용을 볼 수 있습니다.");
+      state.confirmCmt = null; if (state.replyTo === cm.id) state.replyTo = null; toast("삭제되었습니다. 기록에서 이전 내용을 확인할 수 있습니다.");
     } catch (e) { toast(writeErr(e)); }
   }
 
   function replyForm(t, parent) {
     const f = el("form", "cform reply-form");
-    const ta = draftArea("rp-" + parent.id, "답글을 남겨 주세요", "답글");
+    const ta = draftArea("rp-" + parent.id, "답글을 입력해 주십시오", "답글");
     const row = el("div", "cform-row");
     const pk = el("div", "rel-pickers");
     const toT = sidePicker("rt-" + parent.id, "글쓴이(가설)에 대해", state.drafts["rt-" + parent.id] || "none", (v) => { state.drafts["rt-" + parent.id] = v; });
     const toP = sidePicker("rpp-" + parent.id, "원댓글에 대해", state.drafts["rpp-" + parent.id] || "none", (v) => { state.drafts["rpp-" + parent.id] = v; });
     pk.append(toT, toP); f.append(pk);
     const sb = el("button", "btn small primary", "답글 달기"); sb.type = "submit";
-    if ((parent.rev || 0) > 0) row.append(el("span", "note", `지금 보이는 ${revLabel(parent.rev)}본에 다는 답글로 표시됩니다.`));
+    if ((parent.rev || 0) > 0) row.append(el("span", "note", `현재 표시된 ${revLabel(parent.rev)}본에 대한 답글로 표시됩니다.`));
     row.append(sb); f.append(ta, row);
     f.onsubmit = async (e) => {
       e.preventDefault(); const body = ta.value.trim(); if (!body) return;
       const cur = state.comments.find(c => c.id === parent.id);
-      if (!cur || cur.deleted) { toast("삭제된 의견에는 답글을 달 수 없습니다."); state.replyTo = null; render(true); return; }
+      if (!cur || cur.deleted) { toast("삭제된 의견에는 답글을 작성할 수 없습니다."); state.replyTo = null; render(true); return; }
       sb.disabled = true;
       try {
         await myCol("comments").add({ theoryId: t.id, parentId: parent.id, replyToRev: cur.rev || 0, body, stance: "reply", toTheory: toT.value, toParent: toP.value, authorId: state.myId, createdAt: Date.now(), rev: 0 });
-        clearDraft("rp-" + parent.id); clearDraft("rt-" + parent.id); clearDraft("rpp-" + parent.id); state.replyTo = null; toast("답글을 달았습니다");
+        clearDraft("rp-" + parent.id); clearDraft("rt-" + parent.id); clearDraft("rpp-" + parent.id); state.replyTo = null; toast("답글이 등록되었습니다");
       } catch (err) { toast(writeErr(err)); sb.disabled = false; }
     };
     return f;
@@ -2813,9 +2813,9 @@ body.noscroll { overflow: hidden; }
 
   // ---------- theory composer ----------
   function openNew() {
-    if (!state.db || !state.myId) { toast(state.kind === "bait" ? "로그인한 사람만 떡밥을 올릴 수 있습니다." : "로그인한 사람만 가설을 올릴 수 있습니다."); return; }
+    if (!state.db || !state.myId) { toast(state.kind === "bait" ? "떡밥 등록은 로그인한 이용자만 가능합니다." : "가설 등록은 로그인한 이용자만 가능합니다."); return; }
     if (state.kind === "bait") { state.baitWrite = "new"; renderBaitWrite(); return; }
-    state.editing = null; state.editKind = state.kind; $("formTitle").textContent = state.kind === "bait" ? "새 떡밥" : "어둠의 샘 창조"; $("saveBtn").textContent = "올리기";
+    state.editing = null; state.editKind = state.kind; $("formTitle").textContent = state.kind === "bait" ? "새 떡밥" : "어둠의 샘 창조"; $("saveBtn").textContent = "등록";
     ["fTitle", "fSummary", "fBody"].forEach(id => $(id).value = "");
     state.formTags = [...state.cats].filter(g => !(CATS.find(c => c.id === g) || {}).subs).map(id => ({ id })); state.catPick = newPick(); renderCatBox();
     state.formRel = {}; state.formSpoil = []; state.relOpen = null; renderRelBox(); renderSpoilBox();
@@ -2841,9 +2841,9 @@ body.noscroll { overflow: hidden; }
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const title = $("fTitle").value.trim(), summary = $("fSummary").value.trim();
-    if (!title || !summary) { $("fErr").textContent = "제목과 한 줄 요약을 적어 주세요."; $("fErr").hidden = false; return; }
+    if (!title || !summary) { $("fErr").textContent = "제목과 한 줄 요약을 입력해 주십시오."; $("fErr").hidden = false; return; }
     addPicked();
-    if (!state.formTags.length) { $("fErr").textContent = state.catPick.group ? "세부 분류를 고르고 추가를 눌러 주세요." : "분류를 하나 이상 골라 주세요."; $("fErr").hidden = false; renderCatBox(); return; }
+    if (!state.formTags.length) { $("fErr").textContent = state.catPick.group ? "세부 분류를 선택한 뒤 추가를 눌러 주십시오." : "분류를 하나 이상 선택해 주십시오."; $("fErr").hidden = false; renderCatBox(); return; }
     const formCats = [...new Set(state.formTags.map(t => t.id))], utTags = state.formTags.filter(t => catGroup(t.id) === "ut"), drTags = state.formTags.filter(t => t.ch);
     const related = {};
     REL_GROUPS.forEach(g => { const a = (state.formRel[g.id] || []).filter(k => typeof k === "string" && (ENT[k] || k.startsWith("c:"))).slice(0, 20); if (a.length) related[g.id] = a; });
@@ -2854,9 +2854,9 @@ body.noscroll { overflow: hidden; }
     $("saveBtn").disabled = true;
     try {
       const isBait = state.editKind === "bait";
-      if (state.editing) { await docOf("theories", theory(state.editing)).update(Object.assign(data, { editedAt: Date.now() })); toast(isBait ? "떡밥을 수정했습니다" : "가설을 수정했습니다"); }
-      else if (isBait) { const ref = await myCol("theories").add(Object.assign(data, { kind: "bait", authorId: state.myId, createdAt: Date.now() })); state.open = ref.id; toast("떡밥을 올렸습니다"); }
-      else { const ref = await myCol("theories").add(Object.assign(data, { authorId: state.myId, createdAt: Date.now() })); state.open = ref.id; toast("가설을 올렸습니다. 수사 보드도 채워 보세요."); if (state.toMakeSpace) { state.toMakeSpace = false; closeForm(); setTimeout(() => openBoard(ref.id), 300); } }
+      if (state.editing) { await docOf("theories", theory(state.editing)).update(Object.assign(data, { editedAt: Date.now() })); toast(isBait ? "떡밥이 수정되었습니다" : "가설이 수정되었습니다"); }
+      else if (isBait) { const ref = await myCol("theories").add(Object.assign(data, { kind: "bait", authorId: state.myId, createdAt: Date.now() })); state.open = ref.id; toast("떡밥이 등록되었습니다"); }
+      else { const ref = await myCol("theories").add(Object.assign(data, { authorId: state.myId, createdAt: Date.now() })); state.open = ref.id; toast("가설이 등록되었습니다. 수사 보드도 작성해 보십시오."); if (state.toMakeSpace) { state.toMakeSpace = false; closeForm(); setTimeout(() => openBoard(ref.id), 300); } }
       closeForm();
     } catch (err) { $("fErr").textContent = writeErr(err); $("fErr").hidden = false; }
     $("saveBtn").disabled = false;
@@ -2866,14 +2866,14 @@ body.noscroll { overflow: hidden; }
       for (const cm of commentsFor(t.id)) { try { await docOf("comments", cm).delete(); } catch {} }
       try { await boardDoc(t.id).delete(); } catch {}
       await docOf("theories", t).delete();
-      state.open = null; state.confirmDel = null; toast("가설을 지웠습니다");
+      state.open = null; state.confirmDel = null; toast("가설이 삭제되었습니다");
     } catch (e) { toast(writeErr(e)); }
   }
   function updateWho() {
     updateLoginBtn();
     const who = $("who");
-    if (!state.db) { who.textContent = "로그인하면 가설을 읽고 올릴 수 있습니다."; $("newBtn").hidden = true; return; }
-    if (state.canWrite === false || !state.myId) { who.textContent = "읽기 전용으로 보고 있습니다."; $("newBtn").hidden = true; return; }
+    if (!state.db) { who.textContent = "로그인 후 가설을 열람하고 등록할 수 있습니다."; $("newBtn").hidden = true; return; }
+    if (state.canWrite === false || !state.myId) { who.textContent = "읽기 전용 모드입니다."; $("newBtn").hidden = true; return; }
     who.textContent = `${(state.me && state.me.name) || "연구원"}님, 어서 오세요.`; $("newBtn").hidden = false;
   }
 
@@ -2931,7 +2931,7 @@ body.noscroll { overflow: hidden; }
           renderBoard();
           if (first) { if (scroll) applyScroll(scroll); else centerBoard(); }
           first = false;
-        }, () => { toast("보드를 불러오지 못했습니다."); });
+        }, () => { toast("보드를 불러오는 데 실패했습니다."); });
       } else { state.board = emptyBoard(); renderBoard(); centerBoard(); }
     } else if (scroll) applyScroll(scroll); else centerBoard();
     $("bvTitle").textContent = t.title;
@@ -3047,8 +3047,8 @@ body.noscroll { overflow: hidden; }
       const e = el("div", "board-empty");
       e.append(el("strong", null, "아직 비어 있는 수사 보드입니다"));
       e.append(el("span", null, editable
-        ? "위의 [+] 추가로 인물, 장소, 글밥 메모를 붙이세요. 카드 밑의 회색 점을 끌어 다른 카드의 점에 놓으면 연결선이 생기고, 아래 줄에서 중요도 색을 정할 수 있습니다."
-        : "글쓴이가 아직 보드를 채우지 않았습니다."));
+        ? "상단의 [+] 추가로 인물, 장소, 글밥 메모를 붙이십시오. 카드 하단의 회색 점을 다른 카드의 점에 끌어다 놓으면 연결선이 생성되며, 아래 줄에서 중요도 색상을 지정할 수 있습니다."
+        : "작성자가 아직 보드를 작성하지 않았습니다."));
       cardsEl.append(e);
     }
     state.board.cards.forEach(c => cardsEl.append(boardCard(c, editable)));
@@ -3144,11 +3144,11 @@ body.noscroll { overflow: hidden; }
       if (used) slot.style.setProperty("--c", col?.color || "#888");
       const sq = btn("sq slot-sq", null, () => {
         if (used) { editable ? openLinkColor(used) : openPanel({ mode: "view", cardId: c.id }); }
-        else if (editable) toast("아래 회색 점을 다른 카드의 점까지 끌면 연결됩니다.");
+        else if (editable) toast("하단의 회색 점을 다른 카드의 점까지 끌면 연결됩니다.");
       }, used ? `${cardLabel(other)} 연결${col?.meaning ? " · " + col.meaning : ""}` : "빈 연결점");
       const p = el("button", "port" + (used ? " on" : ""));
       p.type = "button"; p.dataset.card = c.id; p.dataset.i = i;
-      p.setAttribute("aria-label", editable ? `${cardLabel(c)} 연결점 ${i + 1}: 끌어서 다른 카드의 점에 놓으세요` : `${cardLabel(c)} 연결점`);
+      p.setAttribute("aria-label", editable ? `${cardLabel(c)} 연결점 ${i + 1}: 다른 카드의 연결점으로 끌어다 놓으십시오` : `${cardLabel(c)} 연결점`);
       if (state.pendingPort && state.pendingPort.card === c.id && state.pendingPort.i === i) p.classList.add("pending");
       if (editable) wirePort(p, c.id, i); else p.tabIndex = -1;
       slot.append(sq, el("span", "stub"), p);
@@ -3171,7 +3171,7 @@ body.noscroll { overflow: hidden; }
   // ---- removing a connection dot ----
   const portLinks = (cid, i) => state.board.links.filter(l => (l.from === cid && portOf(l, "fp") === i) || (l.to === cid && portOf(l, "tp") === i));
   function askRemovePort(c, i) {
-    if (portTotal(c) <= 1) { toast("연결점은 하나 이상 있어야 합니다."); return; }
+    if (portTotal(c) <= 1) { toast("연결점은 최소 하나 이상 필요합니다."); return; }
     if (portLinks(c.id, i).length) openPanel({ mode: "portdel", cardId: c.id, port: i });
     else removePort(c, i);
   }
@@ -3188,11 +3188,11 @@ body.noscroll { overflow: hidden; }
     if (state.pendingPort && state.pendingPort.card === c.id) state.pendingPort = null;
     if (state.panel && state.panel.mode === "portdel") state.panel = { mode: "edit", cardId: c.id };
     renderBoard(); saveBoard();
-    toast(gone.size ? `연결점과 연결 ${gone.size}개를 지웠습니다` : "연결점을 지웠습니다");
+    toast(gone.size ? `연결점과 연결 ${gone.size}개가 삭제되었습니다` : "연결점이 삭제되었습니다");
   }
   function portDelPanel(pan, c, i) {
     const ls = portLinks(c.id, i);
-    pan.append(el("p", "hint", `${cardLabel(c)}의 ${i + 1}번째 연결점에 연결이 ${ls.length}개 있습니다. 연결점을 지우면 이 연결도 함께 끊깁니다.`));
+    pan.append(el("p", "hint", `${cardLabel(c)}의 ${i + 1}번째 연결점에 연결 ${ls.length}개가 존재합니다. 연결점을 삭제하면 해당 연결도 함께 해제됩니다.`));
     ls.forEach(l => {
       const other = cardById(l.from === c.id ? l.to : l.from);
       const row = el("div", "link-edit"); const sq = el("span", "sq"); sq.style.setProperty("--c", colorById(l.color)?.color || "#888");
@@ -3268,13 +3268,13 @@ body.noscroll { overflow: hidden; }
         if (moved) {
           const hit = dropTarget(ev.clientX, ev.clientY, cardId);
           if (hit) makeLink(cardId, i, hit.card, hit.i, ev.clientX, ev.clientY);
-          else if (document.elementFromPoint(ev.clientX, ev.clientY)?.closest(`.bcard[data-id="${cardId}"]`)) toast("다른 카드에 놓아야 연결됩니다.");
+          else if (document.elementFromPoint(ev.clientX, ev.clientY)?.closest(`.bcard[data-id="${cardId}"]`)) toast("다른 카드에 놓아야 연결이 완료됩니다.");
           return;
         }
         // tap: select first dot, then tap a dot on another card
         const pp = state.pendingPort;
         if (pp && pp.card !== cardId) { state.pendingPort = null; makeLink(pp.card, pp.i, cardId, i, ev.clientX, ev.clientY); }
-        else { state.pendingPort = (pp && pp.card === cardId && pp.i === i) ? null : { card: cardId, i }; renderBoard(); if (state.pendingPort) toast("이제 연결할 다른 카드의 점을 누르세요."); }
+        else { state.pendingPort = (pp && pp.card === cardId && pp.i === i) ? null : { card: cardId, i }; renderBoard(); if (state.pendingPort) toast("연결할 다른 카드의 점을 누르십시오."); }
       };
       p.addEventListener("pointermove", move); p.addEventListener("pointerup", up); p.addEventListener("pointercancel", up);
     });
@@ -3330,7 +3330,7 @@ body.noscroll { overflow: hidden; }
     toast(`연결색: ${RANKS[(k + 1) % cs.length] || ""} ${nx.meaning || "의미 없음"}`);
   }
   function linkColorPanel(pan, l) {
-    pan.append(el("p", "hint", `${cardLabel(cardById(l.from))} ↔ ${cardLabel(cardById(l.to))} · 색을 고르거나 고치세요`));
+    pan.append(el("p", "hint", `${cardLabel(cardById(l.from))} ↔ ${cardLabel(cardById(l.to))} · 색상을 선택하거나 수정하십시오`));
     const opts = el("div", "cp-opts");
     state.board.colors.forEach((col, i) => {
       const o = btn("cp-opt", null, () => { l.color = col.id; renderBoard(); saveBoard(); });
@@ -3370,7 +3370,7 @@ body.noscroll { overflow: hidden; }
   }
   function shortcutPanel(pan, c, i) {
     const f = c.feats[i];
-    if (!f) { pan.append(el("p", "hint", "이 특징이 지워졌습니다.")); return; }
+    if (!f) { pan.append(el("p", "hint", "해당 특징이 삭제되었습니다.")); return; }
     pan.append(el("p", "hint", `${cardLabel(c)} · ${f.text || "(빈 특징)"}`));
     pan.append(el("p", "hint", f.link ? `저장된 바로가기: ${describeLoc(f.link)}` : "아직 바로가기가 없어서 '이동'은 누를 수 없습니다."));
     const row = el("div", "cform-row");
@@ -3511,19 +3511,19 @@ body.noscroll { overflow: hidden; }
       const b = btn(bg.kind === "image" && bg.url === ph.url ? "on" : null, null, () => setBoardBg({ kind: "image", url: ph.url, dim: bg.dim ?? 40 }), "이 그림을 배경으로");
       b.style.backgroundImage = `url("${ph.url.replace(/"/g, "")}")`; grid.append(b);
     });
-    if (state.photos.length) f3.append(grid); else f3.append(el("p", "hint", "사이트에 올라온 그림이 아직 없습니다."));
+    if (state.photos.length) f3.append(grid); else f3.append(el("p", "hint", "사이트에 등록된 이미지가 없습니다."));
     if (state.assets) {
       const lab = el("label", "btn small ghost", "그림 올리기");
       const inp = el("input"); inp.type = "file"; inp.accept = "image/*"; inp.hidden = true; inp.id = "bgUpload";
       inp.onchange = async () => {
         const fl = inp.files && inp.files[0]; if (!fl) return;
-        if (fl.size > 8 * 1024 * 1024) { toast("8MB 이하 그림만 올릴 수 있습니다."); return; }
+        if (fl.size > 8 * 1024 * 1024) { toast("8MB 이하의 이미지만 업로드할 수 있습니다."); return; }
         lab.firstChild.textContent = "올리는 중…";
         try {
           const r = await state.assets.upload(fl); const url = assetUrl(r);
           await myCol("photos").add({ assetId: r.id, url, authorId: state.myId, createdAt: Date.now() });
-          setBoardBg({ kind: "image", url, dim: bg.dim ?? 40 }); toast("배경 그림을 넣었습니다");
-        } catch (e) { toast(e && e.code === "quota_exceeded" ? "그림 저장 공간이 가득 찼습니다." : "그림을 올리지 못했습니다."); }
+          setBoardBg({ kind: "image", url, dim: bg.dim ?? 40 }); toast("배경 이미지가 등록되었습니다");
+        } catch (e) { toast(e && e.code === "quota_exceeded" ? "이미지 저장 공간이 부족합니다." : "이미지 업로드에 실패했습니다."); }
       };
       lab.append(inp); f3.append(lab);
     }
@@ -3588,8 +3588,8 @@ body.noscroll { overflow: hidden; }
     if (!c) {
       pan.append(el("h3", "panel-h", "팝업창"));
       pan.append(el("p", "hint", canEditBoard()
-        ? "카드 아래의 ⓘ 편집을 누르면 여기에 편집창이 뜹니다. 압정을 끌면 카드를 옮기고, 카드 밑 회색 점을 다른 카드의 점까지 끌면 연결됩니다. 휴대폰에서는 점 두 개를 차례로 누르세요."
-        : "카드의 ⓘ를 누르면 연결된 목록을 볼 수 있습니다."));
+        ? "카드 하단의 ⓘ 편집을 누르면 이곳에 편집창이 표시됩니다. 압정을 끌면 카드가 이동하고, 카드 하단의 회색 점을 다른 카드의 점까지 끌면 연결됩니다. 휴대폰에서는 점 두 개를 차례로 누르십시오."
+        : "카드의 ⓘ를 누르면 연결 목록을 확인할 수 있습니다."));
       return;
     }
     const titles = { photo: p.field === "image" ? "장소 이미지" : "인물 사진", view: "연결 목록", link: "연결선 수사색", shortcut: "바로가기 [수정/이동]", portdel: "연결점 지우기", edit: "편집창" };
@@ -3665,10 +3665,10 @@ body.noscroll { overflow: hidden; }
       const sq = btn("sq", null, editable && l ? () => openLinkColor(l) : null, l ? (col?.meaning || "연결색") : "빈 연결점");
       sq.style.setProperty("--c", l ? (col?.color || "#888") : "#cfc8b6");
       row.append(sq, el("span", l ? null : "ph-row", l ? cardLabel(other) + (col?.meaning ? ` · ${col.meaning}` : "") : "(빈 점)"));
-      if (editable) { const x = btn("iconbtn", "×", () => askRemovePort(c, i), `${i + 1}번째 연결점 지우기`); x.disabled = total <= 1; row.append(x); }
+      if (editable) { const x = btn("iconbtn", "×", () => askRemovePort(c, i), `${i + 1}번째 연결점 삭제`); x.disabled = total <= 1; row.append(x); }
       list.append(row);
     }
-    if (!n) box.append(el("p", "hint", "아직 연결이 없습니다."));
+    if (!n) box.append(el("p", "hint", "연결이 없습니다."));
     box.append(list);
     if (editable) {
       sortable(list, ".sort-item", ".handle", (from, to) => reorderPorts(c, from, to));
@@ -3677,7 +3677,7 @@ body.noscroll { overflow: hidden; }
     pan.append(box);
     if (!editable) return;
     const others = state.board.cards.filter(x => x.id !== c.id);
-    if (!others.length) { pan.append(el("p", "hint", "다른 카드를 추가하면 연결할 수 있습니다.")); return; }
+    if (!others.length) { pan.append(el("p", "hint", "다른 카드를 추가하면 연결이 가능합니다.")); return; }
     const add = el("div", "field"); add.append(el("span", null, "새 연결"));
     const tgt = el("select"); tgt.id = "lt-" + c.id; tgt.setAttribute("aria-label", "연결할 카드");
     others.forEach(o => { const op = el("option", null, cardLabel(o)); op.value = o.id; tgt.append(op); });
@@ -3685,7 +3685,7 @@ body.noscroll { overflow: hidden; }
     state.board.colors.forEach((col, i) => { const op = el("option", null, `${RANKS[i] || i + 1} ${col.meaning || "의미 없음"}`); op.value = col.id; colSel.append(op); });
     const row = el("div", "cform-row"); row.append(btn("btn small primary", "연결하기", () => {
       const o = cardById(tgt.value); const fp = freePort(c), tp = freePort(o);
-      if (fp < 0 || tp < 0) { toast("연결점이 가득 찼습니다. 쓰지 않는 연결을 정리해 주세요."); return; }
+      if (fp < 0 || tp < 0) { toast("연결점이 모두 사용 중입니다. 사용하지 않는 연결을 정리해 주십시오."); return; }
       state.board.links.push({ id: uid(), from: c.id, to: o.id, fp, tp, color: colSel.value || null }); renderBoard(); saveBoard();
     }));
     add.append(tgt, colSel, row); pan.append(add);
@@ -3740,31 +3740,31 @@ body.noscroll { overflow: hidden; }
   const moveIn = (arr, from, to) => { arr.splice(to, 0, arr.splice(from, 1)[0]); };
 
   function photoPanel(pan, c, field) {
-    pan.append(el("p", "hint", "사이트에 등록된 사진 중에서 고르거나 새로 올리세요."));
+    pan.append(el("p", "hint", "사이트에 등록된 사진 중에서 선택하거나 새로 업로드하십시오."));
     const grid = el("div", "photo-grid");
     const set = (url) => { c[field] = url; renderBoard(); saveBoard(); };
     state.photos.slice().sort((a, b) => b.createdAt - a.createdAt).forEach(ph => {
       const b = btn(null, null, () => set(ph.url), "이 사진 쓰기"); b.style.backgroundImage = `url("${ph.url.replace(/"/g, "")}")`; grid.append(b);
     });
-    if (state.photos.length) pan.append(grid); else pan.append(el("p", "hint", "아직 등록된 사진이 없습니다."));
+    if (state.photos.length) pan.append(grid); else pan.append(el("p", "hint", "등록된 사진이 없습니다."));
     if (state.assets) {
       const lab = el("label", "btn small ghost", "사진 업로드");
       const inp = el("input"); inp.type = "file"; inp.accept = "image/*"; inp.hidden = true; inp.id = "up-" + c.id;
       inp.onchange = async () => {
         const f = inp.files && inp.files[0]; if (!f) return;
-        if (f.size > 8 * 1024 * 1024) { toast("8MB 이하 사진만 올릴 수 있습니다."); return; }
+        if (f.size > 8 * 1024 * 1024) { toast("8MB 이하의 사진만 업로드할 수 있습니다."); return; }
         lab.textContent = "올리는 중…";
         try {
           const r = await state.assets.upload(f);
           const url = assetUrl(r);
           await myCol("photos").add({ assetId: r.id, url, authorId: state.myId, createdAt: Date.now() });
-          set(url); toast("사진을 올렸습니다");
-        } catch (e) { toast(e && e.code === "unsupported_type" ? "이 형식의 파일은 올릴 수 없습니다." : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진을 올리지 못했습니다."); }
+          set(url); toast("사진이 업로드되었습니다");
+        } catch (e) { toast(e && e.code === "unsupported_type" ? "해당 형식의 파일은 업로드할 수 없습니다." : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다."); }
         lab.textContent = "사진 업로드";
       };
       lab.append(inp); pan.append(lab);
     } else pan.append(el("p", "hint", "사진 업로드는 이 페이지에서 업로드 권한이 있는 사람만 할 수 있습니다."));
-    if (c[field]) pan.append(btn("btn small ghost", field === "image" ? "이미지 빼고 '장소'로 되돌리기" : "사진 빼기", () => set(null)));
+    if (c[field]) pan.append(btn("btn small ghost", field === "image" ? "이미지 제거 후 '장소'로 복원" : "사진 제거", () => set(null)));
   }
 
   // ---- shortcut (ⓒ) : [수정/이동] ----
@@ -3788,7 +3788,7 @@ body.noscroll { overflow: hidden; }
   }
   function followShortcut(link) {
     if (!link) return;
-    if (link.theoryId && !theory(link.theoryId)) { toast("바로가기가 가리키는 가설이 지워졌습니다."); return; }
+    if (link.theoryId && !theory(link.theoryId)) { toast("바로가기에 연결된 가설이 삭제되었습니다."); return; }
     state.returnTo = currentLocation(); goTo(link); $("backBtn").hidden = false;
   }
   $("backBtn").onclick = () => { const r = state.returnTo; state.returnTo = null; $("backBtn").hidden = true; goTo(r); };
@@ -3808,7 +3808,7 @@ body.noscroll { overflow: hidden; }
         const snap = await boardDoc(p.theoryId).get();
         if (snap.exists) { const b = JSON.parse(JSON.stringify(snap.data())); apply(b); await boardDoc(p.theoryId).set(b); }
       }
-      toast("바로가기를 저장했습니다");
+      toast("바로가기가 저장되었습니다");
     } catch (e) { toast(writeErr(e)); }
     goTo(p.origin);
   }
@@ -3842,10 +3842,10 @@ body.noscroll { overflow: hidden; }
     eyebrow: "비공식 팬 사이트 · 언더테일 × 델타룬",
     lede: "아직 모든 챕터가 나오지 않은 델타룬, 그리고 언더테일에 남은 떡밥을 가설로 정리하고 함께 검증하는 곳입니다.",
     feats: [
-      { t: "가설 올리기", b: "근거와 함께 가설을 쓰고, 관련 인물·아이템·장소를 고르세요. 스포일러 범위를 챕터와 루트별로 정하면 아직 안 본 사람에게는 가려집니다." },
-      { t: "수사 보드", b: "가설마다 보드가 하나씩 있습니다. 인물·장소·글밥 메모 카드를 압정으로 붙이고, 카드 밑 점을 이어 연결선을 긋습니다. 수사색으로 중요도와 의미를 나타냅니다." },
-      { t: "토론", b: "지지·반박·보충으로 의견을 남기고, 답글로 글쓴이와 원댓글에 대한 입장을 밝힙니다. 동의·비동의와 정렬, 수정·삭제 기록까지 남습니다." },
-      { t: "스포일러 보호", b: "내가 플레이한 챕터와 이상한(눈무덤) 루트 여부를 고르면, 그보다 뒤의 내용은 흐리게 가려집니다." },
+      { t: "가설 올리기", b: "근거와 함께 가설을 작성하고 관련 인물·아이템·장소를 선택하십시오. 스포일러 범위를 챕터와 루트별로 지정하면 해당 내용을 아직 보지 않은 이용자에게는 가려집니다." },
+      { t: "수사 보드", b: "가설마다 전용 보드가 제공됩니다. 인물·장소·글밥 메모 카드를 압정으로 고정하고, 카드 하단의 점을 이어 연결선을 긋습니다. 수사색으로 중요도와 의미를 표시합니다." },
+      { t: "토론", b: "지지·반박·보충으로 의견을 남기고, 답글로 작성자와 원댓글에 대한 입장을 밝힙니다. 동의·비동의, 정렬, 수정·삭제 기록까지 보존됩니다." },
+      { t: "스포일러 보호", b: "플레이한 챕터와 이상한(눈무덤) 루트 진행 여부를 선택하면, 그 이후의 내용은 흐리게 가려집니다." },
     ],
     foot: "이 사이트는 팬이 만든 비공식 사이트입니다. 언더테일과 델타룬은 Toby Fox의 작품입니다.",
   };
@@ -4140,7 +4140,7 @@ body.noscroll { overflow: hidden; }
       });
       list = scored.sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
     }
-    if (!seenLocs.length) { locCards.append(el("p", "note loc-none", "플레이한 범위를 고르면 그 범위의 장소가 여기에 보입니다.")); return; }
+    if (!seenLocs.length) { locCards.append(el("p", "note loc-none", "플레이 범위를 선택하면 해당 범위의 장소가 이곳에 표시됩니다.")); return; }
     if (!q) {
       const b = btn("pref-opt loc-opt", null, () => { pickRandomLoc(); setPref({ siteBg: "random" }); }, "무작위");
       b.dataset.loc = "random";
@@ -4155,7 +4155,7 @@ body.noscroll { overflow: hidden; }
       const th = el("span", "pref-thumb pref-loc"); locThumb(th, l[4]);
       b.append(th, el("strong", null, l[1])); locCards.append(b);
     });
-    if (!list.length) locCards.append(el("p", "note loc-none", "플레이한 범위 안에서 찾는 장소가 없습니다."));
+    if (!list.length) locCards.append(el("p", "note loc-none", "플레이한 범위 내에 해당하는 장소가 없습니다."));
     if (!state.locAll && total > LOC_FOLD) locCards.append(btn("btn loc-more", `펼치기 · 전체 ${total}곳`, openLocPop, "장소 전체 보기"));
     locPressed();
   }
@@ -4213,11 +4213,11 @@ body.noscroll { overflow: hidden; }
       const inp = el("input"); inp.type = "file"; inp.accept = "image/*"; inp.hidden = true; inp.id = "prefBgUp";
       inp.onchange = async () => {
         const f = inp.files && inp.files[0]; if (!f) return;
-        if (f.size > 8 * 1024 * 1024) { toast("8MB 이하 그림만 올릴 수 있습니다."); return; }
+        if (f.size > 8 * 1024 * 1024) { toast("8MB 이하의 이미지만 업로드할 수 있습니다."); return; }
         try {
           const r = await state.assets.upload(f); const url = assetUrl(r);
-          setPref({ siteBg: "custom", siteBgUrl: url, myBgs: [url, ...(state.prefs.myBgs || [])].slice(0, 8) }); toast("사이트 배경을 바꿨습니다");
-        } catch (e) { toast(e && e.code === "quota_exceeded" ? "그림 저장 공간이 가득 찼습니다." : "그림을 올리지 못했습니다."); }
+          setPref({ siteBg: "custom", siteBgUrl: url, myBgs: [url, ...(state.prefs.myBgs || [])].slice(0, 8) }); toast("사이트 배경이 변경되었습니다");
+        } catch (e) { toast(e && e.code === "quota_exceeded" ? "이미지 저장 공간이 부족합니다." : "이미지 업로드에 실패했습니다."); }
       };
       lab.append(inp); g.append(lab);
     }
@@ -4230,7 +4230,7 @@ body.noscroll { overflow: hidden; }
       b.append(s, el("span", "note", d)); mo.append(b);
     });
     const pr = $("prefPanel"); pr.replaceChildren();
-    [["side", "왼쪽에 따로", "보드 왼쪽에 칸을 따로 두고 띄웁니다"], ["float", "팝오버로", "누른 버튼 바로 아래나 위에 작은 창으로 띄웁니다"]].forEach(([k, l, d]) => {
+    [["side", "왼쪽에 따로", "보드 왼쪽에 별도의 칸으로 표시합니다"], ["float", "팝오버로", "누른 버튼 바로 아래나 위에 작은 창으로 띄웁니다"]].forEach(([k, l, d]) => {
       const b = btn("pref-opt", null, () => setPref({ panelMode: k }), l);
       b.setAttribute("aria-pressed", String(state.prefs.panelMode === k));
       const s = el("strong", null, l); if (k === "float") s.append(el("span", "pref-rec", "추천"));
@@ -4248,20 +4248,20 @@ body.noscroll { overflow: hidden; }
         const acts = el("div", "acct-acts");
         acts.append(btn("btn small ghost", "로그아웃", async () => { await window.SUPA.signOut(); location.reload(); }),
           btn("btn small ghost danger", "회원 탈퇴", () => openModal("회원 탈퇴", (box) => {
-            box.append(el("p", null, "탈퇴하면 계정과 내가 쓴 가설, 댓글, 사진, 신고, 편지, 설정이 모두 바로 지워지고 되돌릴 수 없습니다."),
-              el("p", "hint", "계속하려면 아래 칸에 탈퇴라고 적어 주세요."));
+            box.append(el("p", null, "탈퇴 시 계정과 작성한 가설, 댓글, 사진, 신고, 편지, 설정이 모두 즉시 삭제되며 복구할 수 없습니다."),
+              el("p", "hint", "계속하시려면 아래 칸에 '탈퇴'를 입력해 주십시오."));
             const inp = el("input", "search"); inp.setAttribute("aria-label", "탈퇴 확인"); inp.autocomplete = "off";
             const go2 = btn("btn danger", "탈퇴하기", async () => {
-              if (inp.value.trim() !== "탈퇴") { toast("탈퇴라고 적어 주세요."); return; }
+              if (inp.value.trim() !== "탈퇴") { toast("'탈퇴'를 입력해 주십시오."); return; }
               go2.disabled = true;
-              try { await window.SUPA.deleteAccount(); toast("탈퇴했습니다."); setTimeout(() => location.reload(), 800); }
-              catch (e) { go2.disabled = false; toast("탈퇴하지 못했습니다. 잠시 후 다시 해 주세요."); }
+              try { await window.SUPA.deleteAccount(); toast("탈퇴가 완료되었습니다."); setTimeout(() => location.reload(), 800); }
+              catch (e) { go2.disabled = false; toast("탈퇴 처리에 실패했습니다. 잠시 후 다시 시도해 주십시오."); }
             });
             box.append(inp, go2);
           })));
         c.append(acts);
       }
-    } else c.append(el("span", null, "로그인하지 않았습니다. 지금 고른 범위는 이 브라우저에만 기억됩니다."));
+    } else c.append(el("span", null, "로그인하지 않은 상태입니다. 현재 선택한 범위는 이 브라우저에만 저장됩니다."));
     buildSeenEditor($("acctSeen"), "acct");
   }
   function renderPages() {
@@ -4271,7 +4271,7 @@ body.noscroll { overflow: hidden; }
     if (!$("view-music").hidden) renderYT("music");
     if (!$("view-community").hidden) renderComm();
     const mine = state.myId ? state.theories.filter(t => t.authorId === state.myId && t.kind !== "bait").sort((a, b) => b.createdAt - a.createdAt) : [];
-    const emptyMsg = (box) => box.append(el("div", "empty", state.myId ? "아직 만든 가설이 없습니다. '새 가설 만들기'로 첫 가설을 올려 보세요." : "로그인하면 내가 만든 가설이 여기에 보입니다."));
+    const emptyMsg = (box) => box.append(el("div", "empty", state.myId ? "작성한 가설이 없습니다. '새 가설 만들기'로 첫 가설을 등록해 보십시오." : "로그인 시 작성한 가설이 이곳에 표시됩니다."));
     if (!$("view-make").hidden) {
       const box = $("makeList"); box.replaceChildren();
       if (!mine.length) emptyMsg(box);
@@ -4285,8 +4285,8 @@ body.noscroll { overflow: hidden; }
         a.append(c, btn("btn small ghost", "주소 복사", async (e) => {
           const b = e.currentTarget;
           try { await navigator.clipboard.writeText(code); b.textContent = "복사됨"; setTimeout(() => b.textContent = "주소 복사", 1500); }
-          catch { const rg = document.createRange(); rg.selectNodeContents(c); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); toast("선택된 주소를 복사해 주세요."); }
-        }, "가설 주소 복사 (사이트 링크 뒤에 붙이면 이 가설이 바로 열립니다)"));
+          catch { const rg = document.createRange(); rg.selectNodeContents(c); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); toast("선택된 주소를 복사해 주십시오."); }
+        }, "가설 주소 복사 (사이트 링크 뒤에 붙이면 해당 가설로 바로 이동합니다)"));
         r.append(a); box.append(r);
       });
       renderImported();
@@ -4297,7 +4297,7 @@ body.noscroll { overflow: hidden; }
     const box = $("impList"); box.replaceChildren();
     const ids = state.prefs.imported || [];
     const addBtn = () => { const b = btn("btn small ghost imp-add", "+", () => toggleImp(true), "가설 가져오기"); b.id = "impAdd"; b.setAttribute("aria-controls", "impForm"); b.setAttribute("aria-expanded", String(!$("impForm").hidden)); return b; };
-    if (!ids.length) { const e = el("div", "empty imp-empty"); e.append(addBtn(), el("span", null, "+ 버튼을 눌러 다른 사람 가설의 주소를 넣으면 여기에 모입니다.")); box.append(e); return; }
+    if (!ids.length) { const e = el("div", "empty imp-empty"); e.append(addBtn(), el("span", null, "+ 버튼을 눌러 다른 이용자의 가설 주소를 입력하면 이곳에 수집됩니다.")); box.append(e); return; }
     queueMicrotask(() => { const e = el("div", "empty imp-empty imp-more"); e.append(addBtn()); box.append(e); });
     ids.forEach(id => {
       const t = theory(id), r = el("div", "mine");
@@ -4307,7 +4307,7 @@ body.noscroll { overflow: hidden; }
       const a = el("div", "mine-a");
       if (t) a.append(btn("btn small ghost", "글 보기", () => { state.open = t.id; go("share"); setHash("t-" + t.id); render(true); setTimeout(() => $("t-" + t.id)?.scrollIntoView({ block: "start" }), 0); }),
                       btn("btn small primary", "🔍 수사 보드", () => openBoard(t.id)));
-      a.append(el("span", "code", "#t-" + id), btn("btn small ghost", "빼기", () => { setPref({ imported: ids.filter(x => x !== id) }); renderImported(); }, "가져온 가설에서 빼기"));
+      a.append(el("span", "code", "#t-" + id), btn("btn small ghost", "목록에서 제외", () => { setPref({ imported: ids.filter(x => x !== id) }); renderImported(); }, "가져온 가설에서 빼기"));
       r.append(a); box.append(r);
     });
   }
@@ -4317,11 +4317,11 @@ body.noscroll { overflow: hidden; }
     e.preventDefault();
     const raw = $("impCode").value.trim(), m = raw.match(/#?t-([A-Za-z0-9_-]+)/), id = m ? m[1] : "";
     const t = id && theory(id), ids = state.prefs.imported || [];
-    if (!t || t.kind === "bait") { toast("그 주소의 가설을 찾을 수 없습니다."); $("impCode").select(); return; }
-    if (state.myId && t.authorId === state.myId) { toast("내가 만든 가설이라 위에 이미 있습니다."); return; }
+    if (!t || t.kind === "bait") { toast("해당 주소의 가설을 찾을 수 없습니다."); $("impCode").select(); return; }
+    if (state.myId && t.authorId === state.myId) { toast("본인이 작성한 가설이므로 이미 위 목록에 있습니다."); return; }
     if (ids.includes(id)) { toast("이미 가져온 가설입니다."); return; }
-    if (ids.length >= 50) { toast("가설은 50개까지 가져올 수 있습니다."); return; }
-    setPref({ imported: [id].concat(ids) }); toggleImp(false); renderImported(); toast("가설을 가져왔습니다.");
+    if (ids.length >= 50) { toast("가설은 최대 50개까지 가져올 수 있습니다."); return; }
+    setPref({ imported: [id].concat(ids) }); toggleImp(false); renderImported(); toast("가설을 성공적으로 가져왔습니다.");
   };
 
   // a real centered popup
@@ -4354,14 +4354,14 @@ body.noscroll { overflow: hidden; }
     ck.onchange = () => {
       mail.replaceChildren(); mail.hidden = !ck.checked; if (!ck.checked) return;
       const addr = ["cos.p2ce", "gmail.com"].join("@");
-      mail.append(el("span", "ya-addr", addr), btn("btn ya-copy", "복사", async (e) => { try { await navigator.clipboard.writeText(addr); toast("이메일 주소를 복사했습니다"); } catch { toast("복사하지 못했습니다. 직접 적어 주세요."); } }));
+      mail.append(el("span", "ya-addr", addr), btn("btn ya-copy", "복사", async (e) => { try { await navigator.clipboard.writeText(addr); toast("이메일 주소가 복사되었습니다"); } catch { toast("복사에 실패했습니다. 직접 입력해 주십시오."); } }));
     };
     box.append(robot, mail);
     const help = el("div", "ya-help"); const q = btn("ya-q", "?", null, "심사 기준 보기"); q.setAttribute("aria-expanded", "false");
     const FORM_TXT = ["채널명:", "채널 주소:", "파일1 (채널 평균 조회 수 5000회 이상 인증 스크린샷):", "파일2 (구독자 수 1000명 이상 인증 스크린샷):", "파일3 (업로드된 동영상 수 30개 이상 인증 스크린샷):"];
     const form = el("div", "ya-form"); form.hidden = true; form.id = "yaForm";
     FORM_TXT.forEach(l => form.append(el("p", null, l)));
-    form.append(btn("btn ya-copy", "양식 복사", async () => { try { await navigator.clipboard.writeText(FORM_TXT.join("\n")); toast("양식을 복사했습니다"); } catch { toast("복사하지 못했습니다. 직접 적어 주세요."); } }));
+    form.append(btn("btn ya-copy", "양식 복사", async () => { try { await navigator.clipboard.writeText(FORM_TXT.join("\n")); toast("양식이 복사되었습니다"); } catch { toast("복사에 실패했습니다. 직접 입력해 주십시오."); } }));
     const fb = btn("btn ya-formbtn", "양식 받기", () => { form.hidden = !form.hidden; fb.setAttribute("aria-expanded", String(!form.hidden)); });
     fb.setAttribute("aria-expanded", "false"); fb.setAttribute("aria-controls", "yaForm");
     const pop = el("div", "ya-pop"); pop.hidden = true; pop.id = "yaPop"; q.setAttribute("aria-controls", "yaPop");
@@ -4374,7 +4374,7 @@ body.noscroll { overflow: hidden; }
   $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) closeModal(); });
 
   $("officialBtn").onclick = () => openModal("공식 페이지", (box) => {
-    box.append(el("p", "hint", "어느 공식 사이트로 가시겠습니까? 새 탭에서 열립니다."));
+    box.append(el("p", "hint", "이동할 공식 사이트를 선택해 주십시오. 새 탭에서 열립니다."));
     const g = el("div", "off-choices");
     [["ut", "UNDERTALE", "언더테일 공식", "https://undertale.com/"], ["dr", "DELTARUNE", "델타룬 공식", "https://deltarune.com/"]].forEach(([k, name, sub, url]) => {
       const a = el("a", "off-choice " + k); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
@@ -4406,7 +4406,7 @@ body.noscroll { overflow: hidden; }
         row("만 14세 이상입니다");
         row("이용약관에 동의합니다", btn("aa-more", "보기", () => openGuide && openGuide("p1")));
         const info = el("div", "aa-info"); info.hidden = true;
-        [["수집 항목", "이메일, 닉네임, 비밀번호(암호화해서 저장)"], ["수집 목적", "회원 확인, 가설과 커뮤니티 글쓰기, 신고와 건의 처리"], ["보관 기간", "탈퇴할 때까지. 탈퇴하면 바로 지웁니다."], ["동의하지 않을 권리", "동의하지 않을 수 있지만, 그러면 가입할 수 없습니다."]].forEach(([k, v]) => { const d = el("p"); d.append(el("b", null, k + ": "), document.createTextNode(v)); info.append(d); });
+        [["수집 항목", "이메일, 닉네임, 비밀번호(암호화해서 저장)"], ["수집 목적", "회원 확인, 가설과 커뮤니티 글쓰기, 신고와 건의 처리"], ["보관 기간", "탈퇴 시까지. 탈퇴 즉시 파기합니다."], ["동의하지 않을 권리", "동의를 거부할 수 있으나, 이 경우 가입이 제한됩니다."]].forEach(([k, v]) => { const d = el("p"); d.append(el("b", null, k + ": "), document.createTextNode(v)); info.append(d); });
         const more = btn("aa-more", "보기", () => { info.hidden = !info.hidden; more.textContent = info.hidden ? "보기" : "접기"; });
         row("개인정보 수집과 이용에 동의합니다", more).after(info);
         s.disabled = true; form.append(agree);
@@ -4426,20 +4426,20 @@ body.noscroll { overflow: hidden; }
       if (!window.SUPA) { toast("이 페이지에서는 claude.ai 계정으로 로그인됩니다."); return; }
       const v = (ac) => { const i = form.querySelectorAll(`input[autocomplete="${ac}"]`); return [...i].map(x => x.value.trim()); };
       const email = v("email")[0] || "", pw = form.querySelector('input[type="password"]').value, go3 = form.querySelector(".auth-go");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast("이메일을 확인해 주세요."); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast("이메일을 확인해 주십시오."); return; }
       if (cur === "up") {
         const nick = v("nickname")[0] || "", pws = [...form.querySelectorAll('input[type="password"]')].map(x => x.value);
-        if (!nick || nick.length > 20) { toast("닉네임은 1~20자로 적어 주세요."); return; }
-        if (pw.length < 8) { toast("비밀번호는 8자 이상으로 해 주세요."); return; }
-        if (pws[0] !== pws[1]) { toast("비밀번호 확인이 맞지 않습니다."); return; }
+        if (!nick || nick.length > 20) { toast("닉네임은 1~20자로 입력해 주십시오."); return; }
+        if (pw.length < 8) { toast("비밀번호는 8자 이상으로 설정해 주십시오."); return; }
+        if (pws[0] !== pws[1]) { toast("비밀번호가 일치하지 않습니다."); return; }
         go3.disabled = true;
-        try { await window.SUPA.signUp({ email, password: pw, nickname: nick }); closeModal(); openModal("메일을 확인해 주세요", (b) => b.append(el("p", null, `${email}로 확인 메일을 보냈습니다. 메일의 링크를 누르면 가입이 끝납니다.`))); }
-        catch (er) { go3.disabled = false; toast(/registered|already/i.test(er.message) ? "이미 가입된 이메일입니다." : "가입하지 못했습니다. 잠시 후 다시 해 주세요."); }
+        try { await window.SUPA.signUp({ email, password: pw, nickname: nick }); closeModal(); openModal("메일을 확인해 주십시오", (b) => b.append(el("p", null, `${email}(으)로 인증 메일을 발송했습니다. 메일의 링크를 누르면 가입이 완료됩니다.`))); }
+        catch (er) { go3.disabled = false; toast(/registered|already/i.test(er.message) ? "이미 가입된 이메일입니다." : "가입에 실패했습니다. 잠시 후 다시 시도해 주십시오."); }
       } else {
-        if (!pw) { toast("비밀번호를 적어 주세요."); return; }
+        if (!pw) { toast("비밀번호를 입력해 주십시오."); return; }
         go3.disabled = true;
         try { await window.SUPA.signIn({ email, password: pw }); location.reload(); }
-        catch (er) { go3.disabled = false; toast(/confirm/i.test(er.message) ? "메일의 확인 링크를 먼저 눌러 주세요." : "이메일이나 비밀번호가 맞지 않습니다."); }
+        catch (er) { go3.disabled = false; toast(/confirm/i.test(er.message) ? "메일의 인증 링크를 먼저 눌러 주십시오." : "이메일 또는 비밀번호가 일치하지 않습니다."); }
       }
     };
     box.append(tabs, form); show("in");
@@ -4684,14 +4684,14 @@ body.noscroll { overflow: hidden; }
       const b = $("guideSend"); if (b) b.disabled = true;
       try {
         const ref = state.db.doc("letters/" + state.myId); const s = await ref.get(); const items = ((s.exists && (s.data() || {}).items) || []).slice(-29);
-        const last = items[items.length - 1]; if (last && Date.now() - last.at < 60000) { toast("편지는 1분에 한 통만 보낼 수 있습니다."); if (b) b.disabled = false; return; }
+        const last = items[items.length - 1]; if (last && Date.now() - last.at < 60000) { toast("편지는 1분에 한 통만 발송할 수 있습니다."); if (b) b.disabled = false; return; }
         items.push({ id: Math.random().toString(36).slice(2, 10), text, at: Date.now() });
-        await ref.set({ items, at: Date.now() }); draft = ""; toast("편지를 보냈습니다! 관리자만 읽을 수 있습니다."); draw();
+        await ref.set({ items, at: Date.now() }); draft = ""; toast("편지가 발송되었습니다. 관리자만 열람할 수 있습니다."); draw();
       } catch (e) { toast(writeErr(e)); if (b) b.disabled = false; }
     }
     async function delLetter(m) {
       try { const ref = state.db.doc("letters/" + m.uid); const s = await ref.get(); const items = ((s.exists && (s.data() || {}).items) || []).filter(x => x.id !== m.id);
-        if (items.length) await ref.set({ items, at: Date.now() }); else await ref.delete(); toast("편지를 지웠습니다."); } catch (e) { toast(writeErr(e)); }
+        if (items.length) await ref.set({ items, at: Date.now() }); else await ref.delete(); toast("편지가 삭제되었습니다."); } catch (e) { toast(writeErr(e)); }
     }
     openGuide = open; $("guideOpen").onclick = () => open(); $("guideX").onclick = close;
     $("guidePrev").onclick = () => turn(-1); $("guideNext").onclick = () => turn(1);
@@ -4713,7 +4713,7 @@ body.noscroll { overflow: hidden; }
     if (inComm) { if (lv.parentNode !== $("commBait")) $("commBait").append(lv); lv.hidden = !!state.baitWrite; }
     else { if (lv.parentNode !== listHome.parent) listHome.parent.insertBefore(lv, listHome.next); lv.hidden = state.view !== "share"; }
     lv.classList.toggle("in-comm", inComm);
-    lv.querySelector(".comm-top .lede").textContent = inComm ? "게임 속 수상한 장면, 대사, 숨은 요소를 올리고 함께 파헤칩니다. 지지나 반박 의견을 남기고, 설득된 떡밥에 표를 주세요." : "다른 사람의 가설을 읽고, 지지나 반박 의견을 남기고, 설득된 가설에 표를 주세요.";
+    lv.querySelector(".comm-top .lede").textContent = inComm ? "게임 속 수상한 장면, 대사, 숨은 요소를 공유하고 함께 분석합니다. 지지 또는 반박 의견을 남기고, 설득력 있는 떡밥에 투표해 주십시오." : "다른 이용자의 가설을 열람하고 지지 또는 반박 의견을 남기며, 설득력 있는 가설에 투표해 주십시오.";
     $("newBtn").textContent = inComm ? "✦ 떡밥 올리기" : "✦ 가설 올리기";
     if (changed) { state.open = null; render(true); }
   }
@@ -4824,7 +4824,7 @@ body.noscroll { overflow: hidden; }
     const s = el("select"); s.id = "chatSort"; s.setAttribute("aria-label", "정렬");
     [["new", "최신순"], ["views", "조회순"], ["likes", "좋아요순"], ["talk", "댓글 많은 순"]].forEach(([v, l]) => { const o = el("option", null, l); o.value = v; s.append(o); });
     s.value = state.chatSort; s.onchange = () => { state.chatSort = s.value; state.chatPage = 0; fillChatList(); };
-    const nb = btn("btn primary", "글쓰기", () => { if (!canChat()) { toast("로그인한 사람만 글을 쓸 수 있습니다."); return; } state.chatWrite = "new"; renderComm(); $("chatTi")?.focus(); });
+    const nb = btn("btn primary", "글쓰기", () => { if (!canChat()) { toast("글 작성은 로그인한 이용자만 가능합니다."); return; } state.chatWrite = "new"; renderComm(); $("chatTi")?.focus(); });
     nb.classList.add("chat-new"); bar.append(q, s, nb);
     const head = el("div", "chat-row chat-head"); head.setAttribute("aria-hidden", "true");
     ["제목", "글쓴이", "날짜", "조회", "좋아요", "싫어요", "신고"].forEach((t, k) => head.append(el("span", k ? null : "cr-title", t)));
@@ -4836,12 +4836,12 @@ body.noscroll { overflow: hidden; }
   function fillChatList() {
     const rows = $("chatRows"), pager = $("chatPager"); if (!rows) return;
     const list = chatVisible(); rows.replaceChildren(); pager.replaceChildren();
-    if (!state.chatLoaded) { rows.append(el("p", "note chat-msg", state.db ? "글을 불러오는 중…" : "저장소에 연결할 수 없습니다. claude.ai에 로그인한 상태로 열어 주세요.")); return; }
+    if (!state.chatLoaded) { rows.append(el("p", "note chat-msg", state.db ? "글을 불러오는 중…" : "저장소에 연결할 수 없습니다. claude.ai에 로그인한 상태로 접속해 주십시오.")); return; }
     if (!state.chat.some(p => !p.deleted)) {
-      const e = el("div", "empty"); e.append(el("strong", null, "아직 글이 없습니다"), el("span", null, "편하게 첫 글을 남겨 보세요."));
+      const e = el("div", "empty"); e.append(el("strong", null, "등록된 글이 없습니다"), el("span", null, "첫 글을 남겨 보십시오."));
       rows.append(e); return;
     }
-    if (!list.length) { rows.append(el("div", "empty", "검색어에 맞는 글이 없습니다.")); return; }
+    if (!list.length) { rows.append(el("div", "empty", "검색 결과가 없습니다.")); return; }
     const pages = Math.ceil(list.length / PER); state.chatPage = Math.max(0, Math.min(state.chatPage, pages - 1));
     const cell = (cls, lab, v) => { const c = el("span", cls); if (lab) c.append(el("span", "cr-lab", lab)); c.append(typeof v === "string" ? document.createTextNode(v) : v); return c; };
     list.slice(state.chatPage * PER, state.chatPage * PER + PER).forEach(p => {
@@ -4859,7 +4859,7 @@ body.noscroll { overflow: hidden; }
       }
       r.append(rc);
       if (state.chatAsk === p.id && !state.myReports[p.id]) {
-        const a = el("div", "rx-ask cr-ask", "이 글을 신고하시겠습니까?");
+        const a = el("div", "rx-ask cr-ask", "해당 글을 신고하시겠습니까?");
         a.append(btn("btn small danger", "신고하기", () => sendReport(p.id)), btn("btn small ghost", "취소", () => { state.chatAsk = null; fillChatList(); }));
         r.append(a);
       }
@@ -4896,7 +4896,7 @@ body.noscroll { overflow: hidden; }
   async function sendReport(id) {
     const picks = Object.assign({}, state.myReports, { [id]: Date.now() });
     state.myReports = picks; state.chatAsk = null; renderComm();
-    try { await state.db.doc("chatreports/" + state.myId).set({ picks }); toast("신고했습니다. 사이트 관리자가 확인합니다."); } catch (e) { toast(writeErr(e)); }
+    try { await state.db.doc("chatreports/" + state.myId).set({ picks }); toast("신고가 접수되었습니다. 관리자가 검토할 예정입니다."); } catch (e) { toast(writeErr(e)); }
   }
   function reactRow(x) {
     const id = x.id, wrap = el("div", "rx");
@@ -4924,18 +4924,18 @@ body.noscroll { overflow: hidden; }
     f.append(btn("btn small ghost chat-back", "← 목록", closeChat), art, cm);
     if (canChat()) {
       const fm = el("form", "chat-cform"); fm.id = "chatCform";
-      const ta = el("textarea"); ta.id = "chatCta"; ta.rows = 3; ta.maxLength = 3000; ta.placeholder = "댓글을 남겨 주세요"; ta.setAttribute("aria-label", "댓글");
+      const ta = el("textarea"); ta.id = "chatCta"; ta.rows = 3; ta.maxLength = 3000; ta.placeholder = "댓글을 입력해 주십시오"; ta.setAttribute("aria-label", "댓글");
       const pid = state.chatOpen; ta.value = state.drafts["cc-" + pid] || ""; ta.oninput = () => { state.drafts["cc-" + pid] = ta.value; };
       const row = el("div", "chat-btns"); const sb = el("button", "btn small primary", "남기기"); sb.type = "submit"; row.append(sb);
       fm.append(ta, row);
       fm.onsubmit = async (e) => {
         e.preventDefault(); const body = ta.value.trim(); if (!body) return; sb.disabled = true;
-        try { await myCol("chatcomments").add({ postId: pid, body, authorId: state.myId, createdAt: Date.now() }); ta.value = ""; delete state.drafts["cc-" + pid]; toast("댓글을 남겼습니다"); }
+        try { await myCol("chatcomments").add({ postId: pid, body, authorId: state.myId, createdAt: Date.now() }); ta.value = ""; delete state.drafts["cc-" + pid]; toast("댓글이 등록되었습니다"); }
         catch (err) { toast(writeErr(err)); }
         sb.disabled = false;
       };
       f.append(fm);
-    } else f.append(el("p", "note", "로그인하면 댓글을 남길 수 있습니다."));
+    } else f.append(el("p", "note", "로그인 후 댓글을 작성할 수 있습니다."));
     return f;
   }
   function fillChatPost() {
@@ -4943,7 +4943,7 @@ body.noscroll { overflow: hidden; }
     const p = state.chat.find(x => x.id === state.chatOpen);
     art.replaceChildren(); cmBox.replaceChildren();
     const fm = $("chatCform");
-    if (!p || p.deleted) { art.append(el("div", "empty", state.chatLoaded && state.chatJust !== state.chatOpen ? "지워졌거나 없는 글입니다." : "글을 불러오는 중…")); if (fm) fm.hidden = true; return; }
+    if (!p || p.deleted) { art.append(el("div", "empty", state.chatLoaded && state.chatJust !== state.chatOpen ? "삭제되었거나 존재하지 않는 글입니다." : "글을 불러오는 중…")); if (fm) fm.hidden = true; return; }
     if (fm) fm.hidden = false;
     art.append(el("h3", "chat-title", p.title));
     const meta = el("div", "chat-meta");
@@ -4953,8 +4953,8 @@ body.noscroll { overflow: hidden; }
     if (canManageChat(p)) {
       const own = el("div", "chat-own");
       if (state.chatDel === p.id) {
-        const cf = el("span", "rx-ask", "이 글과 댓글을 모두 지우시겠습니까?");
-        cf.append(btn("btn small danger", "지우기", () => deleteChat(p)), btn("btn small ghost", "취소", () => { state.chatDel = null; renderComm(); }));
+        const cf = el("span", "rx-ask", "해당 글과 댓글을 모두 삭제하시겠습니까?");
+        cf.append(btn("btn small danger", "삭제", () => deleteChat(p)), btn("btn small ghost", "취소", () => { state.chatDel = null; renderComm(); }));
         own.append(cf);
       } else own.append(btn("btn small ghost", "수정", () => { state.chatWrite = p.id; renderComm(); $("chatTi")?.focus(); }), btn("btn small ghost", "삭제", () => { state.chatDel = p.id; renderComm(); }));
       act.append(own);
@@ -4962,7 +4962,7 @@ body.noscroll { overflow: hidden; }
     art.append(act);
     const cs = state.chatCmts.filter(c => c.postId === p.id).sort((a, b) => a.createdAt - b.createdAt);
     cmBox.append(el("h4", "section-h", `댓글 ${cs.filter(c => !c.deleted).length}`));
-    if (!cs.length) cmBox.append(el("p", "note", "아직 댓글이 없습니다."));
+    if (!cs.length) cmBox.append(el("p", "note", "등록된 댓글이 없습니다."));
     cs.forEach(c => {
       const d = el("div", "chat-cmt");
       const hd = el("div", "cc-head"); hd.append(authorEl(c.authorId), el("span", null, fmtDateTime(c.createdAt)));
@@ -4973,8 +4973,8 @@ body.noscroll { overflow: hidden; }
       if (canManageChat(c)) {
         const own = el("div", "chat-own");
         if (state.chatDel === c.id) {
-          const cf = el("span", "rx-ask", "이 댓글을 지우시겠습니까?");
-          cf.append(btn("btn small danger", "지우기", async () => { try { await docOf("chatcomments", c).update({ deleted: true, body: "", deletedAt: Date.now() }); state.chatDel = null; toast("댓글을 지웠습니다"); } catch (e) { toast(writeErr(e)); } }),
+          const cf = el("span", "rx-ask", "해당 댓글을 삭제하시겠습니까?");
+          cf.append(btn("btn small danger", "삭제", async () => { try { await docOf("chatcomments", c).update({ deleted: true, body: "", deletedAt: Date.now() }); state.chatDel = null; toast("댓글이 삭제되었습니다"); } catch (e) { toast(writeErr(e)); } }),
                     btn("btn small ghost", "취소", () => { state.chatDel = null; renderComm(); }));
           own.append(cf);
         } else own.append(btn("btn small ghost", "삭제", () => { state.chatDel = c.id; renderComm(); }));
@@ -4987,7 +4987,7 @@ body.noscroll { overflow: hidden; }
     try {
       for (const c of state.chatCmts.filter(c => c.postId === p.id)) { try { await docOf("chatcomments", c).delete(); } catch {} }
       await docOf("chat", p).delete();
-      state.chatDel = null; toast("글을 지웠습니다"); closeChat();
+      state.chatDel = null; toast("글이 삭제되었습니다"); closeChat();
     } catch (e) { toast(writeErr(e)); }
   }
   function chatWriteShell(bait) {
@@ -4997,7 +4997,7 @@ body.noscroll { overflow: hidden; }
     f.append(el("h3", "section-h", bait ? (editing ? "떡밥 수정" : "새 떡밥") : editing ? "글 수정" : "새 글"));
     const ti = el("input", "search chat-ti"); ti.id = "chatTi"; ti.maxLength = 100; ti.placeholder = "제목"; ti.setAttribute("aria-label", "제목");
     ti.value = editing ? editing.title : (state.drafts[dk + "-ti"] || "");
-    const ta = el("textarea", "chat-ta"); ta.id = "chatTa"; ta.rows = 14; ta.maxLength = 20000; ta.setAttribute("aria-label", "본문"); ta.placeholder = "본문을 적어 주세요";
+    const ta = el("textarea", "chat-ta"); ta.id = "chatTa"; ta.rows = 14; ta.maxLength = 20000; ta.setAttribute("aria-label", "본문"); ta.placeholder = "본문을 입력해 주십시오";
     ta.value = editing ? (editing.body || "") : (state.drafts[dk + "-ta"] || "");
     if (!editing) { ti.oninput = () => { state.drafts[dk + "-ti"] = ti.value; }; ta.oninput = () => { state.drafts[dk + "-ta"] = ta.value; }; }
     const changed = () => ta.dispatchEvent(new Event("input"));
@@ -5022,10 +5022,10 @@ body.noscroll { overflow: hidden; }
       inp.onchange = async () => {
         const files = [...(inp.files || [])]; inp.value = ""; if (!files.length) return;
         for (const fl of files) {
-          if (fl.size > 8 * 1024 * 1024) { toast("8MB 이하 사진만 올릴 수 있습니다."); continue; }
+          if (fl.size > 8 * 1024 * 1024) { toast("8MB 이하의 사진만 업로드할 수 있습니다."); continue; }
           lab.firstChild.textContent = "올리는 중…";
           try { const r = await state.assets.upload(fl); insertAt(`\n![사진](${assetUrl(r)})\n`); }
-          catch (e) { toast(e && e.code === "unsupported_type" && e.message ? e.message : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진을 올리지 못했습니다."); }
+          catch (e) { toast(e && e.code === "unsupported_type" && e.message ? e.message : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다."); }
         }
         lab.firstChild.textContent = "사진 추가";
       };
@@ -5037,33 +5037,33 @@ body.noscroll { overflow: hidden; }
       if (on) pv.replaceChildren(mdRender(ta.value)); else ta.focus();
     });
     pvb.setAttribute("aria-pressed", "false"); tools.append(pvb);
-    const help = el("p", "note", "**굵게**  *기울임*  ~~취소선~~  ## 제목  > 인용  - 목록  [글자](https://주소) 처럼 쓰면 꾸며집니다.");
+    const help = el("p", "note", "**굵게**  *기울임*  ~~취소선~~  ## 제목  > 인용  - 목록  [글자](https://주소) 형식으로 작성하면 서식이 적용됩니다.");
     const err = el("p", "chat-err"); err.hidden = true; err.setAttribute("role", "alert");
     const row = el("div", "chat-btns");
-    const sb = el("button", "btn primary", editing ? "저장" : "올리기"); sb.type = "submit";
+    const sb = el("button", "btn primary", editing ? "저장" : "등록"); sb.type = "submit";
     row.append(btn("btn ghost", "취소", () => { if (bait) { state.baitWrite = null; renderBaitWrite(); } else { state.chatWrite = null; renderComm(); } }), sb);
     f.append(ti, tools, ta, pv, help, err, row);
     f.onsubmit = async (e) => {
       e.preventDefault();
       const title = ti.value.trim(), body = ta.value.trim();
-      if (!title || !body) { err.textContent = "제목과 본문을 적어 주세요."; err.hidden = false; return; }
+      if (!title || !body) { err.textContent = "제목과 본문을 입력해 주십시오."; err.hidden = false; return; }
       sb.disabled = true;
       if (bait) {
         try {
-          if (editing) { await docOf("theories", editing).update({ title, body, editedAt: Date.now() }); state.open = editing.id; toast("떡밥을 수정했습니다"); }
+          if (editing) { await docOf("theories", editing).update({ title, body, editedAt: Date.now() }); state.open = editing.id; toast("떡밥이 수정되었습니다"); }
           else {
             const ref = await myCol("theories").add({ kind: "bait", title, summary: "", body, cats: [], authorId: state.myId, createdAt: Date.now() });
-            delete state.drafts["bait-ti"]; delete state.drafts["bait-ta"]; state.open = ref.id; toast("떡밥을 올렸습니다");
+            delete state.drafts["bait-ti"]; delete state.drafts["bait-ta"]; state.open = ref.id; toast("떡밥이 등록되었습니다");
           }
           state.baitWrite = null; renderBaitWrite(); render(true);
         } catch (er) { err.textContent = writeErr(er); err.hidden = false; }
         sb.disabled = false; return;
       }
       try {
-        if (editing) { await docOf("chat", editing).update({ title, body, editedAt: Date.now() }); toast("글을 고쳤습니다"); state.chatWrite = null; openChat(editing.id); }
+        if (editing) { await docOf("chat", editing).update({ title, body, editedAt: Date.now() }); toast("글이 수정되었습니다"); state.chatWrite = null; openChat(editing.id); }
         else {
           const ref = await myCol("chat").add({ title, body, authorId: state.myId, createdAt: Date.now() }); state.chatJust = ref.id;
-          delete state.drafts["chat-ti"]; delete state.drafts["chat-ta"]; toast("글을 올렸습니다");
+          delete state.drafts["chat-ti"]; delete state.drafts["chat-ta"]; toast("글이 등록되었습니다");
           state.chatWrite = null; openChat(ref.id);
         }
       } catch (er) { err.textContent = writeErr(er); err.hidden = false; }
@@ -5083,9 +5083,9 @@ body.noscroll { overflow: hidden; }
     if (user) { state.me = await user.me(); state.myId = state.me.id; state.isOwner = state.me.isOwner; state.canWrite = await user.can("data.write"); }
     updateWho();
     loadAccountSeen();
-    if (!db) { $("status").textContent = "저장소에 연결할 수 없습니다. claude.ai에 로그인한 상태로 열어 주세요."; state.loaded = true; state.chatLoaded = true; render(); renderComm(); return; }
+    if (!db) { $("status").textContent = "저장소에 연결할 수 없습니다. claude.ai에 로그인한 상태로 접속해 주십시오."; state.loaded = true; state.chatLoaded = true; render(); renderComm(); return; }
     let gotT = false, routed = false;
-    const timer = setTimeout(() => { if (!gotT) $("status").textContent = "저장소 응답이 늦습니다. 연결되면 자동으로 채워집니다."; }, 10000);
+    const timer = setTimeout(() => { if (!gotT) $("status").textContent = "저장소 응답이 지연되고 있습니다. 연결되면 자동으로 표시됩니다."; }, 10000);
     // 사람마다 칸(u/계정번호)을 찾아서 그 안의 글들을 모읍니다. 작성자는 칸 주인으로 정해요(남의 이름으로 못 씀)
     const KINDS = ["theories", "comments", "entimgs", "chat", "chatcomments", "photos"];
     const per = {}; KINDS.forEach(k => per[k] = {});
@@ -5122,7 +5122,7 @@ body.noscroll { overflow: hidden; }
     db.collection("u").onSnapshot((snap) => {
       snap.docs.forEach(d => watchUser(d.id));
       if (!snap.metadata.fromCache && !usersReady) { usersReady = true; onKind.theories(merged("theories")); onKind.chat(merged("chat")); }
-    }, () => { clearTimeout(timer); state.loaded = true; state.chatLoaded = true; $("status").textContent = "가설을 불러오지 못했습니다. 페이지를 다시 열어 주세요."; render(); renderComm(); });
+    }, () => { clearTimeout(timer); state.loaded = true; state.chatLoaded = true; $("status").textContent = "가설을 불러오는 데 실패했습니다. 페이지를 새로 고쳐 주십시오."; render(); renderComm(); });
     db.collection("creacts").onSnapshot((snap) => { const v = {}; snap.docs.forEach(d => { v[d.id] = (d.data() || {}).picks || {}; }); state.creacts = v; render(true); }, () => {});
     db.collection("votes").onSnapshot((snap) => { const v = {}; snap.docs.forEach(d => { v[d.id] = (d.data() || {}).picks || {}; }); state.votes = v; render(true); }, () => {});
     try { state.isAdmin = !!(user && await user.canEdit()); } catch { state.isAdmin = false; }
@@ -5159,7 +5159,7 @@ body.noscroll { overflow: hidden; }
       const game = new DRMap.Game(buf);
       const ch = Object.keys(CHAPTER_KEY).find(c => game.roomName.includes(CHAPTER_KEY[c]));
       const recs = RECIPES.filter(r => String(r.chapter) === ch && r.rooms.every(it => game.roomName.includes(it.room)));
-      if (!recs.length) throw new Error("델타룬 챕터 파일이 아니거나, 아직 지원하지 않는 버전입니다. chapter 폴더 안의 data.win을 골라 주세요.");
+      if (!recs.length) throw new Error("델타룬 챕터 파일이 아니거나 지원하지 않는 버전입니다. chapter 폴더 내의 data.win 파일을 선택해 주십시오.");
       const total = recs.reduce((n, r) => n + r.rooms.length, 0); let k = 0;
       const out = [];
       for (const rec of recs) {
@@ -5169,7 +5169,7 @@ body.noscroll { overflow: hidden; }
       maps = maps.filter(m => String(m.chapter) !== ch).concat(out); showMaps(out[0].id);
       status("");
       saveMaps(out);
-    } catch (e) { status(e && e.message ? e.message : "파일을 읽지 못했습니다.", true); }
+    } catch (e) { status(e && e.message ? e.message : "파일을 읽는 데 실패했습니다.", true); }
   }
 
   // ---------- 보기: 화면 크기 캔버스 하나에 보이는 방만 그립니다 ----------
@@ -5190,7 +5190,7 @@ body.noscroll { overflow: hidden; }
       else {
         // 아직 만들지 않은 챕터: 누르면 그 챕터 파일을 넣으라고 알려 주고 파일 고르기 창을 엽니다
         b.classList.add("map-ch-none");
-        b.onclick = () => { saved(`chapter${c}_windows 폴더의 data.win을 넣어 주세요`); $("mapSaved").classList.add("warn"); $("mapFile2").click(); };
+        b.onclick = () => { saved(`chapter${c}_windows 폴더의 data.win 파일을 선택해 주십시오`); $("mapSaved").classList.add("warn"); $("mapFile2").click(); };
       }
       chs.append(b);
     }
@@ -5308,12 +5308,12 @@ body.noscroll { overflow: hidden; }
       }
       try { await idbDo("readwrite", s => OLD_IDS.forEach(id => s.delete(id))); } catch {}
       saved("이 브라우저에 저장됨"); $("mapDel").hidden = false;
-    } catch { saved("이 브라우저에 저장하지 못했습니다"); }
+    } catch { saved("브라우저 저장에 실패했습니다"); }
   }
   async function saveMaps(list) {
     if (list.length && list[0].chapter !== 1) return saveLocal(list);
     const my = ++saving;
-    const a = await account(); if (!a) { saved("로그인하면 계정에 저장됩니다"); return; }
+    const a = await account(); if (!a) { saved("로그인 시 계정에 저장됩니다"); return; }
     try {
       let k = 0;
       for (const m of list) {
@@ -5331,7 +5331,7 @@ body.noscroll { overflow: hidden; }
       }
       for (const id of OLD_IDS) { try { const o = await docOf(id).get(); if (!o.exists) continue; const n = (o.data() || {}).parts | 0; await docOf(id).delete(); for (let i = 0; i < n; i++) await docOf(id, i).delete(); } catch {} }
       saved("계정에 저장됨"); $("mapDel").hidden = false;
-    } catch (e) { saved(e && e.code === "quota_exceeded" ? "저장 공간이 꽉 차서 저장하지 못했습니다" : "계정에 저장하지 못했습니다"); }
+    } catch (e) { saved(e && e.code === "quota_exceeded" ? "저장 공간이 부족하여 저장에 실패했습니다" : "계정 저장에 실패했습니다"); }
   }
   async function bitmap(b64, type) {
     const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -5368,14 +5368,14 @@ body.noscroll { overflow: hidden; }
     maps = out; showMaps();
     // 저장된 챕터 중 지도가 빠진 게 있으면(예전 구역별 지도 등) 파일을 다시 넣으라고 알려 줍니다
     const lack = [...new Set(out.map(m => m.chapter))].filter(c => RECIPES.some(r => r.chapter === c && !out.some(m => m.id === r.id)));
-    if (lack.length) { saved(`챕터 ${lack.join(", ")} 지도가 새로 바뀌었습니다. 게임 파일을 다시 넣어 주세요`); $("mapSaved").classList.add("warn"); }
+    if (lack.length) { saved(`챕터 ${lack.join(", ")} 지도가 갱신되었습니다. 게임 파일을 다시 선택해 주십시오`); $("mapSaved").classList.add("warn"); }
     else saved(out.some(m => m.chapter !== 1) ? "저장됨" : "계정에 저장됨");
     $("mapDel").hidden = false;
   }
   $("mapDel").onclick = async () => {
     try { await idbDo("readwrite", s => s.clear()); } catch {}
     const a = await account();
-    if (!a) { maps = []; cur = null; saved(""); $("mapDel").hidden = true; $("mapView").hidden = true; $("mapLoad").hidden = false; status("저장한 지도를 지웠습니다."); return; }
+    if (!a) { maps = []; cur = null; saved(""); $("mapDel").hidden = true; $("mapView").hidden = true; $("mapLoad").hidden = false; status("저장된 지도가 삭제되었습니다."); return; }
     saving++; $("mapDel").disabled = true;
     try {
       for (const rid of [...RECIPES.map(r => r.id), ...OLD_IDS]) {
@@ -5385,8 +5385,8 @@ body.noscroll { overflow: hidden; }
         for (let i = 0; i < n; i++) await docOf(rid, i).delete();
       }
       maps = []; cur = null; saved(""); $("mapDel").hidden = true;
-      $("mapView").hidden = true; $("mapLoad").hidden = false; status("계정에서 지도를 지웠습니다.");
-    } catch { saved("지우지 못했습니다"); }
+      $("mapView").hidden = true; $("mapLoad").hidden = false; status("계정에서 지도가 삭제되었습니다.");
+    } catch { saved("삭제에 실패했습니다"); }
     $("mapDel").disabled = false;
   };
   restore();
@@ -5687,7 +5687,7 @@ body.noscroll { overflow: hidden; }
       const inp = el("input", "search"); inp.maxLength = 40; inp.placeholder = "상대에게 보낼 말 (도발 가능)";
       const send = () => { const v = inp.value.trim(); if (!v) return; G.msg = v; G.actDone = true; renderActs(); };
       inp.onkeydown = (e) => { if (e.key === "Enter") send(); };
-      sub.append(inp, btn("btn small", "보내기", send)); setTimeout(() => inp.focus(), 0);
+      sub.append(inp, btn("btn small", "발송", send)); setTimeout(() => inp.focus(), 0);
     } else sub.append(el("p", "mg-say", `* ${d.name}(수비)의 행동을 고르세요.`));
   }
   function actSummary() {
