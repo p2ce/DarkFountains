@@ -35,7 +35,17 @@
       (colSubs.get(parentOf(path)) || []).forEach(sub => { if (row) sub.rows.set(path, row); else sub.rows.delete(path); sub.emit(); });
     }).subscribe((status) => { if (status === "SUBSCRIBED") refetchAll(); });
   }
+  // 편지와 신고는 관리자도 표에서 바로 못 읽고, 접속 기록을 남기는 함수를 거쳐 읽습니다
+  const ADMIN_READ = new Set(["letters", "chatreports"]);
+  const viaAdmin = async (path) => {
+    if (!ADMIN_READ.has(path.split("/")[0])) return false;
+    const m = meCache || await loadMe(); return !!(m && m.isOwner && path.split("/")[1] !== m.id);
+  };
   async function fetchCol(parent) {
+    if (await viaAdmin(parent + "/_")) {
+      const { data, error } = await sb.rpc("admin_list", { parent_path: parent });
+      if (error) throw err(error); return data || [];
+    }
     const out = []; let from = 0;
     for (;;) {
       const { data, error } = await sb.from("docs").select("path,data").eq("parent", parent).range(from, from + 999);
@@ -44,6 +54,10 @@
     }
   }
   async function fetchDoc(path) {
+    if (await viaAdmin(path)) {
+      const { data, error } = await sb.rpc("admin_get", { p: path });
+      if (error) throw err(error); return data == null ? null : { path, data };
+    }
     const { data, error } = await sb.from("docs").select("path,data").eq("path", path).maybeSingle();
     if (error) throw err(error); return data;
   }
@@ -57,7 +71,9 @@
     return {
       id: lastSeg(path), path,
       async get() { return snapDoc(path, await fetchDoc(path)); },
-      async set(v) { const { error } = await sb.from("docs").upsert({ path, data: v }, { onConflict: "path" }); if (error) throw err(error); },
+      async set(v) {
+        if (await viaAdmin(path)) { const { error } = await sb.rpc("admin_set", { p: path, v }); if (error) throw err(error); return; }
+        const { error } = await sb.from("docs").upsert({ path, data: v }, { onConflict: "path" }); if (error) throw err(error); },
       async update(v) { const { error } = await sb.rpc("doc_merge", { p: path, patch: v }); if (error) throw err(error); },
       async delete() { const { error } = await sb.from("docs").delete().eq("path", path); if (error) throw err(error); },
       onSnapshot(fn, onErr) {
@@ -90,7 +106,12 @@
     const { data: { session } } = await sb.auth.getSession();
     if (!session) return null;
     const { data: p } = await sb.from("profiles").select("nickname,is_admin").eq("id", session.user.id).maybeSingle();
-    return (meCache = { id: session.user.id, name: (p && p.nickname) || "연구원", avatarUrl: null, isOwner: !!(p && p.is_admin), email: session.user.email });
+    meCache = { id: session.user.id, name: (p && p.nickname) || "연구원", avatarUrl: null, isOwner: !!(p && p.is_admin), email: session.user.email };
+    // 관리자가 로그인하면 접속 기록을 남깁니다 (탭마다 한 번)
+    if (meCache.isOwner && sessionStorage.getItem("adminLogged") !== session.user.id) {
+      sb.rpc("admin_log_login").then(({ error }) => { if (!error) sessionStorage.setItem("adminLogged", session.user.id); });
+    }
+    return meCache;
   }
   const profCache = {};
   const user = {
