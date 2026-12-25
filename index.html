@@ -2383,7 +2383,7 @@ body.noscroll { overflow: hidden; }
     if (e && e.code === "invalid_argument") { state.canWrite = false; updateWho(); render(); return "해당 페이지에 글을 작성할 권한이 없습니다. 공유자에게 참여자(Contributor) 권한을 요청해 주십시오."; }
     if (e && e.code === "quota_exceeded") return "저장 공간이 부족합니다. 기존 글을 정리해야 새 글을 등록할 수 있습니다.";
     if (e && e.code === "rate_limited") return e.userMessage;
-    if (e && e.code === "permission_denied") return "해당 글을 저장할 권한이 없습니다. 로그인 상태를 확인해 주십시오.";
+    if (e && e.code === "permission_denied") return "해당 글을 저장할 권한이 없습니다. 로그인 상태를 확인해 주십시오." + (window.SUPA && e.message ? ` (${String(e.message).slice(0, 120)})` : "");
     if (e && e.code === "too_large") return "글의 용량이 초과되어 저장할 수 없습니다.";
     return "저장에 실패했습니다. 잠시 후 다시 시도해 주십시오.";
   };
