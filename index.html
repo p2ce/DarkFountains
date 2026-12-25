@@ -2081,7 +2081,7 @@ body.noscroll { overflow: hidden; }
       if (k.sub && g.id === "dr") {
         const cr = el("div", "cat-sub"); cr.append(el("span", "cat-sub-lab", "챕터 범위:"));
         const mk = (i, lab) => { const sel = el("select", "cat-ch"); sel.setAttribute("aria-label", lab);
-          for (let n = 1; n <= RELEASED - 1; n++) { const o = el("option", null, "챕터 " + n); o.value = n; sel.append(o); }
+          for (let n = 1; n <= 7; n++) { const o = el("option", null, "챕터 " + n); o.value = n; sel.append(o); }
           sel.value = k.ch[i]; sel.onchange = () => { k.ch[i] = +sel.value; }; return sel; };
         cr.append(mk(0, "시작 챕터"), el("span", null, "~"), mk(1, "끝 챕터")); box.append(cr);
       }
