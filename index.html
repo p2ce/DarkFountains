@@ -515,6 +515,16 @@ h1 { letter-spacing: .02em; }
 .imp-form .search { flex: 0 1 280px; width: 280px; }
 .imp-t { display: grid; gap: 4px; flex: 1 1 220px; min-width: 0; }
 .imp-src { font-size: 14px; color: var(--muted); display: inline-flex; gap: 4px; align-items: center; }
+.pa-list { display: grid; gap: 2px; margin: 6px 0; max-height: 260px; overflow: auto; border: 1px solid var(--line, #444); }
+.pa-hit { display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.pa-hit:hover, .pa-hit:focus-visible { background: rgba(255,255,255,.08); }
+.pa-detail { display: flex; gap: 14px; align-items: flex-start; margin: 12px 0; }
+.pa-prev { width: 96px; height: 96px; flex: none; display: grid; place-items: center; background: #1a1630; border: 1px solid var(--line, #444); }
+.pa-prev img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.pa-info { display: grid; gap: 6px; }
+.pa-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.pa-opts [aria-pressed="true"] { border-color: var(--gold, #f2b84b); color: var(--gold, #f2b84b); }
+.pa-go { display: flex; justify-content: flex-end; }
 .tut-block { position: fixed; inset: 0; z-index: 60; }
 .tut-spot { position: fixed; z-index: 61; pointer-events: none; border: 2px solid var(--gold, #f2b84b); border-radius: 6px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .62); transition: left .2s, top .2s, width .2s, height .2s; }
 .tut-spot.none { left: 50%; top: 50%; width: 0; height: 0; border: 0; }
@@ -3040,13 +3050,103 @@ body.noscroll { overflow: hidden; }
   $("addList").addEventListener("click", (e) => {
     const type = e.target.dataset?.type; if (!type || !state.board) return;
     $("addList").hidden = true;
+    if (type === "person") { personAddModal(); return; }
+    addBoardCard(type);
+  });
+  function addBoardCard(type, extra) {
     const w = $("cwrap");
     const z = state.zoom;
     const c = { id: uid(), type, x: Math.min(CW - OX - 240, (w.scrollLeft + w.clientWidth / 2) / z - OX - 120 + (Math.random() - .5) * 120), y: Math.min(CH - OY - 360, (w.scrollTop + 60) / z - OY + Math.random() * 80),
       imp: state.board.colors[0]?.id || null, name: "", photo: null, image: null, text: "", feats: [] };
+    Object.assign(c, extra || {});
     state.board.cards.push(c); state.panel = { mode: "edit", cardId: c.id };
     renderBoard(); saveBoard();
-  });
+  }
+  // 사진 파일 하나를 올리고 사이트 사진 목록에도 남깁니다
+  async function uploadBoardPhoto(f) {
+    if (f.size > 8 * 1024 * 1024) throw { code: "too_big" };
+    const r = await state.assets.upload(f);
+    const url = assetUrl(r);
+    await myCol("photos").add({ assetId: r.id, url, authorId: state.myId, createdAt: Date.now() });
+    return url;
+  }
+  const photoErr = (e) => e && e.code === "too_big" ? "8MB 이하의 사진만 업로드할 수 있습니다." : e && e.code === "unsupported_type" ? "해당 형식의 파일은 업로드할 수 없습니다." : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다.";
+  // 인물 메모 추가: 이름을 검색해 사이트에 있는 인물이면 기본 사진 또는 업로드, 없으면 이름과 사진을 직접 넣습니다
+  const normName = (t) => (t || "").replace(/[\s.·&_-]/g, "").toLowerCase();
+  function personAddModal() {
+    openModal("인물 메모 추가", (box) => {
+      const people = ENTS.filter(e => ["main", "sub", "npc"].includes(e.g));
+      let pick = null, photo = null, photoMode = null;
+      const inp = el("input", "search"); inp.placeholder = "인물 이름 검색"; inp.setAttribute("aria-label", "인물 이름 검색"); inp.autocomplete = "off"; inp.maxLength = 60;
+      const list = el("div", "pa-list"); list.setAttribute("role", "listbox");
+      const detail = el("div", "pa-detail");
+      const go = btn("btn primary", "추가", () => {
+        const name = pick ? pick.name : inp.value.trim();
+        if (!name) { toast("인물 이름을 입력해 주십시오."); return; }
+        addBoardCard("person", { name, ent: pick ? pick.id : null, photo: photo || null });
+        closeModal();
+      });
+      const renderDetail = () => {
+        detail.replaceChildren();
+        const typed = inp.value.trim();
+        if (!pick && !typed) { detail.append(el("p", "hint", "이름을 입력하면 사이트에 등록된 인물을 찾습니다.")); return; }
+        const prev = el("div", "pa-prev");
+        if (photo) { const im = el("img"); im.src = photo; im.alt = ""; prev.append(im); } else prev.append(el("span", "ph", "사진"));
+        const info = el("div", "pa-info");
+        info.append(el("strong", null, pick ? pick.name : typed));
+        if (pick) {
+          info.append(el("span", "hint", "사이트에 등록된 인물입니다. 기본 사진을 쓰거나 직접 업로드할 수 있습니다."));
+          const def = state.entImgs[pick.id];
+          const row = el("div", "pa-opts");
+          if (def) { const b = btn("btn small ghost", "사이트 기본 사진", () => { photo = def; photoMode = "def"; renderDetail(); }); b.setAttribute("aria-pressed", String(photoMode === "def")); row.append(b); }
+          row.append(uploadBtn());
+          info.append(row);
+        } else {
+          const hasHits = people.some(e => normName(e.name).includes(normName(typed)));
+          info.append(el("span", "hint", hasHits ? "위 목록에서 인물을 선택하십시오. 목록에 없는 인물이면 이름과 사진을 직접 넣어 주십시오." : "목록에 없는 인물입니다. 이름과 사진을 직접 넣어 주십시오."));
+          const row = el("div", "pa-opts"); row.append(uploadBtn()); info.append(row);
+        }
+        if (photo) info.append(btn("btn small ghost", "사진 제거", () => { photo = null; photoMode = null; renderDetail(); }));
+        detail.append(prev, info);
+      };
+      const uploadBtn = () => {
+        if (!state.assets) return el("span", "hint", "사진 업로드 권한이 없습니다.");
+        const lab = el("label", "btn small ghost", "사진 업로드"); lab.setAttribute("aria-pressed", String(photoMode === "up"));
+        const f = el("input"); f.type = "file"; f.accept = "image/*"; f.hidden = true;
+        f.onchange = async () => {
+          const file = f.files && f.files[0]; if (!file) return;
+          lab.firstChild.textContent = "올리는 중…"; go.disabled = true;
+          try { photo = await uploadBoardPhoto(file); photoMode = "up"; toast("사진이 업로드되었습니다"); }
+          catch (e) { toast(photoErr(e)); }
+          go.disabled = false; renderDetail();
+        };
+        lab.append(f); return lab;
+      };
+      const renderList = () => {
+        list.replaceChildren();
+        const q = normName(inp.value);
+        if (!q || pick) { list.hidden = true; return; }
+        const hits = people.filter(e => normName(e.name).includes(q)).slice(0, 8);
+        list.hidden = !hits.length;
+        hits.forEach(e => {
+          const b = btn("pa-hit", null, () => {
+            pick = e; inp.value = e.name; const def = state.entImgs[e.id];
+            photo = def || null; photoMode = def ? "def" : null; renderList(); renderDetail();
+          }, e.name);
+          b.setAttribute("role", "option"); b.append(entIcon(e, 24), el("span", null, e.name)); list.append(b);
+        });
+      };
+      inp.oninput = () => {
+        if (pick && inp.value !== pick.name) { pick = null; if (photoMode === "def") { photo = null; photoMode = null; } }
+        renderList(); renderDetail();
+      };
+      inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); const first = list.querySelector(".pa-hit"); if (first && !pick) first.click(); else go.click(); } };
+      box.append(inp, list, detail, el("div", "pa-go"));
+      box.lastChild.append(go);
+      renderList(); renderDetail();
+      setTimeout(() => inp.focus(), 0);
+    });
+  }
 
   // ---- render board ----
   function renderBoard() {
@@ -3876,14 +3976,11 @@ body.noscroll { overflow: hidden; }
       const inp = el("input"); inp.type = "file"; inp.accept = "image/*"; inp.hidden = true; inp.id = "up-" + c.id;
       inp.onchange = async () => {
         const f = inp.files && inp.files[0]; if (!f) return;
-        if (f.size > 8 * 1024 * 1024) { toast("8MB 이하의 사진만 업로드할 수 있습니다."); return; }
         lab.textContent = "올리는 중…";
         try {
-          const r = await state.assets.upload(f);
-          const url = assetUrl(r);
-          await myCol("photos").add({ assetId: r.id, url, authorId: state.myId, createdAt: Date.now() });
+          const url = await uploadBoardPhoto(f);
           set(url); toast("사진이 업로드되었습니다");
-        } catch (e) { toast(e && e.code === "unsupported_type" ? "해당 형식의 파일은 업로드할 수 없습니다." : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다."); }
+        } catch (e) { if (e && e.code === "too_big") { toast(photoErr(e)); lab.textContent = "사진 업로드"; return; } toast(e && e.code === "unsupported_type" ? "해당 형식의 파일은 업로드할 수 없습니다." : e && e.code === "quota_exceeded" ? "사진 저장 공간이 가득 찼습니다." : "사진 업로드에 실패했습니다."); }
         lab.textContent = "사진 업로드";
       };
       lab.append(inp); pan.append(lab);
