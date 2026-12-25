@@ -1489,13 +1489,13 @@ body.noscroll { overflow: hidden; }
 </section>
 
 <section class="wrap page" id="view-make" hidden>
-  <header class="top"><div class="eyebrow">만들기</div><h2 class="page-h">가설 만들기</h2>
-    <p class="lede">가설 세우기를 누르면 가설 정보를 입력한 뒤 작성 화면으로 이동합니다. 작성한 가설의 주소도 이곳에서 복사할 수 있습니다.</p>
+  <header class="top"><div class="eyebrow">만들기</div><h2 class="page-h">가설 샘 열기</h2>
+    <p class="lede">가설 세우기를 누르면 가설 정보를 입력한 뒤 작성 화면으로 이동합니다. 내가 연 가설 샘의 주소도 이곳에서 복사할 수 있습니다.</p>
     <div class="top-row"><button class="btn primary" type="button" id="makeNewBtn">✦ 가설 세우기</button></div>
   </header>
-  <h3 class="section-h">내가 만든 가설</h3>
+  <h3 class="section-h">내가 연 가설 샘</h3>
   <div class="mine-list" id="makeList"></div>
-  <div class="imp-head"><h3 class="section-h">가져온 가설</h3></div>
+  <div class="imp-head"><h3 class="section-h">가져온 가설 샘</h3></div>
   <form class="imp-form" id="impForm" hidden><input class="search" id="impCode" placeholder="#t-가설주소" aria-label="가져올 가설 주소" autocomplete="off"><button class="btn small" type="submit">가져오기</button><button class="btn small ghost" type="button" id="impClose">닫기</button></form>
   <div class="mine-list" id="impList"></div>
 </section>
@@ -4492,7 +4492,7 @@ body.noscroll { overflow: hidden; }
     if (!$("view-music").hidden) renderYT("music");
     if (!$("view-community").hidden) renderComm();
     const mine = state.myId ? state.theories.filter(t => t.authorId === state.myId && t.kind !== "bait").sort((a, b) => b.createdAt - a.createdAt) : [];
-    const emptyMsg = (box) => box.append(el("div", "empty", state.myId ? "작성한 가설이 없습니다. '새 가설 만들기'로 첫 가설을 등록해 보십시오." : "로그인 시 작성한 가설이 이곳에 표시됩니다."));
+    const emptyMsg = (box) => box.append(el("div", "empty", state.myId ? "아직 연 가설 샘이 없습니다. '가설 세우기'로 첫 가설 샘을 열어 보십시오." : "로그인 시 내가 연 가설 샘이 이곳에 표시됩니다."));
     if (!$("view-make").hidden) {
       const box = $("makeList"); box.replaceChildren();
       if (!mine.length) emptyMsg(box);
@@ -4518,7 +4518,7 @@ body.noscroll { overflow: hidden; }
     const box = $("impList"); box.replaceChildren();
     const ids = state.prefs.imported || [];
     const addBtn = () => { const b = btn("btn small ghost imp-add", "+", () => toggleImp(true), "가설 가져오기"); b.id = "impAdd"; b.setAttribute("aria-controls", "impForm"); b.setAttribute("aria-expanded", String(!$("impForm").hidden)); return b; };
-    if (!ids.length) { const e = el("div", "empty imp-empty"); e.append(addBtn(), el("span", null, "+ 버튼을 눌러 다른 이용자의 가설 주소를 입력하면 이곳에 수집됩니다.")); box.append(e); return; }
+    if (!ids.length) { const e = el("div", "empty imp-empty"); e.append(addBtn(), el("span", null, "+ 버튼을 눌러 다른 이용자의 가설 샘 주소를 입력하면 이곳에 수집됩니다.")); box.append(e); return; }
     queueMicrotask(() => { const e = el("div", "empty imp-empty imp-more"); e.append(addBtn()); box.append(e); });
     ids.forEach(id => {
       const t = theory(id), r = el("div", "mine");
@@ -4528,7 +4528,7 @@ body.noscroll { overflow: hidden; }
       const a = el("div", "mine-a");
       if (t) a.append(btn("btn small ghost", "글 보기", () => { state.open = t.id; go("share"); setHash("t-" + t.id); render(true); setTimeout(() => $("t-" + t.id)?.scrollIntoView({ block: "start" }), 0); }),
                       btn("btn small primary", "🔍 수사 보드", () => openBoard(t.id)));
-      a.append(el("span", "code", "#t-" + id), btn("btn small ghost", "목록에서 제외", () => { setPref({ imported: ids.filter(x => x !== id) }); renderImported(); }, "가져온 가설에서 빼기"));
+      a.append(el("span", "code", "#t-" + id), btn("btn small ghost", "목록에서 제외", () => { setPref({ imported: ids.filter(x => x !== id) }); renderImported(); }, "가져온 가설 샘에서 빼기"));
       r.append(a); box.append(r);
     });
   }
@@ -4539,10 +4539,10 @@ body.noscroll { overflow: hidden; }
     const raw = $("impCode").value.trim(), m = raw.match(/#?t-([A-Za-z0-9_-]+)/), id = m ? m[1] : "";
     const t = id && theory(id), ids = state.prefs.imported || [];
     if (!t || t.kind === "bait") { toast("해당 주소의 가설을 찾을 수 없습니다."); $("impCode").select(); return; }
-    if (state.myId && t.authorId === state.myId) { toast("본인이 작성한 가설이므로 이미 위 목록에 있습니다."); return; }
-    if (ids.includes(id)) { toast("이미 가져온 가설입니다."); return; }
-    if (ids.length >= 50) { toast("가설은 최대 50개까지 가져올 수 있습니다."); return; }
-    setPref({ imported: [id].concat(ids) }); toggleImp(false); renderImported(); toast("가설을 성공적으로 가져왔습니다.");
+    if (state.myId && t.authorId === state.myId) { toast("내가 연 가설 샘이므로 이미 위 목록에 있습니다."); return; }
+    if (ids.includes(id)) { toast("이미 가져온 가설 샘입니다."); return; }
+    if (ids.length >= 50) { toast("가설 샘은 최대 50개까지 가져올 수 있습니다."); return; }
+    setPref({ imported: [id].concat(ids) }); toggleImp(false); renderImported(); toast("가설 샘을 가져왔습니다.");
   };
 
   // a real centered popup
