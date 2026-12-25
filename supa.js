@@ -19,7 +19,7 @@
   };
   const lastSeg = (p) => p.slice(p.lastIndexOf("/") + 1);
   const parentOf = (p) => p.slice(0, p.lastIndexOf("/"));
-  const snapDoc = (path, row) => ({ id: lastSeg(path), exists: !!row, data: () => (row ? row.data : undefined), ref: { path } });
+  const snapDoc = (path, row) => ({ id: lastSeg(path), exists: !!row, data: () => (row ? row.data : undefined), ref: { path }, metadata: { hasPendingWrites: false, fromCache: false } });
   const randId = () => { const a = new Uint8Array(15); crypto.getRandomValues(a); return Array.from(a, b => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("").slice(0, 20); };
 
   // ---------- 실시간: 표 하나를 듣고 경로별로 나눠 줍니다 ----------

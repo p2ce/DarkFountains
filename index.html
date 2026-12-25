@@ -264,6 +264,12 @@ textarea { resize: vertical; min-height: 70px; }
 .addmenu-list { position: absolute; right: 0; top: calc(100% + 4px); background: var(--surface); border: 2px solid var(--fg); display: grid; z-index: 5; min-width: 150px; }
 .addmenu-list button { background: none; border: none; text-align: left; padding: 8px 14px; cursor: pointer; }
 .addmenu-list button:hover { background: var(--surface-2); }
+.addmenu-list.left { left: 0; right: auto; min-width: 210px; }
+.addmenu-list.left button { white-space: nowrap; }
+.bv-file { display: flex; gap: 6px; align-items: center; }
+.bv-ico { display: inline-flex; align-items: center; gap: 2px; padding-inline: 8px; }
+.bv-ico svg { width: 18px; height: 18px; }
+.bv-ico:disabled { opacity: .35; cursor: default; }
 .bv-main { display: grid; grid-template-columns: 290px 1fr; min-height: 0; }
 .panel { border-right: 1px solid var(--line); overflow-y: auto; padding: 14px; display: grid; align-content: start; gap: 12px; min-width: 0; background: var(--surface); }
 .panel-h { font-family: var(--font-display); font-size: 20px; margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -1142,6 +1148,9 @@ button.star:hover { color: #fff; }
 .auth-go { width: 100%; justify-content: center; margin-top: 4px; }
 .auth-cap { display: flex; justify-content: center; min-height: 65px; }
 .auth-guest { display: grid; gap: 8px; margin-top: 10px; }
+.work-list { display: grid; gap: 6px; max-height: 50vh; overflow-y: auto; }
+.work-item { justify-content: flex-start; text-align: left; }
+.work-item.on { border-color: var(--accent, #f2d64b); }
 .auth-or { text-align: center; font-size: 12px; opacity: .6; }
 .adv-box { display: grid; gap: 8px; justify-items: start; }
 .adv-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -1629,6 +1638,27 @@ body.noscroll { overflow: hidden; }
   </div>
   <div class="bv-head">
     <button class="btn small ghost" type="button" id="bvClose">← 나가기</button>
+    <div class="bv-file" id="bvFile">
+      <div class="addmenu" id="fileWrap">
+        <button class="btn small ghost bv-ico" type="button" id="fileBtn" aria-haspopup="true" aria-expanded="false" title="파일" aria-label="파일"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z M14 2v5h5 M12.5 11v7 M9 14.5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>▾</button>
+        <div class="addmenu-list left" id="fileList" hidden>
+          <button type="button" data-act="new">새로 만들기</button>
+          <button type="button" data-act="open">작품 불러오기</button>
+          <button type="button" data-act="import">오프라인 작품 불러오기</button>
+        </div>
+      </div>
+      <div class="addmenu" id="saveWrap">
+        <button class="btn small ghost bv-ico" type="button" id="saveMenuBtn" aria-haspopup="true" aria-expanded="false" title="저장" aria-label="저장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13l3 3v15H4z M8 3v6h8V3 M7 21v-7h10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>▾</button>
+        <div class="addmenu-list left" id="saveList" hidden>
+          <button type="button" data-act="save">저장하기</button>
+          <button type="button" data-act="copy">복사본으로 저장하기</button>
+          <button type="button" data-act="download">내 컴퓨터에 저장하기</button>
+        </div>
+      </div>
+      <button class="btn small ghost bv-ico" type="button" id="undoBtn" title="되돌리기" aria-label="되돌리기" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5 M4 10h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="btn small ghost bv-ico" type="button" id="redoBtn" title="다시 실행" aria-label="다시 실행" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l5 5-5 5 M20 10H10a6 6 0 0 0 0 12h3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
     <div class="bv-title" id="bvTitle"></div>
     <div class="legend" aria-label="아이콘 설명">
       <span><b>□</b>수정/타이핑</span><span><b>→</b>바로가기</span><span><b>+n</b>n개의 추가 정보</span><span><b>▽/△</b>접기/펼치기</span>
@@ -2953,8 +2983,36 @@ body.noscroll { overflow: hidden; }
   const linksOf = (cid) => state.board.links.filter(l => l.from === cid);
 
   let saveTimer = null, saving = false, dirty = false;
+  // ---- 되돌리기 / 다시 실행 ----
+  let undoStack = [], redoStack = [], histLast = null, histPending = null, histTimer = null;
+  const boardJSON = () => JSON.stringify(state.board);
+  function histReset() { undoStack = []; redoStack = []; histPending = null; clearTimeout(histTimer); histLast = state.board ? boardJSON() : null; updateUndo(); }
+  function histCommit() {
+    clearTimeout(histTimer);
+    if (histPending == null || !state.board) return;
+    const cur = boardJSON();
+    if (histPending !== cur) { undoStack.push(histPending); if (undoStack.length > 100) undoStack.shift(); redoStack = []; }
+    histLast = cur; histPending = null; updateUndo();
+  }
+  function updateUndo() {
+    const ok = canEditBoard() && !state.tutorial && !!state.board;
+    $("undoBtn").disabled = !ok || !(undoStack.length || histPending != null);
+    $("redoBtn").disabled = !ok || !redoStack.length;
+  }
+  function histStep(from, to) {
+    histCommit();
+    if (!from.length || !state.board || !canEditBoard() || state.tutorial) return;
+    to.push(boardJSON()); const snap = from.pop();
+    state.board = JSON.parse(snap); histLast = snap;
+    closePopover(); state.panel = null; renderBoard(); updateUndo();
+    dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flushBoard, 450);
+  }
+  $("undoBtn").onclick = () => histStep(undoStack, redoStack);
+  $("redoBtn").onclick = () => histStep(redoStack, undoStack);
   function saveBoard() {
     if (state.tutorial || !canEditBoard()) return;
+    if (histPending == null && histLast != null) histPending = histLast;
+    clearTimeout(histTimer); histTimer = setTimeout(histCommit, 600); updateUndo();
     dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flushBoard, 450);
   }
   async function flushBoard() {
@@ -2972,7 +3030,7 @@ body.noscroll { overflow: hidden; }
     if (state.boardId !== tid) {
       if (state.boardUnsub) state.boardUnsub();
       if (dirty) flushBoard();
-      state.boardId = tid; state.board = null; state.panel = null; state.expandFeat.clear(); state.expandPorts.clear();
+      state.boardId = tid; state.board = null; state.panel = null; state.expandFeat.clear(); state.expandPorts.clear(); histReset();
       renderBoard();
       if (state.db) {
         let first = true;
@@ -2981,11 +3039,12 @@ body.noscroll { overflow: hidden; }
           if (snap.metadata.hasPendingWrites || dirty || saving || state.inline) { if (!first) return; }
           const data = snap.exists ? snap.data() : null;
           state.board = data ? JSON.parse(JSON.stringify({ colors: data.colors || [], cards: data.cards || [], links: data.links || [], bg: data.bg || {} })) : emptyBoard();
+          if (first) histReset(); else { histLast = boardJSON(); updateUndo(); }
           renderBoard();
           if (first) { if (scroll) applyScroll(scroll); else centerBoard(); }
           first = false;
         }, () => { toast("보드를 불러오는 데 실패했습니다."); });
-      } else { state.board = emptyBoard(); renderBoard(); centerBoard(); }
+      } else { state.board = emptyBoard(); histReset(); renderBoard(); centerBoard(); }
     } else if (scroll) applyScroll(scroll); else centerBoard();
     $("bvTitle").textContent = t.title;
     setWsTab("board");
@@ -3072,11 +3131,86 @@ body.noscroll { overflow: hidden; }
     const map = t === "map";
     $("tabBoard").setAttribute("aria-selected", String(!map)); $("tabMap").setAttribute("aria-selected", String(map));
     $("wsBoard").hidden = map; $("colorbar").hidden = map; $("wsMap").hidden = !map;
-    document.querySelector(".bv-head .legend").hidden = map; $("addWrap").hidden = map || !canEditBoard();
+    document.querySelector(".bv-head .legend").hidden = map; $("addWrap").hidden = map || !canEditBoard(); $("bvFile").hidden = map;
     if (!map) requestAnimationFrame(drawLines);
   }
   $("tabBoard").onclick = () => setWsTab("board"); $("tabMap").onclick = () => { setWsTab("map"); $("betaNote").hidden = false; };
   $("betaNoteX").onclick = () => { $("betaNote").hidden = true; };
+
+  // ---- 파일·저장 메뉴 ----
+  const THEORY_KEYS = ["title", "summary", "body", "categories", "category", "catTags", "utRoute", "drCh", "related", "spoilers", "spoiler", "rating", "refs"];
+  const pickTheory = (t) => { const o = {}; THEORY_KEYS.forEach(k => { if (t[k] !== undefined) o[k] = JSON.parse(JSON.stringify(t[k])); }); return o; };
+  const boardData = (b) => ({ colors: b.colors || [], cards: b.cards || [], links: b.links || [], bg: b.bg || {} });
+  const needLogin = () => { if (state.db && state.myId && state.canWrite !== false) return false; toast("로그인한 이용자만 사용할 수 있습니다."); return true; };
+  function toggleMenu(b, l) { const open = l.hidden; $("fileList").hidden = true; $("saveList").hidden = true; $("addList").hidden = true; l.hidden = !open; b.setAttribute("aria-expanded", String(open)); }
+  $("fileBtn").onclick = () => toggleMenu($("fileBtn"), $("fileList"));
+  $("saveMenuBtn").onclick = () => toggleMenu($("saveMenuBtn"), $("saveList"));
+  async function createWork(src, board, title) {
+    const data = pickTheory(src);
+    data.title = String(title || "").trim().slice(0, 120); data.summary = String(data.summary || "").trim();
+    if (!data.title || !data.summary) throw Object.assign(new Error("bad"), { code: "bad_file" });
+    const ref = await myCol("theories").add(Object.assign(data, { authorId: state.myId, createdAt: Date.now() }));
+    await state.db.doc(UP(state.myId, "boards", ref.id)).set(Object.assign(JSON.parse(JSON.stringify(boardData(board))), { updatedAt: Date.now() }));
+    for (let i = 0; i < 80 && !theory(ref.id); i++) await new Promise(r => setTimeout(r, 100));
+    if (theory(ref.id)) openBoard(ref.id);
+    return ref.id;
+  }
+  $("fileList").addEventListener("click", (e) => {
+    const act = e.target.dataset?.act; if (!act) return;
+    $("fileList").hidden = true; $("fileBtn").setAttribute("aria-expanded", "false");
+    if (needLogin()) return;
+    if (act === "new") { const k = state.kind; state.kind = "theory"; openNew(); state.kind = k; state.toMakeSpace = true; return; }
+    if (act === "open") {
+      openModal("작품 불러오기", (box) => {
+        const mine = state.theories.filter(t => t.authorId === state.myId && t.kind !== "bait").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (!mine.length) { box.append(el("p", "hint", "아직 만든 가설 샘이 없습니다.")); return; }
+        const list = el("div", "work-list");
+        mine.forEach(t => list.append(btn("btn ghost work-item" + (t.id === state.boardId ? " on" : ""), t.title, () => { closeModal(); openBoard(t.id); })));
+        box.append(list);
+      });
+      return;
+    }
+    if (act === "import") { $("importFile").value = ""; $("importFile").click(); }
+  });
+  $("importFile").addEventListener("change", async () => {
+    const f = $("importFile").files[0]; if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { toast("파일이 너무 큽니다."); return; }
+    try {
+      const o = JSON.parse(await f.text());
+      if (!o || o.format !== "darkfountains-board" || !o.theory || !o.board || !Array.isArray(o.board.cards) || !Array.isArray(o.board.links) || !Array.isArray(o.board.colors)) throw Object.assign(new Error("bad"), { code: "bad_file" });
+      await createWork(o.theory, o.board, o.theory.title);
+      toast("작품을 불러와 새 가설 샘으로 만들었습니다.");
+    } catch (er) { toast(er instanceof SyntaxError || (er && er.code === "bad_file") ? "가설 연구소에서 저장한 파일이 아닙니다." : writeErr(er)); }
+  });
+  $("saveList").addEventListener("click", async (e) => {
+    const act = e.target.dataset?.act; if (!act || !state.board) return;
+    $("saveList").hidden = true; $("saveMenuBtn").setAttribute("aria-expanded", "false");
+    const t = theory(state.boardId); if (!t) return;
+    if (act === "save") {
+      if (!canEditBoard()) { toast("이 보드를 저장할 권한이 없습니다. 복사본으로 저장해 주십시오."); return; }
+      histCommit(); clearTimeout(saveTimer);
+      if (dirty || saving) { while (saving) await new Promise(r => setTimeout(r, 100)); await flushBoard(); }
+      toast("저장되었습니다.");
+      return;
+    }
+    if (act === "copy") {
+      if (needLogin()) return;
+      try { histCommit(); await createWork(t, state.board, t.title.slice(0, 112) + " (복사본)"); toast("복사본으로 저장했습니다."); }
+      catch (er) { toast(writeErr(er)); }
+      return;
+    }
+    if (act === "download") {
+      const json = JSON.stringify({ format: "darkfountains-board", version: 1, savedAt: Date.now(), theory: pickTheory(t), board: boardData(state.board) }, null, 1);
+      const name = (t.title.replace(/[\\/:*?"<>|]+/g, " ").trim().slice(0, 60) || "가설 샘") + ".json";
+      const blob = new Blob([json], { type: "application/json" });
+      try {
+        const dl = window.claude && window.claude.use ? await Promise.race([window.claude.use("downloads"), new Promise(r => setTimeout(() => r(null), 1500))]) : null;
+        if (dl) { await dl.save({ filename: name, data: blob }); return; }
+      } catch (er) { if (er && /declin|cancel|denied/i.test(er.code || er.message || "")) return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.hidden = true; document.body.append(a); a.click();
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 5000);
+    }
+  });
 
   // ---- add menu ----
   $("addBtn").onclick = () => { const l = $("addList"); l.hidden = !l.hidden; $("addBtn").setAttribute("aria-expanded", String(!l.hidden)); };
@@ -3184,7 +3318,7 @@ body.noscroll { overflow: hidden; }
   // ---- render board ----
   function renderBoard() {
     const editable = canEditBoard();
-    $("addWrap").hidden = !editable;
+    $("addWrap").hidden = !editable; updateUndo();
     const cardsEl = $("cards"); cardsEl.replaceChildren();
     if (!state.board) { cardsEl.append(el("div", "board-empty", "보드를 불러오는 중…")); renderPanel(); renderColorbar(); drawLines(); return; }
     if (!state.board.cards.length) {
@@ -3615,7 +3749,7 @@ body.noscroll { overflow: hidden; }
     closePopover(); state.panel = null;
     state.tutorial = { folded: state.folded, expandFeat: new Set(state.expandFeat), expandPorts: new Set(state.expandPorts) };
     state.folded = false; state.expandFeat.clear(); state.expandPorts.clear();
-    state.board = tutorialBoard(); setWsTab("board"); renderBoard(); centerBoard();
+    state.board = tutorialBoard(); histReset(); setWsTab("board"); renderBoard(); centerBoard();
     const block = el("div", "tut-block"), spot = el("div", "tut-spot"), box = el("div", "tut-box");
     box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "수사 보드 튜토리얼");
     document.body.append(block, spot, box);
@@ -4026,6 +4160,8 @@ body.noscroll { overflow: hidden; }
   document.addEventListener("click", (e) => {
     if (!$("popover").hidden && performance.now() - popOpenedAt > 350 && !e.target.closest("#popover") && !e.target.closest(".sc") && !e.target.closest(".sq")) closePopover();
     if (!$("addList").hidden && !e.target.closest("#addWrap")) $("addList").hidden = true;
+    if (!$("fileList").hidden && !e.target.closest("#fileWrap")) { $("fileList").hidden = true; $("fileBtn").setAttribute("aria-expanded", "false"); }
+    if (!$("saveList").hidden && !e.target.closest("#saveWrap")) { $("saveList").hidden = true; $("saveMenuBtn").setAttribute("aria-expanded", "false"); }
   });
   function currentLocation() {
     if (!$("boardView").hidden && state.boardId) return { view: "board", theoryId: state.boardId, v: 2, sx: Math.round($("cwrap").scrollLeft), sy: Math.round($("cwrap").scrollTop) };
@@ -4504,7 +4640,20 @@ body.noscroll { overflow: hidden; }
           const go2 = btn("btn danger", "끝내기", async () => { go2.disabled = true; await window.SUPA.signOut(); location.reload(); });
           box.append(go2);
         })));
-        else acts.append(btn("btn small ghost", "로그아웃", async () => { await window.SUPA.signOut(); location.reload(); }),
+        else acts.append(btn("btn small ghost", "이름 바꾸기", () => openModal("이름 바꾸기", (box) => {
+          const inp = el("input"); inp.type = "text"; inp.maxLength = 20; inp.value = state.me.name || ""; inp.setAttribute("aria-label", "새 이름");
+          const go2 = btn("btn primary", "변경", async () => {
+            const nick = inp.value.trim();
+            if (!nick || nick.length > 20) { toast("이름은 1~20자로 입력해 주십시오."); return; }
+            if (nick === state.me.name) { closeModal(); return; }
+            go2.disabled = true;
+            try { await window.SUPA.setNickname(nick); toast("이름이 변경되었습니다."); setTimeout(() => location.reload(), 700); }
+            catch (er) { go2.disabled = false; toast(writeErr(er)); }
+          });
+          inp.addEventListener("keydown", (e) => { if (e.key === "Enter") go2.click(); });
+          box.append(inp, go2);
+          setTimeout(() => inp.focus(), 50);
+        })), btn("btn small ghost", "로그아웃", async () => { await window.SUPA.signOut(); location.reload(); }),
           btn("btn small ghost danger", "회원 탈퇴", () => openModal("회원 탈퇴", (box) => {
             box.append(el("p", null, "탈퇴 시 계정과 작성한 가설, 댓글, 사진, 신고, 편지, 설정이 모두 즉시 삭제되며 복구할 수 없습니다."),
               el("p", "hint", "계속하시려면 아래 칸에 '탈퇴'를 입력해 주십시오."));
