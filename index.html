@@ -2890,7 +2890,6 @@ body.noscroll { overflow: hidden; }
   const closeForm = () => { $("overlay").hidden = true; };
   $("newBtn").addEventListener("click", () => { state.toMakeSpace = false; });
   $("newBtn").onclick = openNew; $("cancelBtn").onclick = closeForm;
-  $("overlay").addEventListener("click", (e) => { if (e.target === $("overlay")) closeForm(); });
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const title = $("fTitle").value.trim(), summary = $("fSummary").value.trim();
@@ -4429,7 +4428,6 @@ body.noscroll { overflow: hidden; }
     const g = $("prefBg"); g.append(locWrap); renderLocCards();
   }
   $("locPopClose").onclick = closeLocPop;
-  $("locPop").addEventListener("click", (e) => { if (e.target === $("locPop")) closeLocPop(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLocPop(); });
   function locSection() {
     if (locWrap) { locPressed(); return state.locAll ? document.createDocumentFragment() : locWrap; }
@@ -4626,7 +4624,6 @@ body.noscroll { overflow: hidden; }
     help.append(fb, q, pop); box.append(help, form);
   });
   function closeModal() { $("modal").hidden = true; try { modalReturn && modalReturn.focus(); } catch {} }
-  $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) closeModal(); });
 
   $("officialBtn").onclick = () => openModal("공식 페이지", (box) => {
     box.append(el("p", "hint", "이동할 공식 사이트를 선택해 주십시오. 새 탭에서 열립니다."));
@@ -4971,7 +4968,6 @@ body.noscroll { overflow: hidden; }
     }
     openGuide = open; $("guideOpen").onclick = () => open(); $("guideX").onclick = close;
     $("guidePrev").onclick = () => turn(-1); $("guideNext").onclick = () => turn(1);
-    $("guideOv").addEventListener("click", (e) => { if (e.target === $("guideOv")) close(); });
     document.addEventListener("keydown", (e) => { if ($("guideOv").hidden) return; if (e.key === "Escape") close();
       else if (e.target.tagName !== "TEXTAREA" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); turn(e.key === "ArrowLeft" ? -1 : 1); } });
     window.addEventListener("resize", () => { if ($("guideOv").hidden) return; at = Math.max(0, views().findIndex(v => v.includes(curKey))); draw(); });
