@@ -377,6 +377,8 @@ textarea { resize: vertical; min-height: 70px; }
 .sort-item { transition: background .1s; }
 .sort-item.sorting { position: relative; z-index: 5; opacity: .9; box-shadow: 0 6px 16px #000a; background: var(--surface-2); }
 .sort-item.drop-target { outline: 2px dashed var(--gold); outline-offset: 2px; }
+.sort-item.drop-before { box-shadow: 0 -3px 0 var(--gold); }
+.sort-item.drop-after { box-shadow: 0 3px 0 var(--gold); }
 .handle { cursor: grab; touch-action: none; user-select: none; color: var(--muted); font-size: 16px; line-height: 1; padding: 4px 2px; }
 .handle:hover { color: var(--fg); }
 .port-row { display: grid; grid-template-columns: auto auto 1fr auto; gap: 6px; align-items: center; }
@@ -4067,7 +4069,7 @@ body.noscroll { overflow: hidden; }
     if (!n) box.append(el("p", "hint", "연결이 없습니다."));
     box.append(list);
     if (editable) {
-      sortable(list, ".sort-item", ".handle", (from, to) => reorderPorts(c, from, to));
+      sortable(list, ".sort-item", ".handle", (from, to, swap) => reorderPorts(c, from, to, swap), { swap: true });
       if (total < PORT_LIMIT) box.append(btn("btn small ghost", "+ 연결점 추가", () => { c.ports = total + 1; if (c.ports > PORT_SHOW) state.expandPorts.add(c.id); renderBoard(); saveBoard(); }));
     }
     pan.append(box);
@@ -4093,10 +4095,11 @@ body.noscroll { overflow: hidden; }
     c.ports = total + 1; if (c.ports > PORT_SHOW) state.expandPorts.add(c.id);
     return total;
   }
-  function reorderPorts(c, from, to) {
+  function reorderPorts(c, from, to, swap) {
     const total = portTotal(c);
     const order = [...Array(total).keys()];
-    order.splice(to, 0, order.splice(from, 1)[0]);
+    if (swap) [order[from], order[to]] = [order[to], order[from]];
+    else order.splice(to, 0, order.splice(from, 1)[0]);
     const pos = []; order.forEach((old, k) => { pos[old] = k; });
     state.board.links.forEach(l => {
       const fFrom = l.from === c.id, fTo = l.to === c.id;
@@ -4107,7 +4110,8 @@ body.noscroll { overflow: hidden; }
   }
 
   // drag ⠿ handles to reorder items in a list or a wrapping row
-  function sortable(container, itemSel, handleSel, onMove) {
+  // opts.swap: 줄 위에 놓으면 자리 바꾸기, 줄 사이에 놓으면 그 사이로 옮기기
+  function sortable(container, itemSel, handleSel, onMove, opts) {
     container.querySelectorAll(handleSel).forEach(h => {
       h.setAttribute("role", "button"); h.setAttribute("aria-label", "끌어서 순서 바꾸기"); h.title = "끌어서 순서 바꾸기";
       h.addEventListener("pointerdown", (e) => {
@@ -4115,10 +4119,21 @@ body.noscroll { overflow: hidden; }
         const from = items.indexOf(item); if (from < 0) return;
         e.preventDefault(); h.setPointerCapture(e.pointerId);
         const rects = items.map(n => n.getBoundingClientRect());
-        const sx = e.clientX, sy = e.clientY; let to = from;
+        const sx = e.clientX, sy = e.clientY; let to = from, swap = false;
         item.classList.add("sorting");
+        const clearMarks = () => items.forEach(n => n.classList.remove("drop-target", "drop-before", "drop-after"));
         const move = (ev) => {
           item.style.transform = `translate(${ev.clientX - sx}px, ${ev.clientY - sy}px)`;
+          if (opts && opts.swap) {
+            const y = ev.clientY; let gap = null, hit = -1;
+            rects.forEach((r, k) => { if (hit < 0 && gap == null && y >= r.top && y <= r.bottom) { const f = (y - r.top) / r.height; if (f < .25) gap = k; else if (f > .75) gap = k + 1; else hit = k; } });
+            if (hit < 0 && gap == null) { gap = rects.length; for (let k = 0; k < rects.length; k++) if (y < rects[k].top + rects[k].height / 2) { gap = k; break; } }
+            clearMarks();
+            if (hit >= 0) { swap = hit !== from; to = hit; if (swap) items[hit].classList.add("drop-target"); return; }
+            swap = false; to = gap > from ? gap - 1 : gap;
+            if (to !== from) { if (gap < items.length) items[gap].classList.add("drop-before"); else items[items.length - 1].classList.add("drop-after"); }
+            return;
+          }
           let best = from, bd = Infinity;
           rects.forEach((r, k) => { const d = Math.hypot(ev.clientX - (r.left + r.width / 2), ev.clientY - (r.top + r.height / 2)); if (d < bd) { bd = d; best = k; } });
           to = best;
@@ -4126,8 +4141,8 @@ body.noscroll { overflow: hidden; }
         };
         const up = () => {
           h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up);
-          item.classList.remove("sorting"); item.style.transform = ""; items.forEach(n => n.classList.remove("drop-target"));
-          if (to !== from) onMove(from, to);
+          item.classList.remove("sorting"); item.style.transform = ""; clearMarks();
+          if (to !== from) onMove(from, to, swap);
         };
         h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
       });
