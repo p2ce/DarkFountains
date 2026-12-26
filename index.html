@@ -4267,7 +4267,7 @@ body.noscroll { overflow: hidden; }
   };
   // ---------- 사이트 소개: 예시 작품 (작품이 정해지면 링크를 채웁니다) ----------
   const EXAMPLES = [
-    { label: "예시 1", title: "제목", link: null },
+    { label: "예시 1", title: "델타룬 챕터 6에 등장할 게임플레이 기믹?!", link: "t-qhm24mhy0aw952r" },
     { label: "예시 2", title: "제목", link: null },
     { label: "예시 3", title: "제목", link: null },
   ];
@@ -4276,7 +4276,7 @@ body.noscroll { overflow: hidden; }
     EXAMPLES.forEach(ex => {
       const c = el("article", "work-card");
       c.append(el("h3", "work-label", ex.label), el("p", "work-title", ex.title));
-      const go = btn("work-go", "→", () => { if (ex.link) goTo(ex.link); }, ex.link ? `${ex.label} 보기` : `${ex.label} · 작품 준비 중`);
+      const go = btn("work-go", "→", () => { if (ex.link) location.hash = "#" + ex.link; }, ex.link ? `${ex.label} 보기` : `${ex.label} · 작품 준비 중`);
       if (!ex.link) go.setAttribute("aria-disabled", "true");
       c.append(go); box.append(c);
     });
