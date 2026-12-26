@@ -166,12 +166,12 @@
   window.SUPA = {
     storagePrefix,
     // host 칸에 보안 확인을 띄웁니다. token()은 통과하면 값을, 아니면 ""를 돌려줍니다. 토큰은 한 번만 쓸 수 있어서 쓰고 나면 reset()합니다.
-    async captcha(host) {
+    async captcha(host, hooks) {
       if (!TURNSTILE_SITEKEY) throw new Error("보안 확인이 아직 설정되지 않았습니다.");
       const ts = await loadTurnstile();
       let tok = "";
       const wid = ts.render(host, { sitekey: TURNSTILE_SITEKEY, language: "ko", theme: "auto", appearance: "always",
-        callback: (t) => { tok = t; }, "expired-callback": () => { tok = ""; }, "error-callback": () => { tok = ""; } });
+        callback: (t) => { tok = t; hooks && hooks.onPass && hooks.onPass(); }, "expired-callback": () => { tok = ""; hooks && hooks.onExpire && hooks.onExpire(); }, "error-callback": () => { tok = ""; } });
       return { token: () => tok, reset: () => { tok = ""; ts.reset(wid); } };
     },
     async signInGuest({ captchaToken }) {

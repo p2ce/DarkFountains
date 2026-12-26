@@ -4776,13 +4776,21 @@ body.noscroll { overflow: hidden; }
     });
     box.append(steps, el("p", "ya-note", "등록 신청을 하면 심사를 거쳐 사이트에 채널이 추가됩니다."));
     // 이메일은 로봇이 아니라고 체크해야 보입니다 (주소를 조각으로 나눠 두어 페이지 글에 그대로 들어 있지 않습니다)
-    const robot = el("label", "ya-robot"); const ck = el("input"); ck.type = "checkbox"; robot.append(ck, el("span", null, "로봇이 아닙니다"));
     const mail = el("div", "ya-mail"); mail.hidden = true;
-    ck.onchange = () => {
-      mail.replaceChildren(); mail.hidden = !ck.checked; if (!ck.checked) return;
+    const showMail = (on) => {
+      mail.replaceChildren(); mail.hidden = !on; if (!on) return;
       const addr = ["cos.p2ce", "gmail.com"].join("@");
       mail.append(el("span", "ya-addr", addr), btn("btn ya-copy", "복사", async (e) => { try { await navigator.clipboard.writeText(addr); toast("이메일 주소가 복사되었습니다"); } catch { toast("복사에 실패했습니다. 직접 입력해 주십시오."); } }));
     };
+    // 깃허브 사이트에서는 Cloudflare 보안 확인을 통과해야 보입니다
+    let robot;
+    if (window.SUPA) {
+      robot = el("div", "auth-cap");
+      window.SUPA.captcha(robot, { onPass: () => showMail(true), onExpire: () => showMail(false) }).catch(e => robot.append(el("p", "hint", e.message)));
+    } else {
+      robot = el("label", "ya-robot"); const ck = el("input"); ck.type = "checkbox"; robot.append(ck, el("span", null, "로봇이 아닙니다"));
+      ck.onchange = () => showMail(ck.checked);
+    }
     box.append(robot, mail);
     const help = el("div", "ya-help"); const q = btn("ya-q", "?", null, "심사 기준 보기"); q.setAttribute("aria-expanded", "false");
     const FORM_TXT = ["채널명:", "채널 주소:", "파일1 (채널 평균 조회 수 5000회 이상 인증 스크린샷):", "파일2 (구독자 수 1000명 이상 인증 스크린샷):", "파일3 (업로드된 동영상 수 30개 이상 인증 스크린샷):"];
