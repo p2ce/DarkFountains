@@ -952,7 +952,7 @@ body[data-view="about"]::before { background: transparent; }
 .st-btn:hover { box-shadow: inset 0 0 0 2px #ffffff; }
 
 /* 점 잡는 범위 넓히기: 눈에 보이는 점은 그대로, 누르는 범위만 지름 36px */
-.port::after { content: ""; position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; transform: translate(-50%, -50%); border-radius: 50%; }
+.port::after { content: ""; position: absolute; left: 50%; top: 50%; width: 37.8px; height: 37.8px; transform: translate(-50%, -50%); border-radius: 50%; }
 .slot .sq { cursor: pointer; }
 .bcard.drop-hover { outline: 3px dashed var(--gold); outline-offset: 4px; }
 
@@ -3534,7 +3534,7 @@ body.noscroll { overflow: hidden; }
         const c2 = $("canvas").getBoundingClientRect();
         tmp.setAttribute("x2", (ev.clientX - c2.left) / z); tmp.setAttribute("y2", (ev.clientY - c2.top) / z);
         if (moved) {
-          let tgt = null, bd = 34;
+          let tgt = null, bd = 35.7;
           document.querySelectorAll(".bcard .port").forEach(pp => { if (pp.dataset.card === cardId) return; const r = pp.getBoundingClientRect(), d = Math.hypot(ev.clientX - (r.left + r.width / 2), ev.clientY - (r.top + r.height / 2)); if (d < bd) { bd = d; tgt = pp.dataset.card; } });
           if (!tgt) { const ce = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".bcard"); if (ce && ce.dataset.id !== cardId) tgt = ce.dataset.id; }
           document.querySelectorAll(".bcard.drop-hover").forEach(n => { if (n.dataset.id !== tgt) n.classList.remove("drop-hover"); });
@@ -3559,9 +3559,9 @@ body.noscroll { overflow: hidden; }
       p.addEventListener("pointermove", move); p.addEventListener("pointerup", up); p.addEventListener("pointercancel", up);
     });
   }
-  // 놓은 자리 넉넉하게 판정: 가까운 점(반경 34px) → 그 카드의 사각형·점 줄 → 카드 어디든(빈 점에 연결)
+  // 놓은 자리 넉넉하게 판정: 가까운 점(반경 35.7px) → 그 카드의 사각형·점 줄 → 카드 어디든(빈 점에 연결)
   function dropTarget(x, y, fromCard) {
-    let best = null, bd = 34;
+    let best = null, bd = 35.7;
     document.querySelectorAll(".bcard .port").forEach(p => {
       if (p.dataset.card === fromCard) return;
       const r = p.getBoundingClientRect(), d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
@@ -3580,7 +3580,10 @@ body.noscroll { overflow: hidden; }
   }
   function makeLink(from, fp, to, tp, x, y) {
     const b = state.board; if (!b) return;
-    let l = b.links.find(k => k.from === from && k.to === to && portOf(k, "fp") === fp && portOf(k, "tp") === tp);
+    let l = b.links.find(k => k.from === from && k.to === to && portOf(k, "fp") === fp && portOf(k, "tp") === tp)
+      || b.links.find(k => k.from === to && k.to === from && portOf(k, "fp") === tp && portOf(k, "tp") === fp);
+    // 이미 이어진 두 점을 한 번 더 이으면 연결을 지웁니다
+    if (l) { b.links = b.links.filter(k => k !== l); state.pendingPort = null; renderBoard(); saveBoard(); toast("연결이 삭제되었습니다."); return; }
     if (!l && (portLinks(from, fp).length || portLinks(to, tp).length)) {
       state.pendingPort = null; renderBoard();
       toast("이미 연결된 점입니다. 빈 점을 쓰거나 [+]로 점을 늘리세요."); return;
