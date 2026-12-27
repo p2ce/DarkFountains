@@ -1814,7 +1814,10 @@ body.noscroll { overflow: hidden; }
   const btn = (cls, text, onclick, title) => { const b = el("button", cls, text); b.type = "button"; if (onclick) b.onclick = onclick; if (title) { b.title = title; b.setAttribute("aria-label", title); } return b; };
   const uid = () => Math.random().toString(36).slice(2, 10);
   // 올린 사진 주소인지: claude.ai에서는 /_blob/..., GitHub 사이트에서는 Supabase 사진 저장소 주소
-  const isAsset = (u) => typeof u === "string" && (u.startsWith("/_blob/") || !!(window.SUPA && u.startsWith(window.SUPA.storagePrefix)));
+  const isAsset = (u) => typeof u === "string" && (u.startsWith("/_blob/") || !!(window.SUPA && (u.startsWith(window.SUPA.storagePrefix) || /^ent-icons\/[a-z]+\.png$/.test(u))));
+  // 깃허브 사이트의 인물 기본 사진 (따로 지정한 사진이 없으면 이 그림을 씁니다)
+  const ENT_ICON_IDS = new Set("addison alphys alvin ambyu annoyingdog asgore asriel balthizard berdly bibliox bratty burgerpants caps carol catti catty chara clover dess flowey frisk gerson gersonboom grillby guei hammer hathy headhathy jackenstein jevil jockington king knight kris lancer maddummy madmewmew maus mauswheel mettaton mike missmizzle mizzle mk muffet napstablook noelle onionsan organikk papyrus pippins politicsbear ponman poppup qc queen rabbick ralsei ramb riverperson rounds rouxls rudinn rudinnranger rudy sans seam shadowguy shuttah snowy spamton spamtonneo starwalker susie swatch swatchling tasque tasqueman temmie tenna titan toriel undyne viro werewire wicabel winglade zapper".split(" "));
+  const withEntDefaults = (m) => { if (window.SUPA) ENT_ICON_IDS.forEach(id => { if (!m[id]) m[id] = "ent-icons/" + id + ".png"; }); return m; };
   const assetUrl = (r) => r.url || "/_blob/" + r.id;
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -1824,7 +1827,7 @@ body.noscroll { overflow: hidden; }
   const state = {
     db: null, user: null, assets: null, me: null, myId: null, isOwner: false, canWrite: null,
     theories: [], comments: [], votes: {}, photos: [], loaded: false,
-    cats: new Set(), formTags: [], catPick: { group: null, sub: null, route: [], routeOpen: false, ch: [1, 1] }, q: "", sort: store.get("dtl.sort", "new"), seenSet: new Set(), seenOpen: false, formRel: {}, formSpoil: [], entImgs: {}, relOpen: null, relQuery: "", creacts: {}, drafts: {}, about: null, aboutDraft: null, editCmt: null, replyTo: null, confirmCmt: null, histOpen: new Set(), cSort: store.get("dtl.csort", "agree"), cFilter: "all",
+    cats: new Set(), formTags: [], catPick: { group: null, sub: null, route: [], routeOpen: false, ch: [1, 1] }, q: "", sort: store.get("dtl.sort", "new"), seenSet: new Set(), seenOpen: false, formRel: {}, formSpoil: [], entImgs: withEntDefaults({}), relOpen: null, relQuery: "", creacts: {}, drafts: {}, about: null, aboutDraft: null, editCmt: null, replyTo: null, confirmCmt: null, histOpen: new Set(), cSort: store.get("dtl.csort", "agree"), cFilter: "all",
     open: null, revealed: new Set(), editing: null, confirmDel: null, profiles: {},
     // board
     boardId: null, board: null, boardUnsub: null, panel: null, folded: true, expandFeat: new Set(), cbEdit: false,
@@ -5577,7 +5580,7 @@ body.noscroll { overflow: hidden; }
       entimgs: (list) => {
         const m = {}, at = {};
         list.forEach(d => { if (isAsset(d.url) && !((at[d.id] || 0) > (d.at || 0))) { m[d.id] = d.url; at[d.id] = d.at || 0; } });
-        state.entImgs = m; render(true); if (!$("overlay").hidden) renderRelBox();
+        state.entImgs = withEntDefaults(m); render(true); if (!$("overlay").hidden) renderRelBox();
       },
       chat: (list) => { state.chat = list.filter(p => typeof p.title === "string"); if (usersReady) state.chatLoaded = true; renderComm(); resolveProfiles(); },
       chatcomments: (list) => { state.chatCmts = list; renderComm(); resolveProfiles(); },
