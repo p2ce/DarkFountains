@@ -4276,7 +4276,15 @@ body.noscroll { overflow: hidden; }
     EXAMPLES.forEach(ex => {
       const c = el("article", "work-card");
       c.append(el("h3", "work-label", ex.label), el("p", "work-title", ex.title));
-      const go = btn("work-go", "→", () => { if (ex.link) location.hash = "#" + ex.link; }, ex.link ? `${ex.label} 보기` : `${ex.label} · 작품 준비 중`);
+      const go = btn("work-go", "→", () => {
+        if (!ex.link) return;
+        const id = ex.link.slice(2);
+        // 예시는 스포일러 가림 없이 보여 줍니다
+        state.revealed.add(id);
+        // 이 저장소에 없는 글(아티팩트)이면 darkfountains.com에서 엽니다
+        if (!window.SUPA && state.loaded && !theory(id)) { window.open("https://darkfountains.com/#" + ex.link, "_blank", "noopener"); return; }
+        if (location.hash === "#" + ex.link) handleHash(); else location.hash = "#" + ex.link;
+      }, ex.link ? `${ex.label} 보기` : `${ex.label} · 작품 준비 중`);
       if (!ex.link) go.setAttribute("aria-disabled", "true");
       c.append(go); box.append(c);
     });
