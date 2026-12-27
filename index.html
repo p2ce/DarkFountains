@@ -289,6 +289,7 @@ textarea { resize: vertical; min-height: 70px; }
 .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .photo-grid button { aspect-ratio: 1; border: 2px solid var(--line); background: var(--bg) center/cover no-repeat; cursor: pointer; padding: 0; max-width: 100%; }
 .photo-grid button:hover { border-color: var(--gold); }
+.photo-h { margin: 12px 0 6px; font-size: 14px; font-weight: 700; }
 
 .canvas-wrap { overflow: auto; min-width: 0; min-height: 0; position: relative; background:
   radial-gradient(circle at 1px 1px, #ffffff14 1px, transparent 1.5px) 0 0/24px 24px, var(--cork); }
@@ -4152,12 +4153,15 @@ body.noscroll { overflow: hidden; }
 
   function photoPanel(pan, c, field) {
     pan.append(el("p", "hint", "사이트에 등록된 사진 중에서 선택하거나 새로 업로드하십시오."));
-    const grid = el("div", "photo-grid");
     const set = (url) => { c[field] = url; renderBoard(); saveBoard(); };
-    state.photos.slice().sort((a, b) => b.createdAt - a.createdAt).forEach(ph => {
-      const b = btn(null, null, () => set(ph.url), "이 사진 쓰기"); b.style.backgroundImage = `url("${ph.url.replace(/"/g, "")}")`; grid.append(b);
-    });
-    if (state.photos.length) pan.append(grid); else pan.append(el("p", "hint", "등록된 사진이 없습니다."));
+    const pic = (url, title) => { const b = btn(c[field] === url ? "on" : null, null, () => set(url), title); b.style.backgroundImage = `url("${url.replace(/"/g, "")}")`; return b; };
+    // 분류 1: 등장인물 사진, 분류 2: 업로드된 사진
+    const entPics = ENTS.filter(e => state.entImgs[e.id]).map(e => [state.entImgs[e.id], e.name]);
+    const entSet = new Set(entPics.map(([u]) => u));
+    const ups = state.photos.slice().sort((a, b) => b.createdAt - a.createdAt).filter(ph => !entSet.has(ph.url));
+    if (entPics.length) { const g = el("div", "photo-grid"); entPics.forEach(([u, n]) => g.append(pic(u, n))); pan.append(el("h4", "photo-h", "등장인물"), g); }
+    if (ups.length) { const g = el("div", "photo-grid"); ups.forEach(ph => g.append(pic(ph.url, "이 사진 쓰기"))); pan.append(el("h4", "photo-h", "업로드된 사진"), g); }
+    if (!entPics.length && !ups.length) pan.append(el("p", "hint", "등록된 사진이 없습니다."));
     if (state.assets) {
       const lab = el("label", "btn small ghost", "사진 업로드");
       const inp = el("input"); inp.type = "file"; inp.accept = "image/*"; inp.hidden = true; inp.id = "up-" + c.id;
