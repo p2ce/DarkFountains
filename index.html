@@ -1593,6 +1593,11 @@ body.noscroll { overflow: hidden; }
   <main class="list" id="list"></main>
 </div>
 
+<section class="wrap page" id="view-theory" hidden>
+  <div class="top-row"><button class="btn small ghost" type="button" id="thBack">← 뒤로</button></div>
+  <main class="list" id="theoryBox"></main>
+</section>
+
 <section class="wrap page privacy-page" id="view-privacy" hidden>
   <header class="top"><div class="eyebrow">안내</div><h2 class="page-h">개인정보처리방침</h2>
     <p class="lede">가설 연구소(이하 "사이트")는 이용자의 개인정보를 소중히 다루며, 개인정보 보호법에 따라 아래와 같이 처리합니다.</p></header>
@@ -2479,8 +2484,8 @@ body.noscroll { overflow: hidden; }
     renderAdv();
   };
 
-  // 공유하기 목록에는 예시 가설만 나옵니다. 그 밖의 가설은 주소나 만들기 탭에서 직접 연 동안에만 보입니다.
-  const isListed = (t) => t.kind === "bait" || t.id === state.open || EXAMPLES.some(ex => ex.link === "t-" + t.id);
+  // 공유하기 목록에는 예시 가설만 나옵니다. 그 밖의 가설은 주소나 만들기 탭에서 가설 페이지로 엽니다.
+  const isListed = (t) => t.kind === "bait" || EXAMPLES.some(ex => ex.link === "t-" + t.id);
   function visible() {
     let list = state.theories.filter(t => (t.kind === "bait") === (state.kind === "bait") && isListed(t));
     if (state.cats.size) list = list.filter(t => catsOf(t).some(c => state.cats.has(catGroup(c))));
@@ -2519,12 +2524,20 @@ body.noscroll { overflow: hidden; }
 
   // ---------- list render ----------
   function render(skipProfiles) {
-    const listEl = $("list"); const { list, counts } = visible();
+    const onPage = state.view === "theory";
+    const listEl = $(onPage ? "theoryBox" : "list"), { list, counts } = visible();
+    $(onPage ? "list" : "theoryBox").replaceChildren();
     const ae = document.activeElement, keep = ae && ae.id && listEl.contains(ae) ? { id: ae.id, s: ae.selectionStart, e: ae.selectionEnd } : null;
     listEl.replaceChildren();
     const bait = state.kind === "bait";
+    if (onPage) {
+      const t = theory(state.pageId);
+      if (t) listEl.append(card(t, commentsFor(t.id).filter(c => !c.deleted).length));
+      else listEl.append(el("div", "empty", state.loaded ? "삭제되었거나 존재하지 않는 가설입니다." : "가설을 불러오는 중…"));
+    }
     if (state.loaded) $("status").textContent = bait ? `떡밥 ${state.theories.filter(t => t.kind === "bait").length}개` : `가설 ${state.theories.filter(t => t.kind !== "bait" && isListed(t)).length}개`;
-    if (state.loaded && !state.theories.some(t => (t.kind === "bait") === bait && isListed(t))) {
+    if (onPage) { /* 가설 한 편만 보여 줍니다 */ }
+    else if (state.loaded && !state.theories.some(t => (t.kind === "bait") === bait && isListed(t))) {
       const e = el("div", "empty");
       e.append(el("strong", null, bait ? "등록된 떡밥이 없습니다" : "등록된 가설이 없습니다"));
       e.append(el("span", null, bait ? "게임에서 발견한 수상한 장면, 대사, 숨은 요소를 떡밥으로 등록해 주십시오." : "첫 번째 가설을 남겨 주십시오. 크리스와 플레이어의 관계, 갤럭시 나이트의 정체, 두 세계의 시간선 등 어떤 떡밥이든 환영합니다."));
@@ -2533,7 +2546,7 @@ body.noscroll { overflow: hidden; }
     } else if (state.loaded && list.length === 0) {
       listEl.append(el("div", "empty", bait ? "조건에 해당하는 떡밥이 없습니다. 검색어 또는 분류를 변경해 보십시오." : "조건에 해당하는 가설이 없습니다. 검색어 또는 분류를 변경해 보십시오."));
     }
-    list.forEach(t => listEl.append(card(t, counts[t.id] || 0)));
+    if (!onPage) list.forEach(t => listEl.append(card(t, counts[t.id] || 0)));
     if (keep) { const n = document.getElementById(keep.id); if (n) { n.focus({ preventScroll: true }); try { if (keep.s != null) n.setSelectionRange(keep.s, keep.e); } catch {} } }
     if (!skipProfiles) resolveProfiles();
     if (state.view && state.view !== "share") renderPages();
@@ -2542,7 +2555,7 @@ body.noscroll { overflow: hidden; }
   function card(t, nComments) {
 
     const spoilTxt = spoilText(t);
-    const isOpen = state.open === t.id;
+    const page = state.view === "theory", isOpen = page || (t.kind === "bait" && state.open === t.id);
     const hidden = isSpoiler(t) && !state.revealed.has(t.id);
     const c = el("article", "card" + (isOpen ? " open" : "")); c.id = "t-" + t.id;
     const meta = el("div", "meta");
@@ -2578,7 +2591,7 @@ body.noscroll { overflow: hidden; }
     const rt = t.rating || {};
     if (RATES.some(([k]) => rt[k] > 0)) { const rb = el("div", "rate-show"); RATES.forEach(([k, l]) => { if (!(rt[k] > 0)) return; const it = el("span", "rate-item"); it.append(el("span", "rate-lab", l), starRow(rt[k], null, l)); rb.append(it); }); veil.append(rb); }
     const rel = relList(t);
-    if (rel.length) { const rr = el("div", "rel-row"); rel.forEach(e => rr.append(entChip(e, null, () => { $("q").value = e.name; state.q = e.name.toLowerCase(); render(true); }))); veil.append(rr); }
+    if (rel.length) { const rr = el("div", "rel-row"); rel.forEach(e => rr.append(entChip(e, null, page ? null : () => { $("q").value = e.name; state.q = e.name.toLowerCase(); render(true); }))); veil.append(rr); }
     if (t.tags && t.tags.length) { const tg = el("div", "tags"); t.tags.forEach(x => tg.append(el("span", "tag", "#" + x))); veil.append(tg); }
     if (hidden) veil.append(btn("veil-btn", `${spoilTxt} 스포일러 · 눌러서 보기`, () => { state.revealed.add(t.id); render(true); }));
     c.append(veil);
@@ -2877,7 +2890,18 @@ body.noscroll { overflow: hidden; }
   function clearDraft(id) { delete state.drafts[id]; }
 
   function setHash(h) { try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch {} }
+  // 가설마다 자기 페이지(#t-…)가 있습니다
+  function openTheory(id) {
+    if (!$("boardView").hidden) closeBoard();
+    if (location.hash === "#t-" + id) handleHash(); else location.hash = "#t-" + id;
+  }
   function toggleOpen(id) {
+    const t = theory(id);
+    if (t && t.kind !== "bait") {
+      if (state.view === "theory") document.querySelector("#theoryBox .disc-head")?.scrollIntoView({ block: "start", behavior: "smooth" });
+      else openTheory(id);
+      return;
+    }
     state.open = state.open === id ? null : id; state.confirmDel = null;
     setHash(state.open ? "t-" + state.open : "share"); render(true);
   }
@@ -2957,7 +2981,7 @@ body.noscroll { overflow: hidden; }
       const isBait = state.editKind === "bait";
       if (state.editing) { await docOf("theories", theory(state.editing)).update(Object.assign(data, { editedAt: Date.now() })); toast(isBait ? "떡밥이 수정되었습니다" : "가설이 수정되었습니다"); }
       else if (isBait) { const ref = await myCol("theories").add(Object.assign(data, { kind: "bait", authorId: state.myId, createdAt: Date.now() })); state.open = ref.id; toast("떡밥이 등록되었습니다"); }
-      else { const ref = await myCol("theories").add(Object.assign(data, { authorId: state.myId, createdAt: Date.now() })); state.open = ref.id; toast("가설이 등록되었습니다. 수사 보드도 작성해 보십시오."); if (state.toMakeSpace) { state.toMakeSpace = false; closeForm(); setTimeout(() => openBoard(ref.id), 300); } }
+      else { const ref = await myCol("theories").add(Object.assign(data, { authorId: state.myId, createdAt: Date.now() })); toast("가설이 등록되었습니다. 수사 보드도 작성해 보십시오."); if (!state.toMakeSpace) openTheory(ref.id); if (state.toMakeSpace) { state.toMakeSpace = false; closeForm(); setTimeout(() => openBoard(ref.id), 300); } }
       closeForm();
     } catch (err) { $("fErr").textContent = writeErr(err); $("fErr").hidden = false; }
     $("saveBtn").disabled = false;
@@ -2967,7 +2991,7 @@ body.noscroll { overflow: hidden; }
       for (const cm of commentsFor(t.id)) { try { await docOf("comments", cm).delete(); } catch {} }
       try { await boardDoc(t.id).delete(); } catch {}
       await docOf("theories", t).delete();
-      state.open = null; state.confirmDel = null; toast("가설이 삭제되었습니다");
+      state.open = null; state.confirmDel = null; if (state.view === "theory" && state.pageId === t.id) go(state.pageFrom || "make"); toast("가설이 삭제되었습니다");
     } catch (e) { toast(writeErr(e)); }
   }
   function updateWho() {
@@ -3143,7 +3167,7 @@ body.noscroll { overflow: hidden; }
     if (state.tutorial) endTutorial(true);
     if (dirty) flushBoard();
     $("boardView").hidden = true; document.body.classList.remove("board-open"); closePopover();
-    setHash(state.view === "share" ? (state.open ? "t-" + state.open : "share") : state.view);
+    setHash(state.view === "theory" ? "t-" + state.pageId : state.view);
   }
   $("bvClose").onclick = closeBoard;
   function setWsTab(t) {
@@ -4206,14 +4230,14 @@ body.noscroll { overflow: hidden; }
   });
   function currentLocation() {
     if (!$("boardView").hidden && state.boardId) return { view: "board", theoryId: state.boardId, v: 2, sx: Math.round($("cwrap").scrollLeft), sy: Math.round($("cwrap").scrollTop) };
-    return { view: "list", theoryId: state.open || null, py: Math.round(window.scrollY) };
+    return { view: "list", theoryId: (state.view === "theory" ? state.pageId : state.open) || null, py: Math.round(window.scrollY) };
   }
   function goTo(loc) {
     if (!loc) return;
     if (loc.view === "board" && theory(loc.theoryId)) openBoard(loc.theoryId, loc);
     else {
       if (!$("boardView").hidden) closeBoard();
-      if (loc.theoryId && theory(loc.theoryId)) { state.open = loc.theoryId; setHash("t-" + loc.theoryId); render(true); }
+      if (loc.theoryId && theory(loc.theoryId)) { state.open = loc.theoryId; openTheory(loc.theoryId); }
       requestAnimationFrame(() => window.scrollTo(0, loc.py || 0));
     }
   }
@@ -4264,7 +4288,7 @@ body.noscroll { overflow: hidden; }
   function routeFromHash() {
     const h = location.hash;
     if (h.startsWith("#b-")) { const id = h.slice(3); if (theory(id)) { openBoard(id); return true; } }
-    if (h.startsWith("#t-")) { const id = h.slice(3); const t = theory(id); if (t) { state.open = id; if (t.kind === "bait" && state.view !== "community") { state.commTab = "bait"; showView("community"); } return true; } }
+    if (h.startsWith("#t-")) { const id = h.slice(3); const t = theory(id); if (t) { state.open = id; if (t.kind !== "bait") { state.pageId = id; if (state.view !== "theory") showView("theory"); } else if (state.view !== "community") { state.commTab = "bait"; showView("community"); state.open = id; } return true; } }
     return false;
   }
 
@@ -4365,18 +4389,21 @@ body.noscroll { overflow: hidden; }
   }
 
   // ---------- site pages, header, modals ----------
-  const VIEWS = { account: "view-account", about: "view-about", make: "view-make", share: "listView", youtube: "view-youtube", community: "view-community", music: "view-music", minigame: "view-minigame", privacy: "view-privacy" };
+  const VIEWS = { account: "view-account", about: "view-about", make: "view-make", share: "listView", theory: "view-theory", youtube: "view-youtube", community: "view-community", music: "view-music", minigame: "view-minigame", privacy: "view-privacy" };
   // 미니게임은 잠시 닫아 두었습니다: 주소로 들어와도 사이트 소개로 갑니다
   // 아직 열지 않은 화면: 눌러도 화면 위에 검은 반투명 막과 출시 예정 안내를 씌웁니다 (열려면 여기서 뺍니다)
   const SOON_VIEWS = new Set(["share", "community"]);
   function showView(v) {
     if (!VIEWS[v] || v === "minigame") v = "about";
+    if (v === "theory" && state.view !== "theory") state.pageFrom = state.view || "about";
     state.view = v; document.body.dataset.view = v; $("soonVeil").hidden = !SOON_VIEWS.has(v);
     Object.entries(VIEWS).forEach(([k, id]) => { $(id).hidden = k !== v; });
     document.querySelectorAll(".site-nav a, .logo").forEach(a => { if (a.dataset.nav === v && a.closest(".site-nav")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     placeList();
+    if (v === "theory" || v === "share") render(true);
     renderPages();
   }
+  $("thBack").onclick = () => go(state.pageFrom || "about");
   function go(v, keepScroll) {
     if ($("bigMenu").classList.contains("open")) closeBigMenu();
     if (!$("boardView").hidden) closeBoard();
@@ -4386,9 +4413,9 @@ body.noscroll { overflow: hidden; }
   function handleHash() {
     const h = location.hash.slice(1);
     if (h.startsWith("p-")) { state.commTab = "chat"; state.chatOpen = h.slice(2); state.chatWrite = null; showView("community"); markView(state.chatOpen); return; }
-    if (h.startsWith("t-") || h.startsWith("b-")) { const t = theory(h.slice(2)); if (t && t.kind === "bait") { state.commTab = "bait"; showView("community"); } else showView("share"); if (state.theories.length) routeFromHash(); render(true); return; }
+    if (h.startsWith("t-") || h.startsWith("b-")) { const t = theory(h.slice(2)); if (t && t.kind === "bait") { state.commTab = "bait"; showView("community"); } else if (h.startsWith("t-")) { state.pageId = h.slice(2); showView("theory"); window.scrollTo(0, 0); } else showView("make"); if (state.theories.length) routeFromHash(); render(true); return; }
     if (h === "community" && state.chatOpen) { state.chatOpen = null; state.chatWrite = null; }
-    showView(VIEWS[h] ? h : "about");
+    showView(VIEWS[h] && h !== "theory" ? h : "about");
   }
   document.querySelectorAll("[data-nav]").forEach(a => a.addEventListener("click", (e) => { e.preventDefault(); go(a.dataset.nav); }));
   document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
@@ -4734,7 +4761,7 @@ body.noscroll { overflow: hidden; }
       mine.forEach(t => {
         const r = el("div", "mine"); r.append(el("span", "mine-t", t.title));
         const a = el("div", "mine-a");
-        a.append(btn("btn small ghost", "글 보기", () => { state.open = t.id; go("share"); setHash("t-" + t.id); render(true); setTimeout(() => $("t-" + t.id)?.scrollIntoView({ block: "start" }), 0); }),
+        a.append(btn("btn small ghost", "글 보기", () => openTheory(t.id)),
                  btn("btn small primary", "🔍 수사 보드", () => openBoard(t.id)),
                  btn("btn small ghost", "수정", () => openEdit(t)));
         const code = "#t-" + t.id, c = el("span", "code", code);
@@ -4761,7 +4788,7 @@ body.noscroll { overflow: hidden; }
       if (t) { const src = el("span", "imp-src", "출처: "); src.append(authorEl(t.authorId)); head.append(src); }
       r.append(head);
       const a = el("div", "mine-a");
-      if (t) a.append(btn("btn small ghost", "글 보기", () => { state.open = t.id; go("share"); setHash("t-" + t.id); render(true); setTimeout(() => $("t-" + t.id)?.scrollIntoView({ block: "start" }), 0); }),
+      if (t) a.append(btn("btn small ghost", "글 보기", () => openTheory(t.id)),
                       btn("btn small primary", "🔍 수사 보드", () => openBoard(t.id)));
       a.append(el("span", "code", "#t-" + id), btn("btn small ghost", "목록에서 제외", () => { setPref({ imported: ids.filter(x => x !== id) }); renderImported(); }, "가져온 가설 샘에서 빼기"));
       r.append(a); box.append(r);
