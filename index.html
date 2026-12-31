@@ -2479,8 +2479,10 @@ body.noscroll { overflow: hidden; }
     renderAdv();
   };
 
+  // 공유하기 목록에는 예시 가설만 나옵니다. 그 밖의 가설은 주소나 만들기 탭에서 직접 연 동안에만 보입니다.
+  const isListed = (t) => t.kind === "bait" || t.id === state.open || EXAMPLES.some(ex => ex.link === "t-" + t.id);
   function visible() {
-    let list = state.theories.filter(t => (t.kind === "bait") === (state.kind === "bait"));
+    let list = state.theories.filter(t => (t.kind === "bait") === (state.kind === "bait") && isListed(t));
     if (state.cats.size) list = list.filter(t => catsOf(t).some(c => state.cats.has(catGroup(c))));
     for (const f of state.adv) {
       if (f.min !== "") list = list.filter(t => rateOf(t, f.k) >= +f.min);
@@ -2521,8 +2523,8 @@ body.noscroll { overflow: hidden; }
     const ae = document.activeElement, keep = ae && ae.id && listEl.contains(ae) ? { id: ae.id, s: ae.selectionStart, e: ae.selectionEnd } : null;
     listEl.replaceChildren();
     const bait = state.kind === "bait";
-    if (state.loaded) $("status").textContent = bait ? `떡밥 ${state.theories.filter(t => t.kind === "bait").length}개` : `가설 ${state.theories.filter(t => t.kind !== "bait").length}개`;
-    if (state.loaded && !state.theories.some(t => (t.kind === "bait") === bait)) {
+    if (state.loaded) $("status").textContent = bait ? `떡밥 ${state.theories.filter(t => t.kind === "bait").length}개` : `가설 ${state.theories.filter(t => t.kind !== "bait" && isListed(t)).length}개`;
+    if (state.loaded && !state.theories.some(t => (t.kind === "bait") === bait && isListed(t))) {
       const e = el("div", "empty");
       e.append(el("strong", null, bait ? "등록된 떡밥이 없습니다" : "등록된 가설이 없습니다"));
       e.append(el("span", null, bait ? "게임에서 발견한 수상한 장면, 대사, 숨은 요소를 떡밥으로 등록해 주십시오." : "첫 번째 가설을 남겨 주십시오. 크리스와 플레이어의 관계, 갤럭시 나이트의 정체, 두 세계의 시간선 등 어떤 떡밥이든 환영합니다."));
