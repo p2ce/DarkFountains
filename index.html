@@ -153,6 +153,19 @@ button.ent-chip:hover { border-color: var(--gold); }
 .list { display: grid; gap: 16px; margin-top: 16px; }
 .card { background: var(--surface); border: 2px solid var(--line); padding: 18px 20px; display: grid; gap: 10px; min-width: 0; }
 .card.open { border-color: var(--fg); }
+/* 가설 페이지의 ¤: 공간이 휘며 원이 열립니다 */
+.rift-btn { width: 44px; height: 44px; padding: 5px; background: none; border: 0; color: var(--fg); cursor: pointer; line-height: 0; transition: transform .35s, color .2s; }
+.rift-btn svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3; }
+.rift-btn:hover, .rift-btn:focus-visible { color: var(--gold); transform: rotate(45deg); }
+:root.rifting .main-bg::before, :root.rifting .bg-cv { animation-play-state: paused; }
+.rift { position: absolute; z-index: 9; width: 0; height: 0; }
+.rift-disc { position: absolute; left: 0; top: 0; width: 236px; height: 236px; margin: -118px 0 0 -118px; border-radius: 50%; overflow: hidden; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; color: #fff;
+  background: radial-gradient(circle, #05030f 0 52%, #150b3a 74%, #4a2f9e 90%, #cfe6ff 98%, #fff 100%); box-shadow: 0 0 14px 2px #cfe6ffcc, 0 0 60px 14px #6b4fd888; transform: scale(0); }
+.rift-disc canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rift-disc > :not(canvas) { position: relative; }
+.rift-disc p { margin: 0; max-width: 150px; font-size: 14px; line-height: 1.6; color: #fff; }
+.admin-edit { color: var(--gold); }
+.edit-why { flex-basis: 100%; margin: 0; padding: 8px 12px; border-left: 3px solid var(--gold); color: var(--fg); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
 .pill { font-family: var(--font-body); font-size: 12px; padding: 1px 8px; border: 1px solid currentColor; }
 .cat-ut { color: var(--rose); } .cat-dr { color: var(--violet); } .cat-link { color: var(--gold); } .cat-char { color: var(--teal); } .cat-music { color: #ff9f5a; } .cat-hidden { color: var(--muted); }
@@ -1594,7 +1607,8 @@ body.noscroll { overflow: hidden; }
 </div>
 
 <section class="wrap page" id="view-theory" hidden>
-  <div class="top-row"><button class="btn small ghost" type="button" id="thBack">← 뒤로</button></div>
+  <div class="top-row"><button class="btn small ghost" type="button" id="thBack">← 뒤로</button>
+    <button class="rift-btn" type="button" id="riftBtn" aria-label="가설 수정 공간 열기" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8.5"/><path d="M18 18 3 3M30 18 45 3M18 30 3 45M30 30 45 45"/></svg></button></div>
   <main class="list" id="theoryBox"></main>
 </section>
 
@@ -1740,6 +1754,7 @@ body.noscroll { overflow: hidden; }
     <div class="field"><span>참조</span><div id="fRefBox" class="ref-box"></div></div>
     <div class="field"><span>관련 인물 · 아이템 · 장소</span><div id="fRelBox" class="rel-grid"></div></div>
     <div class="field"><span>스포일러 범위</span><div id="fSpoilBox" class="spoil-box"></div></div>
+    <div class="field" id="fWhyBox" hidden><label for="fWhy">관리자 수정 이유</label><textarea id="fWhy" rows="3" maxlength="500"></textarea></div>
     <p class="err" id="fErr" hidden></p>
     <div class="box-actions">
       <button class="btn ghost" type="button" id="cancelBtn">취소</button>
@@ -2532,6 +2547,7 @@ body.noscroll { overflow: hidden; }
     const bait = state.kind === "bait";
     if (onPage) {
       const t = theory(state.pageId);
+      $("riftBtn").hidden = !t;
       if (t) listEl.append(card(t, commentsFor(t.id).filter(c => !c.deleted).length));
       else listEl.append(el("div", "empty", state.loaded ? "삭제되었거나 존재하지 않는 가설입니다." : "가설을 불러오는 중…"));
     }
@@ -2566,7 +2582,14 @@ body.noscroll { overflow: hidden; }
     });
     if (spoilTxt) meta.append(el("span", "pill spoil", "스포일러: " + spoilTxt));
     meta.append(el("span", null, fmtDate(t.createdAt)));
-    if (t.editedAt) meta.append(el("span", null, "· 수정됨"));
+    const ae = t.adminEdit && typeof t.adminEdit.reason === "string" ? t.adminEdit : null;
+    if (t.editedAt && !(ae && ae.at === t.editedAt)) meta.append(el("span", null, "· 수정됨"));
+    if (ae) {
+      const on = state.whyOpen === t.id;
+      const wb = btn("ref-btn", "이유", () => { state.whyOpen = on ? null : t.id; render(true); }, "관리자가 수정한 이유 보기"); wb.id = "why-" + t.id; wb.setAttribute("aria-expanded", String(on));
+      meta.append(el("span", "pill admin-edit", "관리자가 수정함"), wb);
+      if (on) meta.append(el("p", "edit-why", ae.reason));
+    }
     const refs = Array.isArray(t.refs) ? t.refs : [];
     if (refs.length) {
       const rw = el("div", "ref-wrap"); const rb = btn("ref-btn", `참조 ${refs.length}`, () => { state.refOpen = state.refOpen === t.id ? null : t.id; render(true); });
@@ -2619,7 +2642,7 @@ body.noscroll { overflow: hidden; }
         const cf = el("div", "confirm", t.kind === "bait" ? "해당 떡밥과 토론을 모두 삭제하시겠습니까?" : "해당 가설과 보드, 토론을 모두 삭제하시겠습니까?");
         cf.append(btn("btn small danger", "삭제", () => deleteTheory(t)), btn("btn small ghost", "취소", () => { state.confirmDel = null; render(true); }));
         row.append(cf);
-      } else row.append(btn("btn small ghost", "수정", () => openEdit(t)), btn("btn small ghost", "삭제", () => { state.confirmDel = t.id; render(true); }));
+      } else row.append(...(t.kind === "bait" ? [btn("btn small ghost", "수정", () => openEdit(t))] : []), btn("btn small ghost", "삭제", () => { state.confirmDel = t.id; render(true); }));
       d.append(row);
     }
     const all = commentsFor(t.id);
@@ -2937,20 +2960,106 @@ body.noscroll { overflow: hidden; }
     voting = false;
   }
 
+  // ---------- 가설 페이지의 ¤: 주변 공간을 휘게 하며 원이 열립니다 ----------
+  const RIFT_R = 118, RIFT_FIELD = 2.6;   // 원의 반지름, 휘는 범위(원의 몇 배까지)
+  let rift = null, riftMap = null;
+  // 중력 렌즈 지도: 빨강은 가로, 초록은 세로로 얼마나 끌려오는지 (128이면 그대로)
+  function riftLens() {
+    if (riftMap) return riftMap;
+    const N = 256, c = document.createElement("canvas"); c.width = c.height = N;
+    const x = c.getContext("2d"), im = x.createImageData(N, N), k = 1 / RIFT_FIELD;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const dx = (i + .5) / N * 2 - 1, dy = (j + .5) / N * 2 - 1, r = Math.hypot(dx, dy) || 1e-6, o = (j * N + i) * 4;
+      const fade = Math.max(0, 1 - r), f = r < k ? 1 : (k / r) * Math.min(1, fade * fade * (3 - 2 * fade) / .68);
+      const ux = -dx / r, uy = -dy / r, sw = .45 * f;   // 안쪽으로 끌리면서 살짝 감깁니다
+      im.data[o] = 128 + 116 * f * (ux - uy * sw) / 1.1; im.data[o + 1] = 128 + 116 * f * (uy + ux * sw) / 1.1; im.data[o + 2] = 128; im.data[o + 3] = 255;
+    }
+    x.putImageData(im, 0, 0); return riftMap = c.toDataURL();
+  }
+  function riftStars(cv) {
+    cv.width = cv.height = RIFT_R * 4; const x = cv.getContext("2d");
+    for (let i = 0; i < 90; i++) { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * RIFT_R * 1.7; x.globalAlpha = .25 + Math.random() * .7; x.fillStyle = i % 5 ? "#fff" : "#a9c8ff"; const z = Math.random() < .15 ? 4 : 2; x.fillRect(Math.round(RIFT_R * 2 + Math.cos(a) * r), Math.round(RIFT_R * 2 + Math.sin(a) * r), z, z); }
+  }
+  function riftDraw(k, pull) {
+    const { x0, y0, x1, y1 } = rift, m = Math.max(0, Math.min(1, k)), x = x0 + (x1 - x0) * m, y = y0 + (y1 - y0) * m;
+    rift.k = k; rift.pull = pull;
+    rift.box.style.left = x + "px"; rift.box.style.top = y + "px"; rift.disc.style.transform = `scale(${Math.max(0, k)})`;
+    const R = Math.max(1, RIFT_R * RIFT_FIELD * Math.max(k, .5 * pull));
+    rift.lens.forEach(({ node, img, disp }) => {
+      const b = node.getBoundingClientRect(), cx = x - scrollX - b.left, cy = y - scrollY - b.top;
+      img.setAttribute("x", cx - R); img.setAttribute("y", cy - R); img.setAttribute("width", R * 2); img.setAttribute("height", R * 2);
+      disp.setAttribute("scale", 190 * pull);
+    });
+  }
+  function riftRun(ms, step, done) {
+    const me = rift, t0 = performance.now(); cancelAnimationFrame(me.raf);
+    const tick = (now) => { if (rift !== me) return; const p = Math.min(1, Math.max(0, (now - t0) / ms)); step(p); if (p < 1) me.raf = requestAnimationFrame(tick); else if (done) done(); };
+    me.raf = requestAnimationFrame(tick);
+  }
+  function openRift() {
+    const t = theory(state.pageId); if (!t || rift) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const b = $("riftBtn").getBoundingClientRect(), x0 = b.left + b.width / 2 + scrollX, y0 = b.top + b.height / 2 + scrollY, pad = RIFT_R + 10;
+    const box = el("div", "rift"), disc = el("div", "rift-disc"), cv = el("canvas"); riftStars(cv);
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "가설 수정 공간");
+    disc.append(cv);
+    if (canManage(t)) disc.append(btn("btn small primary", "수정하기", () => { closeRift(true); openEdit(t); }));
+    else disc.append(el("p", null, "작성자와 관리자만 수정할 수 있습니다."));
+    disc.append(btn("btn small ghost", "닫기", () => { closeRift(); $("riftBtn").focus(); }));
+    box.append(disc); document.body.append(box);
+    rift = { box, disc, raf: 0, still, lens: [], x0, y0, x1: Math.min(Math.max(x0, pad), document.documentElement.clientWidth - pad), y1: Math.max(y0, $("siteHdr").getBoundingClientRect().bottom + scrollY + pad) };
+    $("riftBtn").setAttribute("aria-expanded", "true");
+    if (!still) {
+      const NS = "http://www.w3.org/2000/svg", mk = (n, a, up) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); up.append(e); return e; };
+      const svg = mk("svg", { width: 0, height: 0, "aria-hidden": "true", style: "position:absolute" }, box);
+      [$("view-theory"), $("siteHdr"), $("mainBg")].forEach((node, i) => {
+        const f = mk("filter", { id: "riftF" + i, x: 0, y: 0, width: 1, height: 1, primitiveUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" }, svg);
+        mk("feFlood", { "flood-color": "rgb(128,128,128)", result: "flat" }, f);
+        const img = mk("feImage", { href: riftLens(), preserveAspectRatio: "none", result: "lens" }, f);
+        mk("feComposite", { in: "lens", in2: "flat", operator: "over", result: "map" }, f);
+        const disp = mk("feDisplacementMap", { in: "SourceGraphic", in2: "map", scale: 0, xChannelSelector: "R", yChannelSelector: "G" }, f);
+        rift.lens.push({ node, img, disp });
+      });
+      document.documentElement.classList.add("rifting");
+      riftDraw(0, 0);
+      rift.lens.forEach((l, i) => { l.node.style.filter = `url(#riftF${i})`; });
+      // 먼저 공간이 빨려 들고, 이어서 원이 커지며 살짝 넘쳤다가 자리를 잡습니다
+      riftRun(1500, (p) => {
+        const q = Math.max(0, (p - .22) / .78), u = q - 1, k = q ? 1 + 2.1 * u * u * u + 1.1 * u * u : 0;
+        const pull = p < .3 ? Math.sin(p / .3 * Math.PI / 2) : 1 - .5 * Math.pow((p - .3) / .7, 1.5);
+        riftDraw(k, pull);
+      }, () => disc.querySelector("button")?.focus({ preventScroll: true }));
+    } else { riftDraw(1, 0); disc.querySelector("button")?.focus({ preventScroll: true }); }
+  }
+  function closeRift(now) {
+    if (!rift) return;
+    const end = () => { if (!rift) return; cancelAnimationFrame(rift.raf); rift.lens.forEach(l => { l.node.style.filter = ""; }); rift.box.remove(); rift = null; document.documentElement.classList.remove("rifting"); $("riftBtn").setAttribute("aria-expanded", "false"); };
+    if (now || rift.still) { end(); return; }
+    if (rift.closing) return; rift.closing = true;
+    const k0 = rift.k, p0 = rift.pull;
+    riftRun(520, (p) => riftDraw(k0 * (1 - p * p), p < .5 ? p0 + (1 - p0) * p : (p0 + (1 - p0) * .5) * (1 - p) * 2), end);
+  }
+  $("riftBtn").onclick = () => rift ? closeRift() : openRift();
+  addEventListener("scroll", () => { if (rift && !rift.still) riftDraw(rift.k, rift.pull); }, { passive: true });
+  addEventListener("resize", () => closeRift(true));
+
   // ---------- theory composer ----------
   function openNew() {
     if (!state.db || !state.myId) { toast(state.kind === "bait" ? "떡밥 등록은 로그인한 이용자만 가능합니다." : "가설 등록은 로그인한 이용자만 가능합니다."); return; }
     if (state.kind === "bait") { state.baitWrite = "new"; renderBaitWrite(); return; }
-    state.editing = null; state.editKind = state.kind; $("formTitle").textContent = state.kind === "bait" ? "새 떡밥" : "어둠의 샘 창조"; $("saveBtn").textContent = "등록";
+    state.editing = null; state.editKind = state.kind; $("fWhyBox").hidden = true; $("formTitle").textContent = state.kind === "bait" ? "새 떡밥" : "어둠의 샘 창조"; $("saveBtn").textContent = "등록";
     ["fTitle", "fSummary", "fBody"].forEach(id => $(id).value = "");
     state.formTags = [...state.cats].filter(g => !(CATS.find(c => c.id === g) || {}).subs).map(id => ({ id })); state.catPick = newPick(); renderCatBox();
     state.formRel = {}; state.formSpoil = []; state.relOpen = null; renderRelBox(); renderSpoilBox();
     state.formRate = {}; state.formRefs = []; renderRateBox(); renderRefBox();
     $("fErr").hidden = true; $("overlay").hidden = false; $("fTitle").focus();
   }
+  // 관리자가 남의 가설을 고치는 경우
+  const byAdmin = (t) => !!t && t.kind !== "bait" && !!state.isOwner && t.authorId !== state.myId;
   function openEdit(t) {
     if (t.kind === "bait") { state.baitWrite = t.id; renderBaitWrite(); return; }
     state.editing = t.id; state.editKind = t.kind === "bait" ? "bait" : "theory"; $("formTitle").textContent = t.kind === "bait" ? "떡밥 수정" : "가설 수정"; $("saveBtn").textContent = "저장";
+    $("fWhyBox").hidden = !byAdmin(t); $("fWhy").value = "";
     $("fTitle").value = t.title; $("fSummary").value = t.summary; $("fBody").value = t.body || "";
     state.formTags = tagsOf(t); state.catPick = newPick(); renderCatBox();
     state.formRel = {};
@@ -2967,6 +3076,8 @@ body.noscroll { overflow: hidden; }
     e.preventDefault();
     const title = $("fTitle").value.trim(), summary = $("fSummary").value.trim();
     if (!title || !summary) { $("fErr").textContent = "제목과 한 줄 요약을 입력해 주십시오."; $("fErr").hidden = false; return; }
+    const why = state.editing && byAdmin(theory(state.editing)) ? $("fWhy").value.trim() : null;
+    if (why === "") { $("fErr").textContent = "수정 이유를 입력해 주십시오."; $("fErr").hidden = false; $("fWhy").focus(); return; }
     addPicked();
     if (!state.formTags.length) { $("fErr").textContent = state.catPick.group ? "세부 분류를 선택한 뒤 추가를 눌러 주십시오." : "분류를 하나 이상 선택해 주십시오."; $("fErr").hidden = false; renderCatBox(); return; }
     const formCats = [...new Set(state.formTags.map(t => t.id))], utTags = state.formTags.filter(t => catGroup(t.id) === "ut"), drTags = state.formTags.filter(t => t.ch);
@@ -2979,7 +3090,7 @@ body.noscroll { overflow: hidden; }
     $("saveBtn").disabled = true;
     try {
       const isBait = state.editKind === "bait";
-      if (state.editing) { await docOf("theories", theory(state.editing)).update(Object.assign(data, { editedAt: Date.now() })); toast(isBait ? "떡밥이 수정되었습니다" : "가설이 수정되었습니다"); }
+      if (state.editing) { const at = Date.now(); await docOf("theories", theory(state.editing)).update(Object.assign(data, { editedAt: at }, why ? { adminEdit: { at, reason: why } } : {})); toast(isBait ? "떡밥이 수정되었습니다" : "가설이 수정되었습니다"); }
       else if (isBait) { const ref = await myCol("theories").add(Object.assign(data, { kind: "bait", authorId: state.myId, createdAt: Date.now() })); state.open = ref.id; toast("떡밥이 등록되었습니다"); }
       else { const ref = await myCol("theories").add(Object.assign(data, { authorId: state.myId, createdAt: Date.now() })); toast("가설이 등록되었습니다. 수사 보드도 작성해 보십시오."); if (!state.toMakeSpace) openTheory(ref.id); if (state.toMakeSpace) { state.toMakeSpace = false; closeForm(); setTimeout(() => openBoard(ref.id), 300); } }
       closeForm();
@@ -3070,6 +3181,7 @@ body.noscroll { overflow: hidden; }
 
   function openBoard(tid, scroll) {
     const t = theory(tid); if (!t) return;
+    closeRift(true);
     if (state.boardId !== tid) {
       if (state.boardUnsub) state.boardUnsub();
       if (dirty) flushBoard();
@@ -4276,6 +4388,7 @@ body.noscroll { overflow: hidden; }
       if (state.pick) { const o = state.pick.origin; endPick(); goTo(o); return; }
       if (!$("popover").hidden) { closePopover(); return; }
       if (!$("overlay").hidden) { closeForm(); return; }
+      if (rift) { closeRift(); $("riftBtn").focus(); return; }
       return;
     }
     if (!state.pick) return;
@@ -4396,6 +4509,7 @@ body.noscroll { overflow: hidden; }
   function showView(v) {
     if (!VIEWS[v] || v === "minigame") v = "about";
     if (v === "theory" && state.view !== "theory") state.pageFrom = state.view || "about";
+    closeRift(true);
     state.view = v; document.body.dataset.view = v; $("soonVeil").hidden = !SOON_VIEWS.has(v);
     Object.entries(VIEWS).forEach(([k, id]) => { $(id).hidden = k !== v; });
     document.querySelectorAll(".site-nav a, .logo").forEach(a => { if (a.dataset.nav === v && a.closest(".site-nav")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
