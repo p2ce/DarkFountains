@@ -154,16 +154,21 @@ button.ent-chip:hover { border-color: var(--gold); }
 .card { background: var(--surface); border: 2px solid var(--line); padding: 18px 20px; display: grid; gap: 10px; min-width: 0; }
 .card.open { border-color: var(--fg); }
 /* 가설 페이지의 ¤: 공간이 휘며 원이 열립니다 */
-.rift-btn { width: 44px; height: 44px; padding: 5px; background: none; border: 0; color: var(--fg); cursor: pointer; line-height: 0; transition: transform .35s, color .2s; }
-.rift-btn svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3; }
+:root { --rift-r: 88px; }
+/* 원이 상단 메뉴를 덮지 않도록 ¤ 위를 비웁니다 */
+#view-theory .top-row { margin-top: calc(var(--rift-r) - 14px); }
+/* 원이 ¤ 자리에서 열려도 화면 밖으로 잘리지 않게 오른쪽을 비웁니다 */
+.rift-btn { margin-right: max(0px, calc(var(--rift-r) - 12px - max(16px, (100vw - 860px) / 2))); width: 44px; height: 44px; padding: 5px; background: none; border: 0; color: var(--fg); cursor: pointer; line-height: 0; transition: transform .35s, color .2s; }
+.rift-btn svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.6; }
 .rift-btn:hover, .rift-btn:focus-visible { color: var(--gold); transform: rotate(45deg); }
 :root.rifting .main-bg::before, :root.rifting .bg-cv { animation-play-state: paused; }
-.rift { position: absolute; z-index: 9; width: 0; height: 0; }
-.rift-disc { position: absolute; left: 0; top: 0; width: 236px; height: 236px; margin: -118px 0 0 -118px; border-radius: 50%; overflow: hidden; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; color: #fff;
+.rift-btn.gone { opacity: 0; transform: scale(0) rotate(200deg); pointer-events: none; transition: transform .45s ease-in, opacity .45s ease-in; }
+.rift { position: absolute; z-index: 6; width: 0; height: 0; }
+.rift-disc { position: absolute; left: 0; top: 0; width: calc(var(--rift-r) * 2); height: calc(var(--rift-r) * 2); margin: calc(var(--rift-r) * -1) 0 0 calc(var(--rift-r) * -1); border-radius: 50%; overflow: hidden; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; color: #fff;
   background: radial-gradient(circle, #05030f 0 52%, #150b3a 74%, #4a2f9e 90%, #cfe6ff 98%, #fff 100%); box-shadow: 0 0 14px 2px #cfe6ffcc, 0 0 60px 14px #6b4fd888; transform: scale(0); }
 .rift-disc canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .rift-disc > :not(canvas) { position: relative; }
-.rift-disc p { margin: 0; max-width: 150px; font-size: 14px; line-height: 1.6; color: #fff; }
+.rift-disc p { margin: 0; max-width: 128px; font-size: 13px; line-height: 1.5; word-break: keep-all; color: #fff; }
 .admin-edit { color: var(--gold); }
 .edit-why { flex-basis: 100%; margin: 0; padding: 8px 12px; border-left: 3px solid var(--gold); color: var(--fg); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
@@ -1608,7 +1613,7 @@ body.noscroll { overflow: hidden; }
 
 <section class="wrap page" id="view-theory" hidden>
   <div class="top-row"><button class="btn small ghost" type="button" id="thBack">← 뒤로</button>
-    <button class="rift-btn" type="button" id="riftBtn" aria-label="가설 수정 공간 열기" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="8.5"/><path d="M18 18 3 3M30 18 45 3M18 30 3 45M30 30 45 45"/></svg></button></div>
+    <button class="rift-btn" type="button" id="riftBtn" aria-label="가설 수정 공간 열기" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9.5"/><circle cx="24" cy="24" r="4"/><path d="M17.3 17.3 3 3M30.7 17.3 45 3M17.3 30.7 3 45M30.7 30.7 45 45"/></svg></button></div>
   <main class="list" id="theoryBox"></main>
 </section>
 
@@ -2582,13 +2587,13 @@ body.noscroll { overflow: hidden; }
     });
     if (spoilTxt) meta.append(el("span", "pill spoil", "스포일러: " + spoilTxt));
     meta.append(el("span", null, fmtDate(t.createdAt)));
-    const ae = t.adminEdit && typeof t.adminEdit.reason === "string" ? t.adminEdit : null;
+    const ae = t.adminEdit && typeof t.adminEdit === "object" ? t.adminEdit : null, be = t.boardEdit && typeof t.boardEdit === "object" ? t.boardEdit : null;
     if (t.editedAt && !(ae && ae.at === t.editedAt)) meta.append(el("span", null, "· 수정됨"));
-    if (ae) {
+    if (ae || be) {
       const on = state.whyOpen === t.id;
       const wb = btn("ref-btn", "이유", () => { state.whyOpen = on ? null : t.id; render(true); }, "관리자가 수정한 이유 보기"); wb.id = "why-" + t.id; wb.setAttribute("aria-expanded", String(on));
       meta.append(el("span", "pill admin-edit", "관리자가 수정함"), wb);
-      if (on) meta.append(el("p", "edit-why", ae.reason));
+      if (on) [["가설", ae], ["수사 보드", be]].forEach(([l, v]) => { if (v) meta.append(el("p", "edit-why", `${l}: ${typeof v.reason === "string" && v.reason ? v.reason : "이유가 등록되지 않았습니다."}`)); });
     }
     const refs = Array.isArray(t.refs) ? t.refs : [];
     if (refs.length) {
@@ -2961,7 +2966,7 @@ body.noscroll { overflow: hidden; }
   }
 
   // ---------- 가설 페이지의 ¤: 주변 공간을 휘게 하며 원이 열립니다 ----------
-  const RIFT_R = 118, RIFT_FIELD = 2.6;   // 원의 반지름, 휘는 범위(원의 몇 배까지)
+  let RIFT_R = 88; const RIFT_FIELD = 2.6;   // 원의 반지름, 휘는 범위(원의 몇 배까지)
   let rift = null, riftMap = null;
   // 중력 렌즈 지도: 빨강은 가로, 초록은 세로로 얼마나 끌려오는지 (128이면 그대로)
   function riftLens() {
@@ -2981,7 +2986,7 @@ body.noscroll { overflow: hidden; }
     for (let i = 0; i < 90; i++) { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * RIFT_R * 1.7; x.globalAlpha = .25 + Math.random() * .7; x.fillStyle = i % 5 ? "#fff" : "#a9c8ff"; const z = Math.random() < .15 ? 4 : 2; x.fillRect(Math.round(RIFT_R * 2 + Math.cos(a) * r), Math.round(RIFT_R * 2 + Math.sin(a) * r), z, z); }
   }
   function riftDraw(k, pull) {
-    const { x0, y0, x1, y1 } = rift, m = Math.max(0, Math.min(1, k)), x = x0 + (x1 - x0) * m, y = y0 + (y1 - y0) * m;
+    const { x, y } = rift;
     rift.k = k; rift.pull = pull;
     rift.box.style.left = x + "px"; rift.box.style.top = y + "px"; rift.disc.style.transform = `scale(${Math.max(0, k)})`;
     const R = Math.max(1, RIFT_R * RIFT_FIELD * Math.max(k, .5 * pull));
@@ -2999,7 +3004,9 @@ body.noscroll { overflow: hidden; }
   function openRift() {
     const t = theory(state.pageId); if (!t || rift) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const b = $("riftBtn").getBoundingClientRect(), x0 = b.left + b.width / 2 + scrollX, y0 = b.top + b.height / 2 + scrollY, pad = RIFT_R + 10;
+    if (scrollY > 0) window.scrollTo(0, 0);   // 맨 위에서 열어야 원 전체가 메뉴 아래에 보입니다
+    RIFT_R = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rift-r")) || 88;
+    const b = $("riftBtn").getBoundingClientRect(), x = b.left + b.width / 2 + scrollX, y = b.top + b.height / 2 + scrollY;
     const box = el("div", "rift"), disc = el("div", "rift-disc"), cv = el("canvas"); riftStars(cv);
     box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "가설 수정 공간");
     disc.append(cv);
@@ -3007,12 +3014,12 @@ body.noscroll { overflow: hidden; }
     else disc.append(el("p", null, "작성자와 관리자만 수정할 수 있습니다."));
     disc.append(btn("btn small ghost", "닫기", () => { closeRift(); $("riftBtn").focus(); }));
     box.append(disc); document.body.append(box);
-    rift = { box, disc, raf: 0, still, lens: [], x0, y0, x1: Math.min(Math.max(x0, pad), document.documentElement.clientWidth - pad), y1: Math.max(y0, $("siteHdr").getBoundingClientRect().bottom + scrollY + pad) };
-    $("riftBtn").setAttribute("aria-expanded", "true");
+    rift = { box, disc, raf: 0, still, lens: [], x, y };
+    $("riftBtn").setAttribute("aria-expanded", "true"); $("riftBtn").classList.add("gone");
     if (!still) {
       const NS = "http://www.w3.org/2000/svg", mk = (n, a, up) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); up.append(e); return e; };
       const svg = mk("svg", { width: 0, height: 0, "aria-hidden": "true", style: "position:absolute" }, box);
-      [$("view-theory"), $("siteHdr"), $("mainBg")].forEach((node, i) => {
+      [$("view-theory"), $("mainBg")].forEach((node, i) => {
         const f = mk("filter", { id: "riftF" + i, x: 0, y: 0, width: 1, height: 1, primitiveUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" }, svg);
         mk("feFlood", { "flood-color": "rgb(128,128,128)", result: "flat" }, f);
         const img = mk("feImage", { href: riftLens(), preserveAspectRatio: "none", result: "lens" }, f);
@@ -3033,7 +3040,7 @@ body.noscroll { overflow: hidden; }
   }
   function closeRift(now) {
     if (!rift) return;
-    const end = () => { if (!rift) return; cancelAnimationFrame(rift.raf); rift.lens.forEach(l => { l.node.style.filter = ""; }); rift.box.remove(); rift = null; document.documentElement.classList.remove("rifting"); $("riftBtn").setAttribute("aria-expanded", "false"); };
+    const end = () => { if (!rift) return; cancelAnimationFrame(rift.raf); rift.lens.forEach(l => { l.node.style.filter = ""; }); rift.box.remove(); rift = null; document.documentElement.classList.remove("rifting"); $("riftBtn").setAttribute("aria-expanded", "false"); $("riftBtn").classList.remove("gone"); };
     if (now || rift.still) { end(); return; }
     if (rift.closing) return; rift.closing = true;
     const k0 = rift.k, p0 = rift.pull;
@@ -3169,7 +3176,30 @@ body.noscroll { overflow: hidden; }
     clearTimeout(histTimer); histTimer = setTimeout(histCommit, 600); updateUndo();
     dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flushBoard, 450);
   }
+  // 관리자가 남의 수사 보드를 고치면 바로 표시를 남기고, 보드에서 나갈 때 이유를 묻습니다
+  let adminBoard = null, adminMark = null;
+  function markAdminBoard() {
+    const t = theory(state.boardId); if (!byAdmin(t) || adminBoard === t.id) return;
+    adminBoard = t.id;
+    adminMark = docOf("theories", t).update({ boardEdit: { at: Date.now(), reason: "" } }).catch(e => toast(writeErr(e)));
+  }
+  function askBoardWhy() {
+    const t = theory(adminBoard), mark = adminMark; adminBoard = adminMark = null; if (!t) return;
+    openModal("관리자 수정 이유", (box) => {
+      const ta = el("textarea"); ta.id = "bWhy"; ta.rows = 3; ta.maxLength = 500; ta.style.width = "100%"; ta.setAttribute("aria-label", "수사 보드 수정 이유");
+      const er = el("p", "err"); er.hidden = true;
+      const row = el("div", "box-actions");
+      const go = btn("btn primary", "저장", async () => {
+        const reason = ta.value.trim(); if (!reason) { er.textContent = "수정 이유를 입력해 주십시오."; er.hidden = false; ta.focus(); return; }
+        go.disabled = true;
+        try { await mark; await docOf("theories", t).update({ boardEdit: { at: Date.now(), reason } }); closeModal(); toast("수정 이유를 저장했습니다."); }
+        catch (e) { er.textContent = writeErr(e); er.hidden = false; go.disabled = false; }
+      });
+      row.append(go); box.append(el("p", "hint", `"${t.title}" 수사 보드를 수정한 이유를 입력해 주십시오.`), ta, er, row);
+    });
+  }
   async function flushBoard() {
+    if (dirty && state.board) markAdminBoard();
     if (saving) { saveTimer = setTimeout(flushBoard, 300); return; }
     if (!dirty || !state.board) return;
     saving = true; dirty = false;
@@ -3185,6 +3215,7 @@ body.noscroll { overflow: hidden; }
     if (state.boardId !== tid) {
       if (state.boardUnsub) state.boardUnsub();
       if (dirty) flushBoard();
+      if (adminBoard) askBoardWhy();
       state.boardId = tid; state.board = null; state.panel = null; state.expandFeat.clear(); state.expandPorts.clear(); histReset();
       renderBoard();
       if (state.db) {
@@ -3280,6 +3311,7 @@ body.noscroll { overflow: hidden; }
     if (dirty) flushBoard();
     $("boardView").hidden = true; document.body.classList.remove("board-open"); closePopover();
     setHash(state.view === "theory" ? "t-" + state.pageId : state.view);
+    if (adminBoard) askBoardWhy();
   }
   $("bvClose").onclick = closeBoard;
   function setWsTab(t) {
