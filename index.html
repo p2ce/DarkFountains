@@ -30,6 +30,8 @@
   --orange: #ff8a2a;
   --soul: #ff0000;
   --soul-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges' fill='%23fe0000'%3E%3Crect x='2' y='0' width='2' height='1'/%3E%3Crect x='12' y='0' width='2' height='1'/%3E%3Crect x='1' y='1' width='5' height='1'/%3E%3Crect x='10' y='1' width='5' height='1'/%3E%3Crect x='0' y='2' width='7' height='1'/%3E%3Crect x='9' y='2' width='7' height='1'/%3E%3Crect x='0' y='3' width='7' height='1'/%3E%3Crect x='9' y='3' width='7' height='1'/%3E%3Crect x='0' y='4' width='16' height='1'/%3E%3Crect x='0' y='5' width='16' height='1'/%3E%3Crect x='0' y='6' width='16' height='1'/%3E%3Crect x='0' y='7' width='16' height='1'/%3E%3Crect x='0' y='8' width='16' height='1'/%3E%3Crect x='0' y='9' width='16' height='1'/%3E%3Crect x='2' y='10' width='12' height='1'/%3E%3Crect x='2' y='11' width='12' height='1'/%3E%3Crect x='4' y='12' width='8' height='1'/%3E%3Crect x='4' y='13' width='8' height='1'/%3E%3Crect x='6' y='14' width='4' height='1'/%3E%3Crect x='6' y='15' width='4' height='1'/%3E%3C/svg%3E");
+  --soul-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges' fill='%23fe0000'%3E%3Crect x='2' y='0' width='2' height='1'/%3E%3Crect x='12' y='0' width='2' height='1'/%3E%3Crect x='1' y='1' width='5' height='1'/%3E%3Crect x='10' y='1' width='5' height='1'/%3E%3Crect x='0' y='2' width='7' height='1'/%3E%3Crect x='9' y='2' width='7' height='1'/%3E%3Crect x='0' y='3' width='7' height='1'/%3E%3Crect x='9' y='3' width='7' height='1'/%3E%3Crect x='0' y='4' width='16' height='1'/%3E%3Crect x='0' y='5' width='16' height='1'/%3E%3Crect x='0' y='6' width='16' height='1'/%3E%3Crect x='0' y='7' width='16' height='1'/%3E%3Crect x='0' y='8' width='16' height='1'/%3E%3Crect x='0' y='9' width='16' height='1'/%3E%3Crect x='2' y='10' width='12' height='1'/%3E%3Crect x='2' y='11' width='12' height='1'/%3E%3Crect x='4' y='12' width='8' height='1'/%3E%3Crect x='4' y='13' width='8' height='1'/%3E%3Crect x='6' y='14' width='4' height='1'/%3E%3Crect x='6' y='15' width='4' height='1'/%3E%3C/svg%3E");
+  --soul-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges' fill='%23ffffff'%3E%3Crect x='2' y='0' width='2' height='1'/%3E%3Crect x='12' y='0' width='2' height='1'/%3E%3Crect x='1' y='1' width='5' height='1'/%3E%3Crect x='10' y='1' width='5' height='1'/%3E%3Crect x='0' y='2' width='7' height='1'/%3E%3Crect x='9' y='2' width='7' height='1'/%3E%3Crect x='0' y='3' width='7' height='1'/%3E%3Crect x='9' y='3' width='7' height='1'/%3E%3Crect x='0' y='4' width='16' height='1'/%3E%3Crect x='0' y='5' width='16' height='1'/%3E%3Crect x='0' y='6' width='16' height='1'/%3E%3Crect x='0' y='7' width='16' height='1'/%3E%3Crect x='0' y='8' width='16' height='1'/%3E%3Crect x='0' y='9' width='16' height='1'/%3E%3Crect x='2' y='10' width='12' height='1'/%3E%3Crect x='2' y='11' width='12' height='1'/%3E%3Crect x='4' y='12' width='8' height='1'/%3E%3Crect x='4' y='13' width='8' height='1'/%3E%3Crect x='6' y='14' width='4' height='1'/%3E%3Crect x='6' y='15' width='4' height='1'/%3E%3C/svg%3E");
   --paper: #efe9d8;
   --ink: #2a2536;
   --cork: #120a26;
@@ -154,7 +156,8 @@ button.ent-chip:hover { border-color: var(--gold); }
 .card { background: var(--surface); border: 2px solid var(--line); padding: 18px 20px; display: grid; gap: 10px; min-width: 0; }
 .card.open { border-color: var(--fg); }
 /* 가설 페이지의 ¤: 공간이 휘며 원이 열립니다 */
-:root { --rift-r: 88px; }
+:root { --rift-r: 112px; }
+@media (max-width: 700px) { :root { --rift-r: 98px; } }
 /* 원이 상단 메뉴를 덮지 않도록 ¤ 위를 비웁니다 */
 #view-theory .top-row { margin-top: calc(var(--rift-r) - 14px); }
 /* 원이 ¤ 자리에서 열려도 화면 밖으로 잘리지 않게 오른쪽을 비웁니다 */
@@ -162,7 +165,7 @@ button.ent-chip:hover { border-color: var(--gold); }
 .rift-btn svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.6; }
 .rift-btn:hover, .rift-btn:focus-visible { color: var(--gold); transform: rotate(45deg); }
 :root.rifting .main-bg::before, :root.rifting .bg-cv { animation-play-state: paused; }
-.rift-btn.gone { opacity: 0; transform: scale(0) rotate(200deg); pointer-events: none; transition: transform .45s ease-in, opacity .45s ease-in; }
+.rift-btn.gone { opacity: 0; transform: scale(0) rotate(200deg); pointer-events: none; transition: transform .25s ease-in, opacity .25s ease-in; }
 .rift { position: absolute; z-index: 6; width: 0; height: 0; }
 .rift-disc { position: absolute; left: 0; top: 0; width: calc(var(--rift-r) * 2); height: calc(var(--rift-r) * 2); margin: calc(var(--rift-r) * -1) 0 0 calc(var(--rift-r) * -1); border-radius: 50%; overflow: hidden; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; color: #fff;
   background: radial-gradient(circle, #05030f 0 52%, #150b3a 74%, #4a2f9e 90%, #cfe6ff 98%, #fff 100%); box-shadow: 0 0 14px 2px #cfe6ffcc, 0 0 60px 14px #6b4fd888; transform: scale(0); }
@@ -1444,7 +1447,55 @@ body.noscroll { overflow: hidden; }
 #siteFoot.site-foot { position: static !important; justify-content: center; gap: 14px; padding: 40px 0 calc(env(safe-area-inset-bottom, 0px) + 16px) !important; }
 #siteFoot .official-btn { position: static !important; border: 0 !important; background: none !important; box-shadow: none !important; padding: 2px 4px !important; font-size: 12px !important; color: var(--muted); }
 #siteFoot .official-btn:hover { color: var(--gold); text-decoration: underline; }
+/* 이름 옆 칭호 */
+.t-soul { display: inline-block; width: .8em; height: .8em; margin-left: .35em; vertical-align: -.08em; background: var(--soul-img) center / contain no-repeat; image-rendering: pixelated; cursor: help; flex: none; }
+.t-tip { position: fixed; z-index: 90; padding: 3px 10px; background: #000; color: #fff; border: 2px solid #fff; font-size: 13px; pointer-events: none; white-space: nowrap; }
+.acct-card { flex-wrap: wrap; } .title-form { flex: 1 0 100%; grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .title-form input { flex: 0 1 180px; min-width: 0; }
+/* 블랙홀 돌리기 */
+.rift-disc { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; } .rift-disc.held { cursor: grabbing; }
+.fx-cv { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10000; image-rendering: pixelated; }
+.fx-soul { position: fixed; left: 0; top: 0; z-index: 10001; pointer-events: none; line-height: 0; } .fx-soul svg { width: 100%; fill: #ff0000; }
+.fx-soul::after { content: ""; position: absolute; inset: 0; background: var(--soul-red) center / contain no-repeat; image-rendering: pixelated; opacity: var(--burst-o, 0); transform: scale(var(--burst, 1)); }
+/* 유리처럼 깨지기 */
+.fx-glass { position: fixed; inset: 0; z-index: 10000; background: #000; overflow: hidden; perspective: 1100px; }
+.fx-shard, .fx-page { position: absolute; inset: 0; } .fx-shard { will-change: transform; } .fx-page { background: #020a1c; isolation: isolate; } html[data-dark] .fx-page { background: #000; }
+.fx-shard * { animation: none !important; transition: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.fx-shard .card, .fx-shard .site-hdr { background: #032055a8 !important; }
+.fx-crack { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-linejoin: round; filter: drop-shadow(1px 1px 0 #0008); }
+html.fx-broken { overflow: hidden; }
+html[data-void] { background: #000 !important; overflow: hidden; } html[data-void] body, html[data-void] body * { visibility: hidden !important; }
+/* 어둠보다 어두운 테마: 검은 면과 흰 선만 */
+html[data-dark] { --bg: #000; --surface: #000; --surface-2: #000; --paper: #000; --ink: #fff; --line: #fff; --box: #fff; --fg: #fff; --muted: #fff; --gold: #fff; --violet: #fff; --teal: #fff; --rose: #fff; --orange: #fff; --soul: #fff; --soul-img: var(--soul-white); background: #000 !important; }
+html[data-dark] body, html[data-dark] body *:not(.power-soul, .power-soul *, .fx-soul, .fx-soul *) { color: #fff !important; border-color: #fff !important; text-shadow: none !important; box-shadow: none !important; caret-color: #fff; }
+html[data-dark] :is(.main-bg, .bg-cv) { display: none !important; }
+html[data-dark] :is(.site-hdr, .card, .yt, .mine, .acct-card, .empty, .bar, .work-card, .intro-copy, .box, .modal-box, .bcard, .bcard *, .btn, button:not(.power-soul, .rift-btn), input, select, textarea, .pill, .chip, .rift-disc, .guide-book, .guide-book *, .imp-form, .place-img, .photo) { background-color: #000 !important; }
+html[data-dark] :is(.site-hdr, .card, .yt, .mine, .acct-card, .empty, .bar, .work-card, .intro-copy, .rift-disc, .pref-opt) { background: #000 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-dark] .rift-disc { border: 2px solid #fff; }
+html[data-dark] img { filter: url(#fxEdge); }
+html[data-dark] svg:not(.power-soul svg, .fx-soul svg) :is(path, rect, circle, polygon, ellipse, line, polyline)[fill]:not([fill="none"]) { fill: #000; stroke: #fff; }
+html[data-dark] svg:not(.power-soul svg, .fx-soul svg) :is(path, line, polyline, circle, rect)[stroke] { stroke: #fff; } html[data-dark] svg text { fill: #fff !important; }
+.fx-mono { position: fixed; inset: 0; z-index: 9990; pointer-events: none; -webkit-backdrop-filter: grayscale(1) contrast(3); backdrop-filter: grayscale(1) contrast(3); }
+.power-soul { position: relative; z-index: 9995; display: block; width: clamp(110px, 24vw, 170px); margin: 90px auto 60px; padding: 0; background: none; border: 0; cursor: pointer; line-height: 0; animation: power-beat 1.3s steps(6) infinite; } .power-soul svg { width: 100%; fill: #ff0000; }
+body.board-open .power-soul { visibility: hidden; }
+@keyframes power-beat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .power-soul { animation: none; } }
 </style>
+<script data-early>
+(function () {
+  var d = document.documentElement, K = "dtl.void";
+  function clear() { try { localStorage.removeItem(K); } catch (e) {} delete d.dataset.void; }
+  // 남은 시간이 지나면 새로 고치고, 새로 고쳐진 쪽에서 2초 멈춘 뒤 원래 화면을 보여 줍니다
+  window.__voidWait = function (ms) { setTimeout(function () { try { location.reload(); } catch (e) {} setTimeout(clear, 4000); }, Math.max(0, ms)); };
+  try {
+    if (localStorage.getItem("dtl.dark") === "1") d.dataset.dark = "1";
+    var v = JSON.parse(localStorage.getItem(K) || "null"); if (!v) return;
+    var left = v.until - Date.now();
+    if (left > 400 && left < 25000) { d.dataset.void = "1"; window.__voidWait(left); }
+    else if (left <= 400 && left > -60000) { d.dataset.void = "1"; localStorage.removeItem(K); setTimeout(clear, 2000); }
+    else localStorage.removeItem(K);
+  } catch (e) { clear(); }
+})();
+</script>
 
 <header class="site-hdr" id="siteHdr">
   <div class="site-hdr-in">
@@ -2347,6 +2398,7 @@ body.noscroll { overflow: hidden; }
     updateBgImage();
     requestAnimationFrame(() => { if (!$("boardView").hidden) drawLines(); });
   }
+  try { const d = JSON.parse(sessionStorage.getItem("dtl.drafts") || "null"); if (!localStorage.getItem("dtl.void")) sessionStorage.removeItem("dtl.drafts"); if (d && typeof d === "object") Object.assign(state.drafts, d); } catch {}
   function setPref(patch) { Object.assign(state.prefs, patch); store.set("dtl.prefs", state.prefs); applyPrefs(); saveSeen(); if (state.view === "account") renderAccount(); }
   function saveSeen() {
     store.set("dtl.seenSet", [...state.seenSet]);
@@ -2467,7 +2519,7 @@ body.noscroll { overflow: hidden; }
   // 글은 사람마다 자기 칸(u/계정번호/...)에 저장합니다. 자기 칸은 자기만 쓸 수 있고(사이트 소유자는 정리용으로 모두), 읽기는 모두 가능합니다
   const UP = (uid, kind, id) => `u/${uid}/${kind}` + (id ? "/" + id : "");
   let touched = false;
-  function touchMe() { if (touched || !state.db || !state.myId) return; touched = true; state.db.doc("u/" + state.myId).set({ at: Date.now() }).catch(() => { touched = false; }); }
+  function touchMe() { if (touched || !state.db || !state.myId) return; touched = true; state.db.doc("u/" + state.myId).set(Object.assign({ at: Date.now() }, state.titles?.[state.myId] ? { title: state.titles[state.myId] } : {})).catch(() => { touched = false; }); }
   const myCol = (kind) => { touchMe(); return state.db.collection(UP(state.myId, kind)); };
   const docOf = (kind, o) => state.db.doc(UP(o.authorId, kind, o.id));
   const boardDoc = (tid) => state.db.doc(UP((theory(tid) || {}).authorId || state.myId, "boards", tid));
@@ -2538,8 +2590,24 @@ body.noscroll { overflow: hidden; }
   function authorEl(id) {
     const wrap = el("span", "author"); const p = state.profiles[id];
     if (p && p.avatarUrl) { const img = el("img"); img.src = p.avatarUrl; img.alt = ""; wrap.append(img); }
-    wrap.append(document.createTextNode((p && p.name) || "익명의 연구원"));
+    wrap.append(document.createTextNode((p && p.name) || "익명의 연구원"), titleMark(id));
     return wrap;
+  }
+  // 이름 옆 영혼 표시와 칭호
+  const DEFAULT_TITLE = "영웅", TITLE_MAX = 12;
+  const titleOf = (id) => (state.titles && state.titles[id]) || DEFAULT_TITLE;
+  function titleMark(id) { const m = el("span", "t-soul"); m.dataset.title = titleOf(id); m.setAttribute("role", "img"); m.setAttribute("aria-label", "칭호: " + titleOf(id)); return m; }
+  async function saveTitle(v) {
+    const title = v.trim().slice(0, TITLE_MAX) || DEFAULT_TITLE;
+    await state.db.doc("u/" + state.myId).set({ at: Date.now(), title });
+    state.titles = Object.assign({}, state.titles, { [state.myId]: title }); updateLoginBtn(); render(true); renderComm();
+    return title;
+  }
+  {
+    const tip = el("div", "t-tip"); tip.hidden = true; document.body.append(tip);
+    const show = (m) => { tip.textContent = m.dataset.title; tip.hidden = false; const b = m.getBoundingClientRect(), w = tip.offsetWidth; tip.style.left = Math.max(6, Math.min(innerWidth - w - 6, b.left + b.width / 2 - w / 2)) + "px"; tip.style.top = (b.top > 40 ? b.top - tip.offsetHeight - 6 : b.bottom + 6) + "px"; };
+    const over = (e) => { const m = e.target.closest?.(".t-soul"); if (m) show(m); else tip.hidden = true; };
+    document.addEventListener("pointerover", over); document.addEventListener("pointerdown", over); addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
   }
 
   // ---------- list render ----------
@@ -2966,7 +3034,7 @@ body.noscroll { overflow: hidden; }
   }
 
   // ---------- 가설 페이지의 ¤: 주변 공간을 휘게 하며 원이 열립니다 ----------
-  let RIFT_R = 88; const RIFT_FIELD = 2.6;   // 원의 반지름, 휘는 범위(원의 몇 배까지)
+  let RIFT_R = 112; const RIFT_FIELD = 4.6;   // 원의 반지름, 휘는 범위(원의 몇 배까지)
   let rift = null, riftMap = null;
   // 중력 렌즈 지도: 빨강은 가로, 초록은 세로로 얼마나 끌려오는지 (128이면 그대로)
   function riftLens() {
@@ -2989,11 +3057,11 @@ body.noscroll { overflow: hidden; }
     const { x, y } = rift;
     rift.k = k; rift.pull = pull;
     rift.box.style.left = x + "px"; rift.box.style.top = y + "px"; rift.disc.style.transform = `scale(${Math.max(0, k)})`;
-    const R = Math.max(1, RIFT_R * RIFT_FIELD * Math.max(k, .5 * pull));
+    const R = Math.max(1, RIFT_R * RIFT_FIELD * Math.max(.06, k));
     rift.lens.forEach(({ node, img, disp }) => {
       const b = node.getBoundingClientRect(), cx = x - scrollX - b.left, cy = y - scrollY - b.top;
       img.setAttribute("x", cx - R); img.setAttribute("y", cy - R); img.setAttribute("width", R * 2); img.setAttribute("height", R * 2);
-      disp.setAttribute("scale", 190 * pull);
+      disp.setAttribute("scale", RIFT_R * 2.5 * pull);
     });
   }
   function riftRun(ms, step, done) {
@@ -3005,7 +3073,7 @@ body.noscroll { overflow: hidden; }
     const t = theory(state.pageId); if (!t || rift) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (scrollY > 0) window.scrollTo(0, 0);   // 맨 위에서 열어야 원 전체가 메뉴 아래에 보입니다
-    RIFT_R = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rift-r")) || 88;
+    RIFT_R = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--rift-r")) || 112;
     const b = $("riftBtn").getBoundingClientRect(), x = b.left + b.width / 2 + scrollX, y = b.top + b.height / 2 + scrollY;
     const box = el("div", "rift"), disc = el("div", "rift-disc"), cv = el("canvas"); riftStars(cv);
     box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "가설 수정 공간");
@@ -3014,6 +3082,10 @@ body.noscroll { overflow: hidden; }
     else disc.append(el("p", null, "작성자와 관리자만 수정할 수 있습니다."));
     disc.append(btn("btn small ghost", "닫기", () => { closeRift(); $("riftBtn").focus(); }));
     box.append(disc); document.body.append(box);
+    window.RiftFX?.spin(disc, {
+      ccw: () => { closeRift(); RiftFX.fountain(); },
+      cw: () => { const d = disc.getBoundingClientRect(); cancelAnimationFrame(rift.raf); RiftFX.shatter(d.left + d.width / 2, d.top + d.height / 2, () => { try { sessionStorage.setItem("dtl.drafts", JSON.stringify(state.drafts)); } catch {} rift.lens.forEach(l => { l.node.style.filter = ""; }); }); },
+    });
     rift = { box, disc, raf: 0, still, lens: [], x, y };
     $("riftBtn").setAttribute("aria-expanded", "true"); $("riftBtn").classList.add("gone");
     if (!still) {
@@ -3030,11 +3102,10 @@ body.noscroll { overflow: hidden; }
       document.documentElement.classList.add("rifting");
       riftDraw(0, 0);
       rift.lens.forEach((l, i) => { l.node.style.filter = `url(#riftF${i})`; });
-      // 먼저 공간이 빨려 들고, 이어서 원이 커지며 살짝 넘쳤다가 자리를 잡습니다
-      riftRun(1500, (p) => {
-        const q = Math.max(0, (p - .22) / .78), u = q - 1, k = q ? 1 + 2.1 * u * u * u + 1.1 * u * u : 0;
-        const pull = p < .3 ? Math.sin(p / .3 * Math.PI / 2) : 1 - .5 * Math.pow((p - .3) / .7, 1.5);
-        riftDraw(k, pull);
+      // 작은 점에서 시작해 주변을 끌어당기며 그대로 커집니다
+      riftRun(820, (p) => {
+        const k = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, g = .03 + .97 * k;
+        riftDraw(g, g);
       }, () => disc.querySelector("button")?.focus({ preventScroll: true }));
     } else { riftDraw(1, 0); disc.querySelector("button")?.focus({ preventScroll: true }); }
   }
@@ -3044,7 +3115,7 @@ body.noscroll { overflow: hidden; }
     if (now || rift.still) { end(); return; }
     if (rift.closing) return; rift.closing = true;
     const k0 = rift.k, p0 = rift.pull;
-    riftRun(520, (p) => riftDraw(k0 * (1 - p * p), p < .5 ? p0 + (1 - p0) * p : (p0 + (1 - p0) * .5) * (1 - p) * 2), end);
+    riftRun(340, (p) => riftDraw(k0 * (1 - p * p), p0 * (1 - p * p)), end);
   }
   $("riftBtn").onclick = () => rift ? closeRift() : openRift();
   addEventListener("scroll", () => { if (rift && !rift.still) riftDraw(rift.k, rift.pull); }, { passive: true });
@@ -4853,7 +4924,7 @@ body.noscroll { overflow: hidden; }
     const c = $("acctCard"); c.replaceChildren();
     if (state.myId && state.me) {
       if (state.me.avatarUrl) { const i = el("img"); i.src = state.me.avatarUrl; i.alt = ""; c.append(i); }
-      const t = el("div"); t.append(el("strong", null, state.me.name || "연구원"), el("span", "note", window.SUPA ? (state.me.isGuest ? "로그인 없이 이용 중" : state.me.email || "이메일로 로그인됨") : "Claude 계정으로 로그인됨"));
+      const t = el("div"); const nm = el("strong", null, state.me.name || "연구원"); nm.append(titleMark(state.myId)); t.append(nm, el("span", "note", window.SUPA ? (state.me.isGuest ? "로그인 없이 이용 중" : state.me.email || "이메일로 로그인됨") : "Claude 계정으로 로그인됨"));
       c.append(t);
       if (window.SUPA) {
         const acts = el("div", "acct-acts");
@@ -4889,6 +4960,13 @@ body.noscroll { overflow: hidden; }
             box.append(inp, go2);
           })));
         c.append(acts);
+      }
+      if (state.db && state.canWrite !== false) {
+        const f = el("form", "title-form"), lb = el("label", null, "칭호"), inp = el("input"); lb.htmlFor = inp.id = "titleInp"; inp.maxLength = TITLE_MAX; inp.autocomplete = "off"; inp.placeholder = DEFAULT_TITLE;
+        inp.value = "titleInp" in state.drafts ? state.drafts.titleInp : titleOf(state.myId); inp.oninput = () => { state.drafts.titleInp = inp.value; };
+        const go3 = el("button", "btn small", "변경"); go3.type = "submit";
+        f.onsubmit = async (e) => { e.preventDefault(); go3.disabled = true; const v = inp.value; delete state.drafts.titleInp; try { const t2 = await saveTitle(v); toast(`칭호를 '${t2}'(으)로 변경했습니다.`); } catch (er) { state.drafts.titleInp = v; go3.disabled = false; toast(writeErr(er)); } };
+        f.append(lb, inp, go3); c.append(f);
       }
     } else c.append(el("span", null, "로그인하지 않은 상태입니다. 현재 선택한 범위는 이 브라우저에만 저장됩니다."));
     buildSeenEditor($("acctSeen"), "acct");
@@ -5113,7 +5191,7 @@ body.noscroll { overflow: hidden; }
     const b = $("loginBtn"); b.replaceChildren();
     if (state.myId && state.me) {
       if (state.me.avatarUrl) { const i = el("img"); i.src = state.me.avatarUrl; i.alt = ""; b.append(i); }
-      b.append(el("span", null, state.me.name || "내 계정"));
+      b.append(el("span", null, state.me.name || "내 계정"), titleMark(state.myId));
     } else b.append(el("span", null, "로그인 / 회원가입"));
   }
 
@@ -5302,7 +5380,7 @@ body.noscroll { overflow: hidden; }
         p.append(ta); return p; },
       l2: () => { const p = page("white gp-letter", 13);
         p.append(el("p", "gp-meta", "받는 사람: 가설 연구소 관리자"));
-        const from = el("p", "gp-meta", "보내는 사람: "); from.append(document.createTextNode((state.me && state.me.name) || (state.myId ? "익명의 연구원" : "로그인이 필요해요"))); p.append(from);
+        const from = el("p", "gp-meta", "보내는 사람: "); from.append(document.createTextNode((state.me && state.me.name) || (state.myId ? "익명의 연구원" : "로그인이 필요해요"))); if (state.myId) from.append(titleMark(state.myId)); p.append(from);
         const row = el("div"); const b = btn("gp-send", "편지 보내기", sendLetter); b.id = "guideSend"; b.disabled = !draft.trim() || !canWriteNow();
         row.append(b, Object.assign(el("span", "gp-count", `${draft.length}/1000`), { id: "guideCount" })); p.append(row);
         if (!canWriteNow()) p.append(el("p", "small", "편지는 로그인한 연구원만 보낼 수 있어."));
@@ -5783,6 +5861,8 @@ body.noscroll { overflow: hidden; }
     };
     if (state.myId) watchUser(state.myId);
     db.collection("u").onSnapshot((snap) => {
+      const ti = {}; snap.docs.forEach(d => { const v = (d.data() || {}).title; if (typeof v === "string" && v.trim()) ti[d.id] = v.trim().slice(0, TITLE_MAX); });
+      if (JSON.stringify(ti) !== JSON.stringify(state.titles || {})) { state.titles = ti; updateLoginBtn(); render(true); renderComm(); }
       snap.docs.forEach(d => watchUser(d.id));
       if (!snap.metadata.fromCache && !usersReady) { usersReady = true; onKind.theories(merged("theories")); onKind.chat(merged("chat")); }
     }, () => { clearTimeout(timer); state.loaded = true; state.chatLoaded = true; $("status").textContent = "가설을 불러오는 데 실패했습니다. 페이지를 새로 고쳐 주십시오."; render(); renderComm(); });
@@ -5797,6 +5877,7 @@ body.noscroll { overflow: hidden; }
 })();
 </script>
 
+<script src="fx.js"></script>
 <script src="drmap.js"></script>
 <script>
 // ---------- 맵 탭: 이용자가 고른 게임 파일을 이 브라우저 안에서만 읽어 지도를 만듭니다 ----------
