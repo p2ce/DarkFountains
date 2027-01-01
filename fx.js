@@ -36,6 +36,9 @@
       if (Math.abs(sum) >= 2 * Math.PI) { fired = true; disc.classList.remove("held"); (sum > 0 ? cw : ccw)(); }
     });
     const end = () => { disc.classList.remove("held"); prev = null; };
+    // 손가락으로 돌리는 동안 페이지가 따라 움직이지 않게 합니다
+    const hold = (e) => { if (e.cancelable && !e.target.closest("button")) e.preventDefault(); };
+    ["touchstart", "touchmove"].forEach(n => disc.addEventListener(n, hold, { passive: false }));
     disc.addEventListener("pointerup", end); disc.addEventListener("pointercancel", end);
   }
 

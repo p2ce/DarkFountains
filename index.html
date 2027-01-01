@@ -3056,7 +3056,7 @@ body.board-open .power-soul { visibility: hidden; }
   function riftDraw(k, pull) {
     const { x, y } = rift;
     rift.k = k; rift.pull = pull;
-    rift.box.style.left = x + "px"; rift.box.style.top = y + "px"; rift.disc.style.transform = `scale(${Math.max(0, k)})`;
+    rift.box.style.left = x + "px"; rift.box.style.top = y + "px"; rift.disc.style.transform = `rotate(${(k - 1) * 720}deg) scale(${Math.max(0, k)})`;
     const R = Math.max(1, RIFT_R * RIFT_FIELD * Math.max(.06, k));
     rift.lens.forEach(({ node, img, disp }) => {
       const b = node.getBoundingClientRect(), cx = x - scrollX - b.left, cy = y - scrollY - b.top;
@@ -3119,7 +3119,7 @@ body.board-open .power-soul { visibility: hidden; }
   }
   $("riftBtn").onclick = () => rift ? closeRift() : openRift();
   addEventListener("scroll", () => { if (rift && !rift.still) riftDraw(rift.k, rift.pull); }, { passive: true });
-  addEventListener("resize", () => closeRift(true));
+  let riftW = innerWidth; addEventListener("resize", () => { if (innerWidth !== riftW) { riftW = innerWidth; closeRift(true); } });   // 휴대폰 주소창이 접힐 때는 닫지 않습니다
 
   // ---------- theory composer ----------
   function openNew() {
