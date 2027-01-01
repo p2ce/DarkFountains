@@ -93,7 +93,7 @@
   // ---------- 빨간 영혼: YOUR POWER와 하얀 빛 ----------
   function seal(btn) {
     if (busy) return; busy = true;
-    const au = new Audio("audio/your-power.m4a"); au.volume = .8; au.play().catch(() => {});
+    const au = new Audio("audio/your-power.mp3"); au.volume = .8; au.play().catch(() => {});
     const r = btn.getBoundingClientRect(), soul = el("div", "fx-soul"); soul.append(heart());
     const [c, x, W, H] = screen(3); document.body.append(soul); btn.style.visibility = "hidden";
     const sx = r.left + r.width / 2, sy = r.top + r.height / 2, cx = innerWidth / 2, cy = innerHeight * .42, still = calm();
