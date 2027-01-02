@@ -1563,7 +1563,6 @@ body.board-open .power-soul { visibility: hidden; }
 
 <section class="wrap page" id="view-account" hidden>
   <header class="top"><div class="eyebrow">계정 정보</div><h2 class="page-h">내 계정</h2>
-    <p class="lede">플레이 범위를 계정 정보에 저장하면, 어느 기기에서 접속하더라도 스포일러 가림이 자동으로 적용됩니다.</p>
   </header>
   <div class="acct-card" id="acctCard"></div>
   <h3 class="section-h">내가 플레이한 범위</h3>
@@ -1581,7 +1580,6 @@ body.board-open .power-soul { visibility: hidden; }
 
 <section class="wrap page" id="view-make" hidden>
   <header class="top"><div class="eyebrow">만들기</div><h2 class="page-h">가설 샘 열기</h2>
-    <p class="lede">가설 세우기를 누르면 가설 정보를 입력한 뒤 작성 화면으로 이동합니다. 내가 연 가설 샘의 주소도 이곳에서 복사할 수 있습니다.</p>
     <div class="top-row"><button class="btn primary" type="button" id="makeNewBtn">✦ 가설 세우기</button></div>
   </header>
   <h3 class="section-h">내가 연 가설 샘</h3>
@@ -1604,7 +1602,6 @@ body.board-open .power-soul { visibility: hidden; }
 
 <section class="wrap page" id="view-youtube" hidden>
   <header class="top"><div class="eyebrow">유튜브 채널</div><h2 class="page-h">언더테일 · 델타룬 유튜브 채널</h2>
-    <p class="lede">언더테일·델타룬 관련 채널을 국내·해외로 분류했습니다. 선택하면 유튜브가 새 탭에서 열립니다.</p>
     <button type="button" class="btn" id="ytApply">채널 등록 신청</button>
   </header>
   <div class="yt-list" id="ytList"></div>
@@ -1612,7 +1609,6 @@ body.board-open .power-soul { visibility: hidden; }
 
 <section class="wrap page" id="view-music" hidden>
   <header class="top"><div class="eyebrow">음악</div><h2 class="page-h">OST</h2>
-    <p class="lede">언더테일·델타룬 음악 재생목록을 모았습니다. 선택하면 유튜브가 새 탭에서 열립니다.</p>
   </header>
   <div class="yt-list" id="musicList"></div>
 </section>
@@ -1624,7 +1620,6 @@ body.board-open .power-soul { visibility: hidden; }
   <header class="top comm-top">
     <div class="eyebrow">공유하기</div>
     <h2 class="page-h">가설 게시판</h2>
-    <p class="lede">다른 이용자의 가설을 열람하고 지지 또는 반박 의견을 남기며, 설득력 있는 가설에 투표해 주십시오.</p>
     <div class="top-row">
       <span class="note" id="who">접속 확인 중…</span>
       <button class="btn primary" id="newBtn" type="button">✦ 가설 등록</button>
@@ -2630,11 +2625,10 @@ body.board-open .power-soul { visibility: hidden; }
     else if (state.loaded && !state.theories.some(t => (t.kind === "bait") === bait && isListed(t))) {
       const e = el("div", "empty");
       e.append(el("strong", null, bait ? "등록된 떡밥이 없습니다" : "등록된 가설이 없습니다"));
-      e.append(el("span", null, bait ? "게임에서 발견한 수상한 장면, 대사, 숨은 요소를 떡밥으로 등록해 주십시오." : "첫 번째 가설을 남겨 주십시오. 크리스와 플레이어의 관계, 갤럭시 나이트의 정체, 두 세계의 시간선 등 어떤 떡밥이든 환영합니다."));
       if (state.canWrite !== false && state.db && state.myId) e.append(btn("btn primary", bait ? "✦ 첫 떡밥 올리기" : "✦ 첫 가설 올리기", openNew));
       listEl.append(e);
     } else if (state.loaded && list.length === 0) {
-      listEl.append(el("div", "empty", bait ? "조건에 해당하는 떡밥이 없습니다. 검색어 또는 분류를 변경해 보십시오." : "조건에 해당하는 가설이 없습니다. 검색어 또는 분류를 변경해 보십시오."));
+      listEl.append(el("div", "empty", bait ? "조건에 해당하는 떡밥이 없습니다." : "조건에 해당하는 가설이 없습니다."));
     }
     if (!onPage) list.forEach(t => listEl.append(card(t, counts[t.id] || 0)));
     if (keep) { const n = document.getElementById(keep.id); if (n) { n.focus({ preventScroll: true }); try { if (keep.s != null) n.setSelectionRange(keep.s, keep.e); } catch {} } }
@@ -2738,7 +2732,7 @@ body.board-open .power-soul { visibility: hidden; }
     const list = el("div", "comments");
     const cs = tops.filter(c => state.cFilter === "all" || (STANCES[c.stance] ? c.stance : "add") === state.cFilter)
       .sort((CSORTS[state.cSort] || CSORTS.agree).fn);
-    if (!tops.length) list.append(el("p", "note", "등록된 의견이 없습니다. 지지, 반박, 보충 근거를 남겨 보십시오."));
+    if (!tops.length) list.append(el("p", "note", "등록된 의견이 없습니다."));
     else if (!cs.length) list.append(el("p", "note", "해당 유형의 의견이 없습니다."));
     cs.forEach(cm => {
       const thread = el("div", "thread");
@@ -5044,7 +5038,7 @@ body.board-open .power-soul { visibility: hidden; }
     if (!$("view-music").hidden) renderYT("music");
     if (!$("view-community").hidden) renderComm();
     const mine = state.myId ? state.theories.filter(t => t.authorId === state.myId && t.kind !== "bait").sort((a, b) => b.createdAt - a.createdAt) : [];
-    const emptyMsg = (box) => box.append(el("div", "empty", state.myId ? "아직 연 가설 샘이 없습니다. '가설 세우기'로 첫 가설 샘을 열어 보십시오." : "로그인 시 내가 연 가설 샘이 이곳에 표시됩니다."));
+    const emptyMsg = (box) => box.append(el("div", "empty", state.myId ? "아직 연 가설 샘이 없습니다." : "로그인 시 내가 연 가설 샘이 이곳에 표시됩니다."));
     if (!$("view-make").hidden) {
       const box = $("makeList"); box.replaceChildren();
       if (!mine.length) emptyMsg(box);
@@ -5520,7 +5514,6 @@ body.board-open .power-soul { visibility: hidden; }
     if (inComm) { if (lv.parentNode !== $("commBait")) $("commBait").append(lv); lv.hidden = !!state.baitWrite; }
     else { if (lv.parentNode !== listHome.parent) listHome.parent.insertBefore(lv, listHome.next); lv.hidden = state.view !== "share"; }
     lv.classList.toggle("in-comm", inComm);
-    lv.querySelector(".comm-top .lede").textContent = inComm ? "게임 속 수상한 장면, 대사, 숨은 요소를 공유하고 함께 분석합니다. 지지 또는 반박 의견을 남기고, 설득력 있는 떡밥에 투표해 주십시오." : "다른 이용자의 가설을 열람하고 지지 또는 반박 의견을 남기며, 설득력 있는 가설에 투표해 주십시오.";
     $("newBtn").textContent = inComm ? "✦ 떡밥 올리기" : "✦ 가설 올리기";
     if (changed) { state.open = null; render(true); }
   }
@@ -5645,7 +5638,7 @@ body.board-open .power-soul { visibility: hidden; }
     const list = chatVisible(); rows.replaceChildren(); pager.replaceChildren();
     if (!state.chatLoaded) { rows.append(el("p", "note chat-msg", state.db ? "글을 불러오는 중…" : "저장소에 연결할 수 없습니다. claude.ai에 로그인한 상태로 접속해 주십시오.")); return; }
     if (!state.chat.some(p => !p.deleted)) {
-      const e = el("div", "empty"); e.append(el("strong", null, "등록된 글이 없습니다"), el("span", null, "첫 글을 남겨 보십시오."));
+      const e = el("div", "empty"); e.append(el("strong", null, "등록된 글이 없습니다"));
       rows.append(e); return;
     }
     if (!list.length) { rows.append(el("div", "empty", "검색 결과가 없습니다.")); return; }
