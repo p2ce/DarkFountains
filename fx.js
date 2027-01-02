@@ -38,15 +38,15 @@
     const push = (e, d) => {
       const b = disc.getBoundingClientRect(), k = cv.width / b.width, px = (e.clientX - b.left) * k, py = (e.clientY - b.top) * k, c = cv.width / 2;
       const mx = last ? px - last[0] : 0, my = last ? py - last[1] : 0; last = [px, py];
-      cv.stars.forEach(s => { const g = Math.exp(-((s.x - px) ** 2 + (s.y - py) ** 2) / (2 * 62 * 62)) * .3; s.vx += mx * g - (s.y - c) * d * .018; s.vy += my * g + (s.x - c) * d * .018; });
+      cv.stars.forEach(s => { const g = Math.exp(-((s.x - px) ** 2 + (s.y - py) ** 2) / (2 * 46 * 46)) * .22; s.vx += mx * g; s.vy += my * g; });
       stir && stir(e.clientX, e.clientY, d);
       if (run) return; run = true;
       let was = performance.now();
       const flow = (now) => {
         if (!disc.isConnected) return; let any = false;
         for (let n = Math.max(1, Math.min(8, Math.round((now - was) / 16.7))); n--;) cv.stars.forEach(s => {
-          s.x += s.vx; s.y += s.vy; s.vx *= .94; s.vy *= .94; if (Math.hypot(s.vx, s.vy) > .05) any = true;
-          const r = Math.hypot(s.x - c, s.y - c), lim = c * .93; if (r > lim) { s.x = c + (s.x - c) / r * lim; s.y = c + (s.y - c) / r * lim; const nx = (s.x - c) / lim, ny = (s.y - c) / lim, out = s.vx * nx + s.vy * ny; if (out > 0) { s.vx -= out * nx * 1.3; s.vy -= out * ny * 1.3; } }
+          s.x += s.vx; s.y += s.vy; s.vx *= .84; s.vy *= .84; if (Math.hypot(s.vx, s.vy) > .05) any = true;
+          const r = Math.hypot(s.x - c, s.y - c), lim = c * .93; if (r > lim) { s.x = c + (s.x - c) / r * lim; s.y = c + (s.y - c) / r * lim; const nx = (s.x - c) / lim, ny = (s.y - c) / lim, out = s.vx * nx + s.vy * ny; if (out > 0) { s.vx -= out * nx; s.vy -= out * ny; } }
         });
         was = now; paintStars(cv); if (any) requestAnimationFrame(flow); else run = false;
       };
