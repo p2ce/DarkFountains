@@ -24,15 +24,41 @@
   }
 
   // ---------- 블랙홀 돌리기 ----------
-  function spin(disc, { ccw, cw }) {
-    const cv = disc.querySelector("canvas"); let prev = null, sum = 0, fired = false;
+  function paintStars(cv) {
+    const x = cv.getContext("2d"); x.clearRect(0, 0, cv.width, cv.height); x.lineCap = "round";
+    cv.stars.forEach(s => {
+      x.globalAlpha = s.a; const v = Math.hypot(s.vx, s.vy);
+      if (v < .6) { x.fillStyle = s.c; x.fillRect(Math.round(s.x), Math.round(s.y), s.z, s.z); }
+      else { x.strokeStyle = s.c; x.lineWidth = s.z * .8; x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(s.x - s.vx * 2.6, s.y - s.vy * 2.6); x.stroke(); }
+    });
+  }
+  function spin(disc, { ccw, cw, stir }) {
+    const cv = disc.querySelector("canvas"); let prev = null, sum = 0, fired = false, last = null, run = false;
+    // 마우스가 지나간 만큼 가까운 별부터 쓸려 가고, 물처럼 천천히 멈춥니다
+    const push = (e, d) => {
+      const b = disc.getBoundingClientRect(), k = cv.width / b.width, px = (e.clientX - b.left) * k, py = (e.clientY - b.top) * k, c = cv.width / 2;
+      const mx = last ? px - last[0] : 0, my = last ? py - last[1] : 0; last = [px, py];
+      cv.stars.forEach(s => { const g = Math.exp(-((s.x - px) ** 2 + (s.y - py) ** 2) / (2 * 62 * 62)) * .3; s.vx += mx * g - (s.y - c) * d * .018; s.vy += my * g + (s.x - c) * d * .018; });
+      stir && stir(e.clientX, e.clientY, d);
+      if (run) return; run = true;
+      let was = performance.now();
+      const flow = (now) => {
+        if (!disc.isConnected) return; let any = false;
+        for (let n = Math.max(1, Math.min(8, Math.round((now - was) / 16.7))); n--;) cv.stars.forEach(s => {
+          s.x += s.vx; s.y += s.vy; s.vx *= .94; s.vy *= .94; if (Math.hypot(s.vx, s.vy) > .05) any = true;
+          const r = Math.hypot(s.x - c, s.y - c), lim = c * .93; if (r > lim) { s.x = c + (s.x - c) / r * lim; s.y = c + (s.y - c) / r * lim; const nx = (s.x - c) / lim, ny = (s.y - c) / lim, out = s.vx * nx + s.vy * ny; if (out > 0) { s.vx -= out * nx * 1.3; s.vy -= out * ny * 1.3; } }
+        });
+        was = now; paintStars(cv); if (any) requestAnimationFrame(flow); else run = false;
+      };
+      requestAnimationFrame(flow);
+    };
     const angle = (e) => { const b = disc.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2; return Math.hypot(x, y) < 10 ? null : Math.atan2(y, x); };
-    disc.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || busy) return; e.preventDefault(); try { disc.setPointerCapture(e.pointerId); } catch {} prev = angle(e); sum = 0; disc.classList.add("held"); });
+    disc.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || busy) return; e.preventDefault(); try { disc.setPointerCapture(e.pointerId); } catch {} prev = angle(e); last = null; sum = 0; disc.classList.add("held"); });
     disc.addEventListener("pointermove", (e) => {
       if (!disc.classList.contains("held") || fired) return;
       const a = angle(e); if (a == null) return; if (prev == null) { prev = a; return; }
       let d = a - prev; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
-      prev = a; sum += d; cv.style.transform = `rotate(${sum}rad)`;
+      prev = a; sum += d; push(e, d);
       if (Math.abs(sum) >= 2 * Math.PI) { fired = true; disc.classList.remove("held"); (sum > 0 ? cw : ccw)(); }
     });
     const end = () => { disc.classList.remove("held"); prev = null; };
@@ -188,6 +214,6 @@
     }, wait);
   }
 
-  window.RiftFX = { spin, fountain, shatter };
+  window.RiftFX = { paintStars, spin, fountain, shatter };
   if (document.body) dress(); else addEventListener("DOMContentLoaded", dress);
 })();

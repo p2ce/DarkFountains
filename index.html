@@ -2,6 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="델타룬의 비밀을 파헤쳐보자">
 <title>가설 연구소</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3049,9 +3050,44 @@ body.board-open .power-soul { visibility: hidden; }
     }
     x.putImageData(im, 0, 0); return riftMap = c.toDataURL();
   }
+  // 젓는 자리의 소용돌이 지도: 가운데 둘레를 따라 비틀립니다
+  let swirlMap = null;
+  function riftSwirl() {
+    if (swirlMap) return swirlMap;
+    const N = 256, c = document.createElement("canvas"); c.width = c.height = N;
+    const x = c.getContext("2d"), im = x.createImageData(N, N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const dx = (i + .5) / N * 2 - 1, dy = (j + .5) / N * 2 - 1, r = Math.hypot(dx, dy) || 1e-6, o = (j * N + i) * 4, q = Math.max(0, 1 - r), f = 6.75 * r * q * q;
+      im.data[o] = 128 + 124 * f * dy / r; im.data[o + 1] = 128 - 124 * f * dx / r; im.data[o + 2] = 128; im.data[o + 3] = 255;
+    }
+    x.putImageData(im, 0, 0); return swirlMap = c.toDataURL();
+  }
+  // 블랙홀 안을 저으면 마우스 둘레의 공간이 물처럼 휘감기고, 놓으면 출렁이다 잦아듭니다
+  const SWIRL_R = 190;
+  function riftStir(px, py, d) {
+    const me = rift; if (!me || me.still) return;
+    const st = me.st || (me.st = { x: px, y: py, lx: px, ly: py, e: 0, v: 0, on: false });
+    st.x = px; st.y = py; st.v += d * .2;
+    if (st.on) return; st.on = true; st.lx = px; st.ly = py; me.disc.style.filter = "url(#riftStir)";
+    const place = (g, cx, cy, e) => { g.img.setAttribute("x", cx - SWIRL_R); g.img.setAttribute("y", cy - SWIRL_R); g.disp.setAttribute("scale", 330 * e); };
+    let was = performance.now();
+    const tick = (now) => {
+      if (rift !== me || !st.on) return;
+      for (let n = Math.max(1, Math.min(8, Math.round((now - was) / 16.7))); n--;) { st.v = (st.v - st.e * .035) * .9; st.e = Math.max(-1, Math.min(1, st.e + st.v)); st.lx += (st.x - st.lx) * .12; st.ly += (st.y - st.ly) * .12; }
+      was = now;
+      const quiet = Math.abs(st.e) < .008 && Math.abs(st.v) < .004, e = quiet ? 0 : st.e;
+      me.lens.forEach(l => { const b = l.node.getBoundingClientRect(); place(l.sw, st.x - b.left, st.y - b.top, e); });
+      const b = me.disc.getBoundingClientRect(), k = b.width / (RIFT_R * 2) || 1;
+      place(me.stir[0], (st.x - b.left) / k, (st.y - b.top) / k, e); place(me.stir[1], (st.lx - b.left) / k, (st.ly - b.top) / k, e * .6);
+      if (quiet) { st.on = false; me.disc.style.filter = ""; return; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
   function riftStars(cv) {
-    cv.width = cv.height = RIFT_R * 4; const x = cv.getContext("2d");
-    for (let i = 0; i < 90; i++) { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * RIFT_R * 1.7; x.globalAlpha = .25 + Math.random() * .7; x.fillStyle = i % 5 ? "#fff" : "#a9c8ff"; const z = Math.random() < .15 ? 4 : 2; x.fillRect(Math.round(RIFT_R * 2 + Math.cos(a) * r), Math.round(RIFT_R * 2 + Math.sin(a) * r), z, z); }
+    cv.width = cv.height = RIFT_R * 4;
+    cv.stars = Array.from({ length: 110 }, (_, i) => { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * RIFT_R * 1.75; return { x: RIFT_R * 2 + Math.cos(a) * r, y: RIFT_R * 2 + Math.sin(a) * r, vx: 0, vy: 0, a: .25 + Math.random() * .7, c: i % 5 ? "#fff" : "#a9c8ff", z: Math.random() < .15 ? 4 : 2 }; });
+    window.RiftFX?.paintStars(cv);
   }
   function riftDraw(k, pull) {
     const { x, y } = rift;
@@ -3083,22 +3119,31 @@ body.board-open .power-soul { visibility: hidden; }
     disc.append(btn("btn small ghost", "닫기", () => { closeRift(); $("riftBtn").focus(); }));
     box.append(disc); document.body.append(box);
     window.RiftFX?.spin(disc, {
+      stir: riftStir,
       ccw: () => { closeRift(); RiftFX.fountain(); },
-      cw: () => { const d = disc.getBoundingClientRect(); cancelAnimationFrame(rift.raf); RiftFX.shatter(d.left + d.width / 2, d.top + d.height / 2, () => { try { sessionStorage.setItem("dtl.drafts", JSON.stringify(state.drafts)); } catch {} rift.lens.forEach(l => { l.node.style.filter = ""; }); }); },
+      cw: () => { const d = disc.getBoundingClientRect(); cancelAnimationFrame(rift.raf); RiftFX.shatter(d.left + d.width / 2, d.top + d.height / 2, () => { try { sessionStorage.setItem("dtl.drafts", JSON.stringify(state.drafts)); } catch {} rift.lens.forEach(l => { l.node.style.filter = ""; }); if (rift.st) rift.st.on = false; rift.disc.style.filter = ""; }); },
     });
     rift = { box, disc, raf: 0, still, lens: [], x, y };
     $("riftBtn").setAttribute("aria-expanded", "true"); $("riftBtn").classList.add("gone");
     if (!still) {
       const NS = "http://www.w3.org/2000/svg", mk = (n, a, up) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); up.append(e); return e; };
+      const swirl = (f, src, id) => {
+        const img = mk("feImage", { href: riftSwirl(), preserveAspectRatio: "none", x: 0, y: 0, width: SWIRL_R * 2, height: SWIRL_R * 2, result: id + "Img" }, f);
+        mk("feComposite", { in: id + "Img", in2: "flat", operator: "over", result: id + "Map" }, f);
+        return { img, disp: mk("feDisplacementMap", { in: src, in2: id + "Map", scale: 0, xChannelSelector: "R", yChannelSelector: "G", result: id + "Out" }, f) };
+      };
       const svg = mk("svg", { width: 0, height: 0, "aria-hidden": "true", style: "position:absolute" }, box);
       [$("view-theory"), $("mainBg")].forEach((node, i) => {
         const f = mk("filter", { id: "riftF" + i, x: 0, y: 0, width: 1, height: 1, primitiveUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" }, svg);
         mk("feFlood", { "flood-color": "rgb(128,128,128)", result: "flat" }, f);
         const img = mk("feImage", { href: riftLens(), preserveAspectRatio: "none", result: "lens" }, f);
         mk("feComposite", { in: "lens", in2: "flat", operator: "over", result: "map" }, f);
-        const disp = mk("feDisplacementMap", { in: "SourceGraphic", in2: "map", scale: 0, xChannelSelector: "R", yChannelSelector: "G" }, f);
-        rift.lens.push({ node, img, disp });
+        const disp = mk("feDisplacementMap", { in: "SourceGraphic", in2: "map", scale: 0, xChannelSelector: "R", yChannelSelector: "G", result: "bent" }, f);
+        rift.lens.push({ node, img, disp, sw: swirl(f, "bent", "s") });
       });
+      const sf = mk("filter", { id: "riftStir", x: -.6, y: -.6, width: 2.2, height: 2.2, primitiveUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" }, svg);
+      mk("feFlood", { "flood-color": "rgb(128,128,128)", result: "flat" }, sf);
+      rift.stir = [swirl(sf, "SourceGraphic", "a"), swirl(sf, "aOut", "b")];
       document.documentElement.classList.add("rifting");
       riftDraw(0, 0);
       rift.lens.forEach((l, i) => { l.node.style.filter = `url(#riftF${i})`; });
