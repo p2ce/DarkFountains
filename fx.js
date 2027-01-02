@@ -53,7 +53,7 @@
       requestAnimationFrame(flow);
     };
     const angle = (e) => { const b = disc.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2; return Math.hypot(x, y) < 10 ? null : Math.atan2(y, x); };
-    disc.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || busy) return; e.preventDefault(); try { disc.setPointerCapture(e.pointerId); } catch {} prev = angle(e); last = null; sum = 0; disc.classList.add("held"); });
+    disc.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || busy) return; e.preventDefault(); try { disc.setPointerCapture(e.pointerId); } catch {} prev = angle(e); last = null; sum = 0; push(e, 0); disc.classList.add("held"); });
     disc.addEventListener("pointermove", (e) => {
       if (!disc.classList.contains("held") || fired) return;
       const a = angle(e); if (a == null) return; if (prev == null) { prev = a; return; }
@@ -61,7 +61,7 @@
       prev = a; sum += d; push(e, d);
       if (Math.abs(sum) >= 2 * Math.PI) { fired = true; disc.classList.remove("held"); (sum > 0 ? cw : ccw)(); }
     });
-    const end = () => { disc.classList.remove("held"); prev = null; };
+    const end = () => { disc.classList.remove("held"); prev = null; stir && stir(0, 0, null); };
     // 손가락으로 돌리는 동안 페이지가 따라 움직이지 않게 합니다
     const hold = (e) => { if (e.cancelable && !e.target.closest("button")) e.preventDefault(); };
     ["touchstart", "touchmove"].forEach(n => disc.addEventListener(n, hold, { passive: false }));
