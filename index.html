@@ -3050,37 +3050,58 @@ body.board-open .power-soul { visibility: hidden; }
     }
     x.putImageData(im, 0, 0); return riftMap = c.toDataURL();
   }
-  // 젓는 자리의 소용돌이 지도: 가운데 둘레를 따라 비틀립니다
-  let swirlMap = null;
-  function riftSwirl() {
-    if (swirlMap) return swirlMap;
-    const N = 256, c = document.createElement("canvas"); c.width = c.height = N;
+  // 젓는 자리의 소용돌이 지도: 색은 비트는 방향, 투명도는 세기입니다
+  const swirlMap = {};
+  function riftSwirl(dir) {
+    if (swirlMap[dir]) return swirlMap[dir];
+    const N = 192, c = document.createElement("canvas"); c.width = c.height = N;
     const x = c.getContext("2d"), im = x.createImageData(N, N);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-      const dx = (i + .5) / N * 2 - 1, dy = (j + .5) / N * 2 - 1, r = Math.hypot(dx, dy) || 1e-6, o = (j * N + i) * 4, q = Math.max(0, 1 - r), f = 6.75 * r * q * q;
-      im.data[o] = 128 + 124 * f * dy / r; im.data[o + 1] = 128 - 124 * f * dx / r; im.data[o + 2] = 128; im.data[o + 3] = 255;
+      const dx = (i + .5) / N * 2 - 1, dy = (j + .5) / N * 2 - 1, r = Math.hypot(dx, dy) || 1e-6, o = (j * N + i) * 4, q = Math.max(0, 1 - r);
+      im.data[o] = 128 + 124 * dir * dy / r; im.data[o + 1] = 128 - 124 * dir * dx / r; im.data[o + 2] = 128; im.data[o + 3] = 255 * 6.75 * r * q * q;
     }
-    x.putImageData(im, 0, 0); return swirlMap = c.toDataURL();
+    x.putImageData(im, 0, 0); return swirlMap[dir] = c.toDataURL();
   }
-  // 블랙홀 안을 저으면 마우스 바로 둘레만 물처럼 휘감기고, 놓으면 출렁임 없이 풀립니다
-  const SWIRL_R = 58;
+  // 블랙홀 안을 저으면 지나는 자리마다 서서히 휘고, 마우스가 떠난 자리는 서서히 풀립니다
+  const SWIRL_R = 58, SPOT_GAP = 22, SPOT_MAX = 14;
+  const svgNode = (n, a, up) => { const e = document.createElementNS("http://www.w3.org/2000/svg", n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); up.append(e); return e; };
   function riftStir(px, py, d) {
     const me = rift; if (!me || me.still) return;
-    const st = me.st || (me.st = { x: px, y: py, e: 0, sp: 0, dir: 1, held: false, on: false });
+    const st = me.st || (me.st = { x: 0, y: 0, sp: 0, dir: 1, held: false, on: false, spots: [], n: 0 });
     if (d === null) { st.held = false; return; }   // 손을 뗌
-    st.x = px; st.y = py; st.held = true; if (Math.abs(d) > .002) st.dir = Math.sign(d); st.sp = Math.min(1, st.sp + Math.abs(d) * 1.5);
+    const box = () => { const b = me.disc.getBoundingClientRect(); return { b, k: b.width / (RIFT_R * 2) || 1 }; }, o = box();
+    st.x = (px - o.b.left) / o.k; st.y = (py - o.b.top) / o.k; st.held = true;
+    if (Math.abs(d) > .002) st.dir = Math.sign(d); st.sp = Math.min(1, st.sp + Math.abs(d) * 1.5);
+    const near = st.spots.some(p => p.dir === st.dir && Math.hypot(p.x - st.x, p.y - st.y) < SPOT_GAP);
+    if (!near && st.spots.length < SPOT_MAX) {
+      const p = { x: st.x, y: st.y, dir: st.dir, e: 0, parts: [] }, id = "p" + st.n++;
+      // 바깥 페이지는 가장자리 가까이를 저을 때만 함께 휩니다
+      const out = Math.hypot(st.x - RIFT_R, st.y - RIFT_R) > RIFT_R - SWIRL_R;
+      [me.stir, ...(out ? me.lens.map(l => l.sw) : [])].forEach(g => {
+        const img = svgNode("feImage", { href: riftSwirl(p.dir), preserveAspectRatio: "none", x: 0, y: 0, width: SWIRL_R * 2, height: SWIRL_R * 2, result: id + "i" }, g.f);
+        const ct = svgNode("feComponentTransfer", { in: id + "i", result: id }, g.f), fn = svgNode("feFuncA", { type: "linear", slope: 0 }, ct), mn = svgNode("feMergeNode", { in: id }, g.merge);
+        g.f.insertBefore(img, g.merge); g.f.insertBefore(ct, g.merge); g.disp.setAttribute("scale", 90); g.n++;
+        p.parts.push({ g, img, ct, fn, mn });
+      });
+      st.spots.push(p);
+    }
     if (st.on) return; st.on = true; me.disc.style.filter = "url(#riftStir)";
-    const place = (g, cx, cy, e) => { g.img.setAttribute("x", cx - SWIRL_R); g.img.setAttribute("y", cy - SWIRL_R); g.disp.setAttribute("scale", 90 * e); };
     let was = performance.now();
     const tick = (now) => {
       if (rift !== me || !st.on) return;
-      const n = Math.max(1, Math.min(8, (now - was) / 16.7)), to = st.held ? st.dir * (.6 + .4 * st.sp) : 0; was = now;
-      st.e += (to - st.e) * (1 - Math.pow(.84, n)); st.sp *= Math.pow(.93, n);   // 목표를 지나치지 않습니다
-      const quiet = !st.held && Math.abs(st.e) < .01, e = quiet ? 0 : st.e;
-      me.lens.forEach(l => { const b = l.node.getBoundingClientRect(); place(l.sw, st.x - b.left, st.y - b.top, e); });
-      const b = me.disc.getBoundingClientRect(), k = b.width / (RIFT_R * 2) || 1;
-      place(me.stir, (st.x - b.left) / k, (st.y - b.top) / k, e);
-      if (quiet) { st.on = false; me.disc.style.filter = ""; return; }
+      const ms = Math.max(4, Math.min(130, now - was)), { b, k } = box(), at = me.lens.map(l => l.node.getBoundingClientRect()); was = now;
+      st.sp *= Math.pow(.93, ms / 16.7);
+      st.spots = st.spots.filter(p => {
+        const far = Math.hypot(p.x - st.x, p.y - st.y), to = st.held && p.dir === st.dir ? (.65 + .35 * st.sp) * Math.exp(-far * far / 800) : 0;
+        p.e += (to - p.e) * (1 - Math.exp(-ms / (to > p.e ? 260 : 420)));
+        if (p.e < .012 && to < .012) { p.parts.forEach(q => { q.img.remove(); q.ct.remove(); q.mn.remove(); if (!--q.g.n) q.g.disp.setAttribute("scale", 0); }); return false; }
+        p.parts.forEach(q => {
+          const i = me.lens.findIndex(l => l.sw === q.g), cx = i < 0 ? p.x : b.left + p.x * k - at[i].left, cy = i < 0 ? p.y : b.top + p.y * k - at[i].top;
+          q.img.setAttribute("x", cx - SWIRL_R); q.img.setAttribute("y", cy - SWIRL_R); q.fn.setAttribute("slope", p.e.toFixed(3));
+        });
+        return true;
+      });
+      if (!st.held && !st.spots.length) { st.on = false; me.disc.style.filter = ""; return; }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -3129,9 +3150,8 @@ body.board-open .power-soul { visibility: hidden; }
     if (!still) {
       const NS = "http://www.w3.org/2000/svg", mk = (n, a, up) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); up.append(e); return e; };
       const swirl = (f, src, id) => {
-        const img = mk("feImage", { href: riftSwirl(), preserveAspectRatio: "none", x: 0, y: 0, width: SWIRL_R * 2, height: SWIRL_R * 2, result: id + "Img" }, f);
-        mk("feComposite", { in: id + "Img", in2: "flat", operator: "over", result: id + "Map" }, f);
-        return { img, disp: mk("feDisplacementMap", { in: src, in2: id + "Map", scale: 0, xChannelSelector: "R", yChannelSelector: "G", result: id + "Out" }, f) };
+        const merge = mk("feMerge", { result: id + "Map" }, f); mk("feMergeNode", { in: "flat" }, merge);
+        return { f, merge, n: 0, disp: mk("feDisplacementMap", { in: src, in2: id + "Map", scale: 0, xChannelSelector: "R", yChannelSelector: "G", result: id + "Out" }, f) };
       };
       const svg = mk("svg", { width: 0, height: 0, "aria-hidden": "true", style: "position:absolute" }, box);
       [$("view-theory"), $("mainBg")].forEach((node, i) => {
